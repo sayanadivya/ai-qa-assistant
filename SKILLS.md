@@ -1,8 +1,11 @@
 # SKILLS.md — AI QA Assistant skills, workflows, and agents
 
 How work gets done in this repo. Problem-solving product: documents live in
-this repo only, named 01–10 (see README). Portfolio-first, not for sale.
-Agent operating rules: `AGENTS.md`. Contribution rules: `CONTRIBUTING.md`.
+this repo only, named 01–10 (see [README](README.md)). Portfolio-first, not
+for sale. Latest status: [research update 2026-12-24](docs/research-update-2026-12-24.md);
+visual summary: [overview page](docs/overview.html).
+Agent operating rules: [AGENTS.md](AGENTS.md). Contribution rules:
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Hard rules (every skill, every agent)
 - Synthetic data only, always. No real patient/customer/employer data in

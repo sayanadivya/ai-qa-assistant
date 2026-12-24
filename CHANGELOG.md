@@ -1,4 +1,12 @@
 # Changelog
+## 2026-12-24 (research update + overview)
+- Added `docs/research-update-2026-12-24.md`: Dec 23–24 research/work
+  summary, free-cert findings, OpenCode/Groq recommendation (labelled),
+  portfolio MVP scope, next steps, Monday Dec 28 Surface Pro 7 setup
+  checklist, open decisions.
+- Added standalone `docs/overview.html` (inline CSS, no external assets).
+- README/SKILLS link both; relative links cross-checked.
+
 ## 2026-12-24 (README + SKILLS)
 - README start-here index; added SKILLS.md (skills/workflows/agent loop/hard rules).
 

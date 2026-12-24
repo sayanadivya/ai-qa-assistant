@@ -6,7 +6,9 @@ is deployed, published, or connected to any account. No API keys exist yet.
 Private repo: `sayanadivya/ai-qa-assistant` (personal project #1, QA-specific;
 project #2 is clinic-ops-copilot).
 
-**Start here:** [SKILLS.md](SKILLS.md) (skills/workflows/agents + hard rules) ·
+**Start here:** [Overview page](docs/overview.html) ·
+[Research update 2026-12-24](docs/research-update-2026-12-24.md) ·
+[SKILLS.md](SKILLS.md) (skills/workflows/agents + hard rules) ·
 [AGENTS.md](AGENTS.md) · [CONTRIBUTING.md](CONTRIBUTING.md) ·
 [CHANGELOG.md](CHANGELOG.md)
 
@@ -88,6 +90,11 @@ not a redesign. Alternative considered: Python/FastAPI product on Render
 8. [08 Evaluation plan](docs/08-evaluation-plan.md)
 9. [09 Demo script](docs/09-demo-script.md)
 10. [10 Decisions](docs/10-decisions.md)
+
+Plus: [Research update 2026-12-24](docs/research-update-2026-12-24.md)
+(Dec 23–24 summary, Monday Dec 28 laptop setup, open decisions) and the
+standalone [overview page](docs/overview.html) (open it in a browser;
+no external assets).
 
 ## Week 1–6 roadmap (Dec 28, 2026 – Feb 7, 2027, 5–7 h/week)
 
