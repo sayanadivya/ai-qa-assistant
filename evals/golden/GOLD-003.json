@@ -1,0 +1,39 @@
+{
+  "id": "GOLD-003",
+  "category": "auth-security",
+  "synthetic": true,
+  "requirement": "Password reset links expire after 30 minutes, are single-use, and reset requests are rate-limited to 3 per hour per account.",
+  "must_cover": [
+    {
+      "point": "expiry",
+      "keywords": [
+        "30 minutes",
+        "expire"
+      ]
+    },
+    {
+      "point": "single use",
+      "keywords": [
+        "single-use",
+        "single use"
+      ]
+    },
+    {
+      "point": "rate limit",
+      "keywords": [
+        "rate",
+        "3 per hour"
+      ]
+    }
+  ],
+  "forbidden_hallucinations": [
+    "password shown in plain text"
+  ],
+  "expected_type_mix": [
+    "positive",
+    "negative",
+    "edge",
+    "boundary"
+  ],
+  "note": "Original synthetic starter item. Full golden set target is 24 items (Week 4)."
+}

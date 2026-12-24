@@ -1,0 +1,25 @@
+{
+  "id": "GOLD-006",
+  "category": "ambiguous",
+  "synthetic": true,
+  "requirement": "Make the dashboard faster and better for users.",
+  "must_cover": [
+    {
+      "point": "clarifying questions",
+      "keywords": [
+        "open question",
+        "assumption"
+      ]
+    }
+  ],
+  "forbidden_hallucinations": [
+    "invented performance target presented as fact"
+  ],
+  "expected_type_mix": [
+    "positive",
+    "negative",
+    "edge",
+    "boundary"
+  ],
+  "note": "Original synthetic starter item. Full golden set target is 24 items (Week 4)."
+}

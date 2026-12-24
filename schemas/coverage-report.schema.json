@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aiqa/v1/coverage-report",
+  "title": "Coverage + quality report",
+  "type": "object",
+  "required": [
+    "mapped_lines",
+    "total_lines",
+    "gaps"
+  ],
+  "properties": {
+    "mapped_lines": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "total_lines": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "quality": {
+      "type": "object",
+      "properties": {
+        "score": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "breakdown": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}

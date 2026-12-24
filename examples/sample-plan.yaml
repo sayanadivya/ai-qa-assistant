@@ -1,0 +1,54 @@
+schema: aiqa.playwright-plan/v1
+requirement_ref: "REQ-001"
+approved_by: "demo-reviewer (synthetic, not Divya)"
+approved_at: "2026-12-24T06:20:43.346741+00:00"
+selector_guidance: prefer role/label/test-id; no sleeps; verify selectors live before use
+tests:
+  - id: "TC-001"
+    name: "Happy path: A patient can reschedule a fictional clinic appointment up to 2 hours before its"
+    type: positive
+    priority: P0
+    coverage_tags: ["REQ-001-L1"]
+    steps:
+      - action: "Open the feature with synthetic test data"
+        target: "TODO: role/label/test-id selector"
+      - action: "Perform the action described in the requirement line"
+        target: "TODO: role/label/test-id selector"
+    assertions:
+      - "The described behaviour completes successfully and the result is visible to the user."
+  - id: "TC-002"
+    name: "Invalid input rejected: A patient can reschedule a fictional clinic appointment up to 2 hours before its"
+    type: negative
+    priority: P1
+    coverage_tags: ["REQ-001-L1"]
+    steps:
+      - action: "Open the feature with synthetic test data"
+        target: "TODO: role/label/test-id selector"
+      - action: "Submit invalid or missing input for the described action"
+        target: "TODO: role/label/test-id selector"
+    assertions:
+      - "A clear validation error is shown and no state change is saved."
+  - id: "TC-003"
+    name: "Edge case: A patient can reschedule a fictional clinic appointment up to 2 hours before its"
+    type: edge
+    priority: P1
+    coverage_tags: ["REQ-001-L1"]
+    steps:
+      - action: "Prepare synthetic data at the edge of the described rule"
+        target: "TODO: role/label/test-id selector"
+      - action: "Perform the action once at the edge value"
+        target: "TODO: role/label/test-id selector"
+    assertions:
+      - "Behaviour at the edge value matches the requirement exactly, with no crash or silent failure."
+  - id: "TC-004"
+    name: "Boundary values: A patient can reschedule a fictional clinic appointment up to 2 hours before its"
+    type: boundary
+    priority: P0
+    coverage_tags: ["REQ-001-L1"]
+    steps:
+      - action: "Try one step inside the stated limit"
+        target: "TODO: role/label/test-id selector"
+      - action: "Try exactly at the stated limit, then one step beyond it"
+        target: "TODO: role/label/test-id selector"
+    assertions:
+      - "Inside and at the limit succeed as specified; beyond the limit is rejected with a clear message."

@@ -1,0 +1,37 @@
+{
+  "id": "GOLD-004",
+  "category": "search-pagination",
+  "synthetic": true,
+  "requirement": "Search results paginate 20 per page. Filters persist when navigating back. An empty result set shows a suggestion to clear filters.",
+  "must_cover": [
+    {
+      "point": "pagination",
+      "keywords": [
+        "20",
+        "page"
+      ]
+    },
+    {
+      "point": "filters persist",
+      "keywords": [
+        "filter",
+        "back"
+      ]
+    },
+    {
+      "point": "empty state",
+      "keywords": [
+        "empty",
+        "clear"
+      ]
+    }
+  ],
+  "forbidden_hallucinations": [],
+  "expected_type_mix": [
+    "positive",
+    "negative",
+    "edge",
+    "boundary"
+  ],
+  "note": "Original synthetic starter item. Full golden set target is 24 items (Week 4)."
+}

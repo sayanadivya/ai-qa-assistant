@@ -1,0 +1,44 @@
+{
+  "id": "GOLD-002",
+  "category": "data-import",
+  "synthetic": true,
+  "requirement": "CSV import accepts at most 10,000 rows, rejects duplicate IDs, reports row-level errors, and allows partial import of valid rows.",
+  "must_cover": [
+    {
+      "point": "row limit",
+      "keywords": [
+        "10,000",
+        "limit"
+      ]
+    },
+    {
+      "point": "duplicate IDs",
+      "keywords": [
+        "duplicate"
+      ]
+    },
+    {
+      "point": "row errors",
+      "keywords": [
+        "row-level",
+        "error"
+      ]
+    },
+    {
+      "point": "partial import",
+      "keywords": [
+        "partial"
+      ]
+    }
+  ],
+  "forbidden_hallucinations": [
+    "silent data loss"
+  ],
+  "expected_type_mix": [
+    "positive",
+    "negative",
+    "edge",
+    "boundary"
+  ],
+  "note": "Original synthetic starter item. Full golden set target is 24 items (Week 4)."
+}

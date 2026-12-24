@@ -1,0 +1,41 @@
+{
+  "id": "GOLD-001",
+  "category": "healthcare-synthetic",
+  "synthetic": true,
+  "requirement": "A patient can reschedule a fictional clinic appointment up to 2 hours before its start time. After that cutoff, the app shows a message to call the clinic. Each appointment allows at most 3 reschedules.",
+  "must_cover": [
+    {
+      "point": "reschedule before cutoff",
+      "keywords": [
+        "reschedule"
+      ]
+    },
+    {
+      "point": "cutoff message",
+      "keywords": [
+        "call the clinic",
+        "cutoff",
+        "2 hours"
+      ]
+    },
+    {
+      "point": "max reschedules",
+      "keywords": [
+        "3 reschedules",
+        "limit"
+      ]
+    }
+  ],
+  "forbidden_hallucinations": [
+    "real patient data",
+    "HIPAA compliance claim",
+    "specific clinic name"
+  ],
+  "expected_type_mix": [
+    "positive",
+    "negative",
+    "edge",
+    "boundary"
+  ],
+  "note": "Original synthetic starter item. Full golden set target is 24 items (Week 4)."
+}

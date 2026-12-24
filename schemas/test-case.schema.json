@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aiqa/v1/test-case",
+  "title": "Generated test case",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "type",
+    "priority",
+    "steps",
+    "expected",
+    "coverage_tags",
+    "status"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1
+    },
+    "type": {
+      "enum": [
+        "positive",
+        "negative",
+        "edge",
+        "boundary",
+        "security",
+        "accessibility"
+      ]
+    },
+    "priority": {
+      "enum": [
+        "P0",
+        "P1",
+        "P2"
+      ]
+    },
+    "preconditions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      }
+    },
+    "expected": {
+      "type": "string",
+      "minLength": 1
+    },
+    "test_data": {
+      "type": "object"
+    },
+    "coverage_tags": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string"
+      },
+      "description": "Requirement line ids, e.g. REQ-001-L3"
+    },
+    "source_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "doc",
+          "chunk"
+        ],
+        "properties": {
+          "doc": {
+            "type": "string"
+          },
+          "chunk": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "risk": {
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "draft",
+        "approved",
+        "rejected"
+      ]
+    }
+  },
+  "additionalProperties": true
+}

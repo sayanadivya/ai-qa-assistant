@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "aiqa/v1/requirement",
+  "title": "Requirement input",
+  "type": "object",
+  "required": [
+    "id",
+    "text"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^REQ-[A-Za-z0-9-]+$"
+    },
+    "title": {
+      "type": "string"
+    },
+    "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 8000
+    },
+    "domain": {
+      "enum": [
+        "generic",
+        "healthcare-synthetic"
+      ]
+    },
+    "max_cases": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 20,
+      "default": 12
+    },
+    "synthetic_confirmed": {
+      "type": "boolean",
+      "description": "User confirms input is synthetic; real patient/customer/employer data is never allowed."
+    }
+  },
+  "additionalProperties": false
+}

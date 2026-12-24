@@ -1,0 +1,334 @@
+{
+  "requirement_id": "REQ-001",
+  "summary": "Mock generation for REQ-001 (3 lines).",
+  "assumptions": [
+    "Requirement text is synthetic and complete enough to test."
+  ],
+  "open_questions": [
+    "PLACEHOLDER: confirm limits, roles, and error copy."
+  ],
+  "cases": [
+    {
+      "id": "TC-001",
+      "title": "Happy path: A patient can reschedule a fictional clinic appointment up to 2 hours before its",
+      "type": "positive",
+      "priority": "P0",
+      "preconditions": [
+        "Synthetic test account and synthetic data only"
+      ],
+      "steps": [
+        "Open the feature with synthetic test data",
+        "Perform the action described in the requirement line"
+      ],
+      "expected": "The described behaviour completes successfully and the result is visible to the user.",
+      "test_data": {
+        "note": "synthetic placeholder"
+      },
+      "coverage_tags": [
+        "REQ-001-L1"
+      ],
+      "source_refs": [],
+      "risk": "Mock output: human review required before any real use.",
+      "status": "approved"
+    },
+    {
+      "id": "TC-002",
+      "title": "Invalid input rejected: A patient can reschedule a fictional clinic appointment up to 2 hours before its",
+      "type": "negative",
+      "priority": "P1",
+      "preconditions": [
+        "Synthetic test account and synthetic data only"
+      ],
+      "steps": [
+        "Open the feature with synthetic test data",
+        "Submit invalid or missing input for the described action"
+      ],
+      "expected": "A clear validation error is shown and no state change is saved.",
+      "test_data": {
+        "note": "synthetic placeholder"
+      },
+      "coverage_tags": [
+        "REQ-001-L1"
+      ],
+      "source_refs": [],
+      "risk": "Mock output: human review required before any real use.",
+      "status": "approved"
+    },
+    {
+      "id": "TC-003",
+      "title": "Edge case: A patient can reschedule a fictional clinic appointment up to 2 hours before its",
+      "type": "edge",
+      "priority": "P1",
+      "preconditions": [
+        "Synthetic test account and synthetic data only"
+      ],
+      "steps": [
+        "Prepare synthetic data at the edge of the described rule",
+        "Perform the action once at the edge value"
+      ],
+      "expected": "Behaviour at the edge value matches the requirement exactly, with no crash or silent failure.",
+      "test_data": {
+        "note": "synthetic placeholder"
+      },
+      "coverage_tags": [
+        "REQ-001-L1"
+      ],
+      "source_refs": [],
+      "risk": "Mock output: human review required before any real use.",
+      "status": "approved"
+    },
+    {
+      "id": "TC-004",
+      "title": "Boundary values: A patient can reschedule a fictional clinic appointment up to 2 hours before its",
+      "type": "boundary",
+      "priority": "P0",
+      "preconditions": [
+        "Synthetic test account and synthetic data only"
+      ],
+      "steps": [
+        "Try one step inside the stated limit",
+        "Try exactly at the stated limit, then one step beyond it"
+      ],
+      "expected": "Inside and at the limit succeed as specified; beyond the limit is rejected with a clear message.",
+      "test_data": {
+        "note": "synthetic placeholder"
+      },
+      "coverage_tags": [
+        "REQ-001-L1"
+      ],
+      "source_refs": [],
+      "risk": "Mock output: human review required before any real use.",
+      "status": "approved"
+    },
+    {
+      "id": "TC-005",
+      "title": "Happy path: After that cutoff, the app shows a message to call the clinic.",
+      "type": "positive",
+      "priority": "P0",
+      "preconditions": [
+        "Synthetic test account and synthetic data only"
+      ],
+      "steps": [
+        "Open the feature with synthetic test data",
+        "Perform the action described in the requirement line"
+      ],
+      "expected": "The described behaviour completes successfully and the result is visible to the user.",
+      "test_data": {
+        "note": "synthetic placeholder"
+      },
+      "coverage_tags": [
+        "REQ-001-L2"
+      ],
+      "source_refs": [],
+      "risk": "Mock output: human review required before any real use.",
+      "status": "draft"
+    },
+    {
+      "id": "TC-006",
+      "title": "Invalid input rejected: After that cutoff, the app shows a message to call the clinic.",
+      "type": "negative",
+      "priority": "P1",
+      "preconditions": [
+        "Synthetic test account and synthetic data only"
+      ],
+      "steps": [
+        "Open the feature with synthetic test data",
+        "Submit invalid or missing input for the described action"
+      ],
+      "expected": "A clear validation error is shown and no state change is saved.",
+      "test_data": {
+        "note": "synthetic placeholder"
+      },
+      "coverage_tags": [
+        "REQ-001-L2"
+      ],
+      "source_refs": [],
+      "risk": "Mock output: human review required before any real use.",
+      "status": "draft"
+    },
+    {
+      "id": "TC-007",
+      "title": "Edge case: After that cutoff, the app shows a message to call the clinic.",
+      "type": "edge",
+      "priority": "P1",
+      "preconditions": [
+        "Synthetic test account and synthetic data only"
+      ],
+      "steps": [
+        "Prepare synthetic data at the edge of the described rule",
+        "Perform the action once at the edge value"
+      ],
+      "expected": "Behaviour at the edge value matches the requirement exactly, with no crash or silent failure.",
+      "test_data": {
+        "note": "synthetic placeholder"
+      },
+      "coverage_tags": [
+        "REQ-001-L2"
+      ],
+      "source_refs": [],
+      "risk": "Mock output: human review required before any real use.",
+      "status": "draft"
+    },
+    {
+      "id": "TC-008",
+      "title": "Boundary values: After that cutoff, the app shows a message to call the clinic.",
+      "type": "boundary",
+      "priority": "P0",
+      "preconditions": [
+        "Synthetic test account and synthetic data only"
+      ],
+      "steps": [
+        "Try one step inside the stated limit",
+        "Try exactly at the stated limit, then one step beyond it"
+      ],
+      "expected": "Inside and at the limit succeed as specified; beyond the limit is rejected with a clear message.",
+      "test_data": {
+        "note": "synthetic placeholder"
+      },
+      "coverage_tags": [
+        "REQ-001-L2"
+      ],
+      "source_refs": [],
+      "risk": "Mock output: human review required before any real use.",
+      "status": "draft"
+    },
+    {
+      "id": "TC-009",
+      "title": "Happy path: Each appointment allows at most 3 reschedules.",
+      "type": "positive",
+      "priority": "P0",
+      "preconditions": [
+        "Synthetic test account and synthetic data only"
+      ],
+      "steps": [
+        "Open the feature with synthetic test data",
+        "Perform the action described in the requirement line"
+      ],
+      "expected": "The described behaviour completes successfully and the result is visible to the user.",
+      "test_data": {
+        "note": "synthetic placeholder"
+      },
+      "coverage_tags": [
+        "REQ-001-L3"
+      ],
+      "source_refs": [],
+      "risk": "Mock output: human review required before any real use.",
+      "status": "draft"
+    },
+    {
+      "id": "TC-010",
+      "title": "Invalid input rejected: Each appointment allows at most 3 reschedules.",
+      "type": "negative",
+      "priority": "P1",
+      "preconditions": [
+        "Synthetic test account and synthetic data only"
+      ],
+      "steps": [
+        "Open the feature with synthetic test data",
+        "Submit invalid or missing input for the described action"
+      ],
+      "expected": "A clear validation error is shown and no state change is saved.",
+      "test_data": {
+        "note": "synthetic placeholder"
+      },
+      "coverage_tags": [
+        "REQ-001-L3"
+      ],
+      "source_refs": [],
+      "risk": "Mock output: human review required before any real use.",
+      "status": "draft"
+    },
+    {
+      "id": "TC-011",
+      "title": "Edge case: Each appointment allows at most 3 reschedules.",
+      "type": "edge",
+      "priority": "P1",
+      "preconditions": [
+        "Synthetic test account and synthetic data only"
+      ],
+      "steps": [
+        "Prepare synthetic data at the edge of the described rule",
+        "Perform the action once at the edge value"
+      ],
+      "expected": "Behaviour at the edge value matches the requirement exactly, with no crash or silent failure.",
+      "test_data": {
+        "note": "synthetic placeholder"
+      },
+      "coverage_tags": [
+        "REQ-001-L3"
+      ],
+      "source_refs": [],
+      "risk": "Mock output: human review required before any real use.",
+      "status": "draft"
+    },
+    {
+      "id": "TC-012",
+      "title": "Boundary values: Each appointment allows at most 3 reschedules.",
+      "type": "boundary",
+      "priority": "P0",
+      "preconditions": [
+        "Synthetic test account and synthetic data only"
+      ],
+      "steps": [
+        "Try one step inside the stated limit",
+        "Try exactly at the stated limit, then one step beyond it"
+      ],
+      "expected": "Inside and at the limit succeed as specified; beyond the limit is rejected with a clear message.",
+      "test_data": {
+        "note": "synthetic placeholder"
+      },
+      "coverage_tags": [
+        "REQ-001-L3"
+      ],
+      "source_refs": [],
+      "risk": "Mock output: human review required before any real use.",
+      "status": "draft"
+    }
+  ],
+  "run": {
+    "model": "mock-deterministic-v1",
+    "prompt_version": "generate-v1",
+    "provider": "mock",
+    "tokens": 0,
+    "cost_usd": 0,
+    "latency_ms": 0.4
+  },
+  "lines": [
+    {
+      "id": "REQ-001-L1",
+      "text": "A patient can reschedule a fictional clinic appointment up to 2 hours before its start time."
+    },
+    {
+      "id": "REQ-001-L2",
+      "text": "After that cutoff, the app shows a message to call the clinic."
+    },
+    {
+      "id": "REQ-001-L3",
+      "text": "Each appointment allows at most 3 reschedules."
+    }
+  ],
+  "input_flags": {
+    "pii_flags": [],
+    "injection_flags": [],
+    "synthetic_only_reminder": true
+  },
+  "validation_errors": [],
+  "coverage": {
+    "mapped_lines": 3,
+    "total_lines": 3,
+    "gaps": [],
+    "gap_texts": []
+  },
+  "quality": {
+    "score": 92,
+    "breakdown": {
+      "coverage_30": 30.0,
+      "type_balance_20": 20.0,
+      "traceability_15": 7.5,
+      "duplicates_inverse_15": 15.0,
+      "format_validity_10": 10,
+      "specificity_10": 10.0
+    },
+    "note": "Deterministic review aid. Score is not a coverage guarantee."
+  }
+}

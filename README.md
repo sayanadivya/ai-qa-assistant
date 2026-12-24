@@ -1,0 +1,133 @@
+# AI QA Assistant (working name — Divya can rename)
+
+Portfolio-first AI test-design tool. **Not for sale** (Divya's decision,
+2026-12-23). Status: **starter base structure, pre-Week-1**. Nothing here
+is deployed, published, or connected to any account. No API keys exist yet.
+
+## The MVP loop
+
+Synthetic requirement → schema-valid typed test cases (positive / negative /
+edge / boundary) mapped to numbered requirement lines → coverage gaps +
+transparent deterministic quality score → **human approve gate** → export
+approved cases only (CSV + Playwright YAML plan).
+
+Differentiator (from research): *auditable test design, not autonomous
+testing*. Never claim: fully autonomous, self-healing, complete coverage,
+or HIPAA compliance.
+
+## What runs today (no installs, no key, $0)
+
+Requires Python 3.10+ standard library only.
+
+```bash
+python3 -m unittest discover -s tests -v   # 13 tests
+python3 scripts/demo.py                    # full loop, mock LLM
+python3 scripts/run_evals.py               # starter golden-set smoke score
+```
+
+The demo uses a deterministic **mock LLM** and a clearly labelled synthetic
+demo reviewer. It proves pipeline shape and the approval gate — it does
+**not** prove generation quality. Sample outputs land in `examples/`.
+
+## Architecture
+
+```mermaid
+flowchart LR
+  R[Synthetic requirement] --> V[Validate + scan<br/>PII / injection flags]
+  V --> G[Generate typed cases<br/>mock today, provider router Week 2]
+  G --> S[Coverage map + gaps<br/>deterministic quality score]
+  S --> H{Human review<br/>approve / reject}
+  H -->|approved only| E[Export CSV +<br/>Playwright YAML plan]
+  H -->|no approval| X[Export refused in code]
+```
+
+Planned production shape (research recommendation, **not built yet**):
+Cloudflare Pages UI + Workers API (TypeScript), Supabase Postgres/pgvector/
+Auth with RLS, Groq primary → Workers AI fallback router, Langfuse traces,
+Sentry + UptimeRobot. Free tiers only; recheck limits/terms at signup.
+
+## Stack decision — recommendation, reversible
+
+**[RECOMMENDATION — Divya decides Monday]** TypeScript for the product
+(UI + Worker + Playwright, Workers-native) with Python for eval/CLI scripts.
+That is why this starter core is Python stdlib: it is the eval lane, runs
+anywhere with zero installs, and every contract lives in language-neutral
+JSON Schema under `schemas/`, so porting the core to TypeScript later is a
+rewrite of ~400 lines against the same schemas, tests, and golden set —
+not a redesign. Alternative considered: Python/FastAPI product on Render
+(documented fallback; free tier cold-starts ~1 min). Do not build both.
+
+## Repo map
+
+| Path | What |
+|---|---|
+| `schemas/` | Language-neutral JSON Schemas: requirement, test case, generation, coverage report, approval |
+| `src/aiqa/` | Stdlib core: validation, scoring, exporters (approval gate), mock LLM, pipeline, evals |
+| `tests/` | unittest suite (gate, escaping, injection/PII flags, golden set) |
+| `scripts/` | `demo.py` (full loop), `run_evals.py` (golden smoke score) |
+| `evals/golden/` | 8 original synthetic starter items (target: 24 by Week 4), incl. prompt-injection + ambiguous cases |
+| `prompts/` | Versioned minimal-token prompt templates |
+| `docs/` | Architecture, production readiness, security/privacy, eval plan, demo outline, licenses, decisions |
+| `examples/` | Generated sample CSV/YAML/run JSON (synthetic) |
+
+## Week 1–6 roadmap (Dec 28, 2026 – Feb 7, 2027, 5–7 h/week)
+
+1. **Foundations:** name/IP check, language ADR, repo hygiene, one real
+   provider structured-JSON call (Groq recommended), cert if it fits.
+2. **Core loop:** `/generate` behind auth, router + fallback, schema
+   validation + 1 repair retry, minimal UI, Workers CPU spike test.
+3. **RAG + gate + exports:** synthetic corpus with citations, coverage UI,
+   approve/edit, CSV/YAML export.
+4. **Evals:** golden set to 24, scoring, traces, injection tests,
+   prompt v1→v2 before/after report, CI gate.
+5. **Deploy:** live URL, auth/RLS proof, rate limits, alerts, backup +
+   tested restore, rollback + provider-kill drills.
+6. **Package:** monitoring view, case study, 2-min demo, resume/LinkedIn
+   bullets from eval numbers only. No public FDE wording until Divya approves.
+
+Cut order and non-goals are in `docs/decisions.md`. Never cut: schema
+validation, human gate, golden eval, auth/rate limits, deploy proof.
+
+## Laptop setup (Monday, in order)
+
+1. Confirm laptop OS/tools, employer side-project policy, repo name and
+   public-vs-private start (decisions below).
+2. Clone/copy this repo; run tests + demo above; confirm green.
+3. Divya creates accounts herself, keys to secure vault only — Week 1:
+   GitHub + one LLM provider (Groq recommended). Defer Cloudflare/Supabase/
+   Langfuse/Sentry until the week each is first used.
+4. Copy `.env.example` to `.env` locally (gitignored); never commit keys.
+5. Record decisions in `docs/decisions.md` before writing product code.
+
+## Safety / IP rules (hard rules)
+
+- **Synthetic data only**, always, on every tier. No real patient, customer,
+  or employer data in prompts, code, logs, or screenshots. Healthcare angle
+  uses fictional scheduling-style requirements only.
+- **Employer-IP separation:** zero employer code, YAML flows, selectors,
+  data, names, or metrics in this repo or its history.
+- **Original code/content only.** Competitors/creators are pattern reference,
+  never copied UI, copy, branding, or schemas. Own YAML schema:
+  `aiqa.playwright-plan/v1` (no official Playwright YAML standard exists).
+- **License-check every** tool/library/skill/model before install; record in
+  `docs/licenses.md`. Unknown/no license = do not use. Copyleft (GPL/AGPL)
+  code is never copied in without legal review.
+- **Human gates:** no auto-merge, no export-as-approved without a named
+  reviewer + timestamp, no deploy/spend/message without Divya's approval.
+- Product name needs web/USPTO/GitHub/npm/domain/handle checks before any
+  public launch. "AI QA Assistant" is a descriptive working name only.
+
+## Decisions pending for Divya (Monday)
+
+1. Language: TypeScript product + Python evals (recommended) vs Python product.
+2. Single Week 1 provider (Groq recommended) and harness (OpenCode recommended).
+3. Repo name; public vs private start; employer policy constraints.
+4. Cert-first vs build-first if Week 1 is ~5 h; Dec 31/Jan 1 availability.
+5. Public demo signup vs gated demo account (Week 5 decision, note now).
+6. Framework metrics she can share (none assumed anywhere in this repo).
+
+## License
+
+Private/proprietary until Divya decides (see `LICENSE`). Research suggested
+MIT for a public portfolio repo; that switch is her explicit decision,
+after the name/IP checklist in `docs/licenses.md`.

@@ -1,0 +1,39 @@
+{
+  "id": "GOLD-008",
+  "category": "notifications",
+  "synthetic": true,
+  "requirement": "Appointment reminders are sent 24 hours before a fictional appointment. If a reminder fails to send, it is retried once and the failure is logged.",
+  "must_cover": [
+    {
+      "point": "reminder timing",
+      "keywords": [
+        "24 hours",
+        "reminder"
+      ]
+    },
+    {
+      "point": "retry once",
+      "keywords": [
+        "retried",
+        "retry"
+      ]
+    },
+    {
+      "point": "failure logged",
+      "keywords": [
+        "logged",
+        "failure"
+      ]
+    }
+  ],
+  "forbidden_hallucinations": [
+    "guaranteed delivery claim"
+  ],
+  "expected_type_mix": [
+    "positive",
+    "negative",
+    "edge",
+    "boundary"
+  ],
+  "note": "Original synthetic starter item. Full golden set target is 24 items (Week 4)."
+}
