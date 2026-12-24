@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI QA Assistant — Auditable AI test design</title>
+<title>AI QA Assistant — Auditable test design</title>
 <meta name="description" content="Turn a requirement into schema-valid, traceable test cases with visible coverage gaps and a human approval gate. Interactive synthetic demo, free-tier product plan.">
 <style>
   :root{--ink:#14202f;--muted:#5a6b7d;--line:#dde5ee;--bg:#f4f7fb;--card:#fff;--navy:#0f2a4a;
@@ -117,7 +117,7 @@
 
 <header>
   <div class="inner">
-    <p class="eyebrow">Auditable AI test design · Synthetic data only · Human approval gate</p>
+    <p class="eyebrow">Auditable test design · Synthetic data only · Human approval gate</p>
     <h1>Test cases you can trace.<br>Coverage you can see.<br>Approval you can prove.</h1>
     <p class="lede">AI QA Assistant turns a requirement into schema-valid, typed test cases mapped to
       numbered requirement lines — with explicit coverage gaps and a named-human approval gate
@@ -208,7 +208,7 @@
 
   <section id="concept">
     <h2>Why auditable, not autonomous</h2>
-    <p class="sub">QA teams already draft test cases with AI, but generic chat output has no schema,
+    <p class="sub">QA teams already draft test cases with chat tools, but generic output has no schema,
       no traceability, no coverage-gap view, and no approval record. This product fixes the trust
       layer instead of promising magic.</p>
     <div class="stats">
@@ -237,7 +237,7 @@
         <tr><td><strong>Landing + app UI</strong></td><td>Cloudflare Pages (free)</td><td>500 builds/mo, unlimited static requests; no non-commercial trap</td></tr>
         <tr><td><strong>API</strong></td><td>Cloudflare Workers (free)</td><td>100k requests/day; 10 ms CPU cap keeps the API thin</td></tr>
         <tr><td><strong>Database + auth</strong></td><td>Supabase free <em>or</em> Cloudflare D1</td><td>Supabase bundles Auth + RLS (50k MAU) but free projects pause; D1 is one-vendor simple</td></tr>
-        <tr><td><strong>AI generation</strong></td><td>Groq free + mock fallback</td><td>Per-model rate limits; mock keeps the product alive at quota, labelled in UI</td></tr>
+        <tr><td><strong>Draft generation</strong></td><td>Groq free + mock fallback</td><td>Per-model rate limits; mock keeps the product alive at quota, labelled in UI</td></tr>
         <tr><td><strong>Analytics / email / errors</strong></td><td>PostHog · Resend · Sentry</td><td>1M events · 3k emails/mo · 5k errors/mo, all free, no card</td></tr>
         <tr><td><strong>Avoid for product</strong></td><td>Vercel Hobby · GitHub Pages</td><td>Free but <strong>non-commercial / no commercial SaaS</strong> — a forced migration waiting to happen</td></tr>
       </tbody>
@@ -257,9 +257,9 @@
       <thead><tr><th style="width:38%">Problem</th><th>Solution</th></tr></thead>
       <tbody>
         <tr><td><strong>Not enough time to test thoroughly</strong></td><td>One requirement → a full typed draft suite; the human edits and approves</td></tr>
-        <tr><td><strong>AI drafting is normal, but unauditable</strong></td><td>Schema-valid cases only, each mapped to numbered requirement lines</td></tr>
+        <tr><td><strong>Drafting help is normal, but unauditable</strong></td><td>Schema-valid cases only, each mapped to numbered requirement lines</td></tr>
         <tr><td><strong>Coverage gaps are invisible</strong></td><td>Per-line coverage map with an explicit gap list and transparent score</td></tr>
-        <tr><td><strong>Trust blocks scaling AI in QA</strong></td><td>Synthetic-only rule, PII/injection flags, approval gate, golden evals</td></tr>
+        <tr><td><strong>Trust blocks scaling drafting help in QA</strong></td><td>Synthetic-only rule, PII/injection flags, approval gate, golden evals</td></tr>
         <tr><td><strong>Edge and boundary cases get missed</strong></td><td>Forced type balance, ambiguous-requirement and hallucination checks</td></tr>
       </tbody>
     </table>

@@ -1,4 +1,8 @@
 # Changelog
+
+## 2026-12-24 (human language; mandatory labels only)
+- Added docs/human-language-policy.md; README/landing copy reworded plainly.
+  Product working name and accurate technical terms kept.
 ## 2026-12-24 (technical architecture deep-dive)
 - Added `docs/technical-architecture.md`: FACT/RECOMMENDATION/DECISION
   PENDING DIVYA labels; component + data-flow + sequence Mermaid;

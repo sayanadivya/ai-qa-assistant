@@ -1,6 +1,6 @@
 # AI QA Assistant (working name — Divya can rename)
 
-AI test-design tool. **Direction update 2026-12-24:** Divya wants a real
+A test-design tool that drafts cases for human review. **Direction update 2026-12-24:** Divya wants a real
 product for outside users, run entirely on free tiers (see
 [free-stack plan](docs/free-stack-and-deployment-plan.md)); this supersedes
 the earlier portfolio-first framing — record it in `docs/10-decisions.md`
@@ -180,4 +180,6 @@ after the name/IP checklist in `docs/07-security-and-compliance.md`.
 - [Security audit 2026-12-24](docs/security-audit-2026-12-24.md) — findings, fixes, loose ends.
 
 ## Saved concepts applied
-- [Saved reels/videos concepts — considered & applied](docs/saved-concepts-applied-2026-12-24.md) — every saved AI reel/video concept reviewed, original adaptations only, rejected items listed.
+- [Saved reels/videos concepts — considered & applied](docs/saved-concepts-applied-2026-12-24.md) — every saved reel/video concept reviewed, original adaptations only, rejected items listed.
+
+Human language: [docs/human-language-policy.md](docs/human-language-policy.md) — mandatory labels only, plain wording elsewhere.
