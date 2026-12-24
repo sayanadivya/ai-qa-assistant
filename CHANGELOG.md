@@ -12,3 +12,4 @@
 - Docs: architecture, production readiness, security/privacy, eval plan,
   demo outline, licenses/IP checklist, decisions/ADRs.
 - No accounts, keys, installs, deployment, or publishing. Local git only.
+- 2026-12-24: Documents reorganized 01–10 in repo only (business case, problems/solutions, personas/interviews, requirements added; licenses merged into 07).

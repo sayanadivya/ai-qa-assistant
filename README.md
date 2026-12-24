@@ -67,8 +67,21 @@ not a redesign. Alternative considered: Python/FastAPI product on Render
 | `scripts/` | `demo.py` (full loop), `run_evals.py` (golden smoke score) |
 | `evals/golden/` | 8 original synthetic starter items (target: 24 by Week 4), incl. prompt-injection + ambiguous cases |
 | `prompts/` | Versioned minimal-token prompt templates |
-| `docs/` | Architecture, production readiness, security/privacy, eval plan, demo outline, licenses, decisions |
+| `docs/` | Documents 01–10 (in this repo only), see below |
 | `examples/` | Generated sample CSV/YAML/run JSON (synthetic) |
+
+## Documents (in this repo only)
+
+1. [01 Business case](docs/01-business-case.md)
+2. [02 User problems and solutions](docs/02-user-problems-and-solutions.md)
+3. [03 User personas and interview guide](docs/03-user-personas-and-interview-guide.md)
+4. [04 Product requirements](docs/04-product-requirements.md)
+5. [05 Architecture](docs/05-architecture.md)
+6. [06 Production readiness](docs/06-production-readiness.md)
+7. [07 Security and compliance](docs/07-security-and-compliance.md)
+8. [08 Evaluation plan](docs/08-evaluation-plan.md)
+9. [09 Demo script](docs/09-demo-script.md)
+10. [10 Decisions](docs/10-decisions.md)
 
 ## Week 1–6 roadmap (Dec 28, 2026 – Feb 7, 2027, 5–7 h/week)
 
@@ -85,7 +98,7 @@ not a redesign. Alternative considered: Python/FastAPI product on Render
 6. **Package:** monitoring view, case study, 2-min demo, resume/LinkedIn
    bullets from eval numbers only. No public FDE wording until Divya approves.
 
-Cut order and non-goals are in `docs/decisions.md`. Never cut: schema
+Cut order and non-goals are in `docs/10-decisions.md`. Never cut: schema
 validation, human gate, golden eval, auth/rate limits, deploy proof.
 
 ## Laptop setup (Monday, in order)
@@ -97,7 +110,7 @@ validation, human gate, golden eval, auth/rate limits, deploy proof.
    GitHub + one LLM provider (Groq recommended). Defer Cloudflare/Supabase/
    Langfuse/Sentry until the week each is first used.
 4. Copy `.env.example` to `.env` locally (gitignored); never commit keys.
-5. Record decisions in `docs/decisions.md` before writing product code.
+5. Record decisions in `docs/10-decisions.md` before writing product code.
 
 ## Safety / IP rules (hard rules)
 
@@ -110,7 +123,7 @@ validation, human gate, golden eval, auth/rate limits, deploy proof.
   never copied UI, copy, branding, or schemas. Own YAML schema:
   `aiqa.playwright-plan/v1` (no official Playwright YAML standard exists).
 - **License-check every** tool/library/skill/model before install; record in
-  `docs/licenses.md`. Unknown/no license = do not use. Copyleft (GPL/AGPL)
+  `docs/07-security-and-compliance.md`. Unknown/no license = do not use. Copyleft (GPL/AGPL)
   code is never copied in without legal review.
 - **Human gates:** no auto-merge, no export-as-approved without a named
   reviewer + timestamp, no deploy/spend/message without Divya's approval.
@@ -130,4 +143,4 @@ validation, human gate, golden eval, auth/rate limits, deploy proof.
 
 Private/proprietary until Divya decides (see `LICENSE`). Research suggested
 MIT for a public portfolio repo; that switch is her explicit decision,
-after the name/IP checklist in `docs/licenses.md`.
+after the name/IP checklist in `docs/07-security-and-compliance.md`.
