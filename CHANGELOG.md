@@ -1,4 +1,17 @@
 # Changelog
+## 2026-12-24 (free-stack plan + landing/demo)
+- Direction update: real outside product, entirely on free tiers (record in
+  docs/10-decisions.md Monday; supersedes portfolio-first framing).
+- Added `docs/free-stack-and-deployment-plan.md`: verified Dec 2026 free
+  tiers with official URLs (Cloudflare Pages/Workers/D1, GitHub Pages,
+  Vercel, Netlify, Supabase, Groq, Sentry, PostHog, Resend, Hugging Face),
+  commercial-use trap, phased plan, $0 guardrails, upgrade triggers,
+  Monday signup steps. Facts/estimates/recommendations labelled.
+- Beautified `docs/overview.html` into a standalone product landing page
+  with an interactive synthetic demo in-browser (requirement -> typed
+  cases -> coverage/gaps -> named-reviewer approval -> CSV/YAML export
+  download; mock generator, no backend, no external assets, labelled demo).
+- README/SKILLS link both. Nothing deployed, published, or signed up for.
 ## 2026-12-24 (research update + overview)
 - Added `docs/research-update-2026-12-24.md`: Dec 23–24 research/work
   summary, free-cert findings, OpenCode/Groq recommendation (labelled),

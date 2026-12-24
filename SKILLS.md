@@ -1,9 +1,9 @@
 # SKILLS.md — AI QA Assistant skills, workflows, and agents
 
 How work gets done in this repo. Problem-solving product: documents live in
-this repo only, named 01–10 (see [README](README.md)). Portfolio-first, not
-for sale. Latest status: [research update 2026-12-24](docs/research-update-2026-12-24.md);
-visual summary: [overview page](docs/overview.html).
+this repo only, named 01–10 (see [README](README.md)). Direction 2026-12-24: real outside product, all free tiers. Latest status: [research update 2026-12-24](docs/research-update-2026-12-24.md);
+visual summary + interactive synthetic demo: [overview page](docs/overview.html);
+$0 product plan: [free-stack & deployment plan](docs/free-stack-and-deployment-plan.md).
 Agent operating rules: [AGENTS.md](AGENTS.md). Contribution rules:
 [CONTRIBUTING.md](CONTRIBUTING.md).
 
@@ -30,6 +30,8 @@ Agent operating rules: [AGENTS.md](AGENTS.md). Contribution rules:
 | Export | Approved cases only: CSV (formula-prefix neutralised) + Playwright YAML plan `aiqa.playwright-plan/v1`, TODO selectors, no sleeps | `src/aiqa/exporters.py`, `examples/` |
 | Golden evals | 8 synthetic starter items (target 24 by Week 4), incl. injection + ambiguous; format-valid + keyword recall smoke score | `evals/golden/`, `src/aiqa/evals.py`, `scripts/run_evals.py` |
 | Demo | Full loop end-to-end, mock LLM, labelled synthetic reviewer | `scripts/demo.py` |
+| Landing + browser demo | Standalone product landing; interactive synthetic demo (requirement → cases → coverage → approval → CSV/YAML export), mock generator, no backend/external assets | `docs/overview.html` |
+| Free-stack deployment | Verified free tiers, commercial-use trap, phases, $0 guardrails, upgrade triggers, Monday signups | `docs/free-stack-and-deployment-plan.md` |
 | Tests | Gate, escaping, injection/PII flags, golden set | `tests/test_core.py` |
 
 ## Agent workflow (FDE build loop)

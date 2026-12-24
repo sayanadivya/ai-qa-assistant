@@ -1,12 +1,16 @@
 # AI QA Assistant (working name — Divya can rename)
 
-Portfolio-first AI test-design tool. **Not for sale** (Divya's decision,
-2026-12-23). Status: **starter base structure, pre-Week-1**. Nothing here
+AI test-design tool. **Direction update 2026-12-24:** Divya wants a real
+product for outside users, run entirely on free tiers (see
+[free-stack plan](docs/free-stack-and-deployment-plan.md)); this supersedes
+the earlier portfolio-first framing — record it in `docs/10-decisions.md`
+on Monday. Status: **starter base structure, pre-Week-1**. Nothing here
 is deployed, published, or connected to any account. No API keys exist yet.
 Private repo: `sayanadivya/ai-qa-assistant` (personal project #1, QA-specific;
 project #2 is clinic-ops-copilot).
 
-**Start here:** [Overview page](docs/overview.html) ·
+**Start here:** [Overview / landing + interactive demo](docs/overview.html) ·
+[Free-stack & deployment plan](docs/free-stack-and-deployment-plan.md) ·
 [Research update 2026-12-24](docs/research-update-2026-12-24.md) ·
 [SKILLS.md](SKILLS.md) (skills/workflows/agents + hard rules) ·
 [AGENTS.md](AGENTS.md) · [CONTRIBUTING.md](CONTRIBUTING.md) ·
@@ -91,10 +95,14 @@ not a redesign. Alternative considered: Python/FastAPI product on Render
 9. [09 Demo script](docs/09-demo-script.md)
 10. [10 Decisions](docs/10-decisions.md)
 
-Plus: [Research update 2026-12-24](docs/research-update-2026-12-24.md)
+Plus: [Free-stack & deployment plan](docs/free-stack-and-deployment-plan.md)
+(verified Dec 2026 free tiers, commercial-use trap, phases, $0 guardrails,
+upgrade triggers, Monday signups), [Research update 2026-12-24](docs/research-update-2026-12-24.md)
 (Dec 23–24 summary, Monday Dec 28 laptop setup, open decisions) and the
-standalone [overview page](docs/overview.html) (open it in a browser;
-no external assets).
+standalone [overview page](docs/overview.html) — product landing with an
+interactive synthetic demo (requirement → cases → coverage → approval →
+export, mock generator in-browser; open it in a browser, no external
+assets, no backend).
 
 ## Week 1–6 roadmap (Dec 28, 2026 – Feb 7, 2027, 5–7 h/week)
 

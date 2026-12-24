@@ -3,341 +3,512 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI QA Assistant — Overview</title>
-<meta name="description" content="Auditable AI test design: schema-valid, traceable test cases with visible coverage gaps and a human approval gate. Portfolio project, synthetic data only.">
+<title>AI QA Assistant — Auditable AI test design</title>
+<meta name="description" content="Turn a requirement into schema-valid, traceable test cases with visible coverage gaps and a human approval gate. Interactive synthetic demo, free-tier product plan.">
 <style>
-  :root{
-    --ink:#16202e; --muted:#5a6b7d; --line:#dde5ee; --bg:#f4f7fb; --card:#ffffff;
-    --navy:#0f2a4a; --teal:#0e7c86; --teal-soft:#e6f4f5; --amber:#9a6a12; --amber-soft:#fdf3dd;
-    --green:#1c7a3f; --green-soft:#e7f5ec; --radius:14px;
-    --shadow:0 1px 2px rgba(15,42,74,.05),0 8px 24px rgba(15,42,74,.06);
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
+  :root{--ink:#14202f;--muted:#5a6b7d;--line:#dde5ee;--bg:#f4f7fb;--card:#fff;--navy:#0f2a4a;
+    --teal:#0e7c86;--teal-soft:#e6f4f5;--amber:#9a6a12;--amber-soft:#fdf3dd;--green:#1c7a3f;
+    --green-soft:#e7f5ec;--red:#b3261e;--red-soft:#fdeceb;--radius:14px;
+    --shadow:0 1px 2px rgba(15,42,74,.05),0 10px 28px rgba(15,42,74,.07)}
+  *{box-sizing:border-box} html{scroll-behavior:smooth}
   body{margin:0;background:var(--bg);color:var(--ink);
-    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;}
-  a{color:var(--teal);text-decoration:none}
-  a:hover{text-decoration:underline}
-  .wrap{max-width:1020px;margin:0 auto;padding:0 22px 72px}
-
-  /* Header */
-  header{background:linear-gradient(135deg,#0c2340 0%,#123a63 58%,#0e7c86 130%);color:#fff;
-    padding:56px 22px 44px;margin-bottom:34px}
-  header .inner{max-width:1020px;margin:0 auto}
+    font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+  a{color:var(--teal);text-decoration:none} a:hover{text-decoration:underline}
+  .wrap{max-width:1060px;margin:0 auto;padding:0 22px 72px}
+  header{background:linear-gradient(135deg,#0a1f3a 0%,#123a63 55%,#0e7c86 135%);color:#fff;padding:64px 22px 48px;margin-bottom:36px}
+  header .inner{max-width:1060px;margin:0 auto}
   .eyebrow{font-size:12.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#9fd8dc;margin:0 0 14px}
-  h1{font-size:clamp(32px,5vw,48px);line-height:1.12;margin:0 0 14px;font-weight:750;letter-spacing:-.01em}
-  .lede{font-size:clamp(17px,2.4vw,20px);line-height:1.55;color:#d7e6f5;max-width:760px;margin:0 0 24px}
+  h1{font-size:clamp(34px,5.4vw,54px);line-height:1.08;margin:0 0 16px;font-weight:780;letter-spacing:-.015em}
+  .lede{font-size:clamp(17px,2.4vw,21px);line-height:1.55;color:#d7e6f5;max-width:780px;margin:0 0 26px}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:26px}
+  .btn{display:inline-block;border:1px solid transparent;border-radius:999px;padding:11px 22px;
+    font-size:15px;font-weight:650;cursor:pointer;font-family:inherit}
+  .btn.primary{background:#fff;color:var(--navy)} .btn.primary:hover{text-decoration:none;background:#eaf4ff}
+  .btn.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.45)}
+  .btn.ghost:hover{background:rgba(255,255,255,.14);text-decoration:none}
+  .btn.teal{background:var(--teal);color:#fff} .btn.teal:hover{background:#0a646d}
+  .btn.line{background:#fff;color:var(--navy);border-color:var(--line)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
   .badges{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
   .badges li{font-size:13px;font-weight:600;color:#eaf4ff;border:1px solid rgba(255,255,255,.35);
     border-radius:999px;padding:4px 12px;background:rgba(255,255,255,.08)}
-  nav.toc{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
-  nav.toc a{color:#fff;font-size:14px;font-weight:600;border:1px solid rgba(255,255,255,.4);
-    padding:6px 14px;border-radius:999px}
-  nav.toc a:hover{background:rgba(255,255,255,.14);text-decoration:none}
-
-  /* Sections & cards */
-  section{margin:0 0 34px}
-  h2{font-size:25px;line-height:1.25;margin:0 0 6px;color:var(--navy);letter-spacing:-.01em}
+  section{margin:0 0 38px}
+  h2{font-size:26px;line-height:1.25;margin:0 0 6px;color:var(--navy);letter-spacing:-.01em}
   h3{font-size:17px;margin:0 0 6px;color:var(--navy)}
-  .sub{color:var(--muted);margin:0 0 18px;max-width:780px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:var(--shadow);padding:22px 24px}
-  .grid{display:grid;gap:16px}
-  .grid.c2{grid-template-columns:repeat(2,1fr)}
-  .grid.c3{grid-template-columns:repeat(3,1fr)}
-  @media(max-width:820px){.grid.c2,.grid.c3{grid-template-columns:1fr}}
-  p{margin:0 0 12px} p:last-child{margin-bottom:0}
+  .sub{color:var(--muted);margin:0 0 18px;max-width:800px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px 24px}
+  .grid{display:grid;gap:16px}.grid.c2{grid-template-columns:repeat(2,1fr)}.grid.c3{grid-template-columns:repeat(3,1fr)}
+  @media(max-width:860px){.grid.c2,.grid.c3{grid-template-columns:1fr}}
+  p{margin:0 0 12px}p:last-child{margin-bottom:0}
   .small{font-size:14px;color:var(--muted)}
-  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;
-    border-radius:6px;padding:2px 8px;margin-bottom:10px}
-  .tag.decision{background:var(--green-soft);color:var(--green)}
-  .tag.rec{background:var(--teal-soft);color:var(--teal)}
-  .tag.open{background:var(--amber-soft);color:var(--amber)}
-  ul.tight{margin:8px 0 0;padding-left:20px}
-  ul.tight li{margin:4px 0}
-
-  /* Stats */
+  .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:6px;padding:2px 8px;margin-bottom:10px}
+  .tag.decision{background:var(--green-soft);color:var(--green)} .tag.rec{background:var(--teal-soft);color:var(--teal)}
+  .tag.open{background:var(--amber-soft);color:var(--amber)} .tag.demo{background:var(--red-soft);color:var(--red)}
+  ul.tight{margin:8px 0 0;padding-left:20px} ul.tight li{margin:4px 0}
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-  @media(max-width:820px){.stats{grid-template-columns:repeat(2,1fr)}}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-    box-shadow:var(--shadow);padding:18px 20px;text-align:left}
-  .stat .n{font-size:30px;font-weight:750;color:var(--navy);line-height:1.1}
+  @media(max-width:860px){.stats{grid-template-columns:repeat(2,1fr)}}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:18px 20px}
+  .stat .n{font-size:30px;font-weight:780;color:var(--navy);line-height:1.1}
   .stat .l{font-size:13.5px;color:var(--muted);margin-top:4px}
-
-  /* MVP loop */
-  .loop{display:grid;grid-template-columns:repeat(5,1fr);gap:0;align-items:stretch}
-  @media(max-width:820px){.loop{grid-template-columns:1fr}}
-  .step{position:relative;background:var(--card);border:1px solid var(--line);padding:18px 18px 16px}
-  .step:first-child{border-radius:var(--radius) 0 0 var(--radius)}
-  .step:last-child{border-radius:0 var(--radius) var(--radius) 0}
-  @media(max-width:820px){.step{border-radius:0}.step:first-child{border-radius:var(--radius) var(--radius) 0 0}
+  .loop{display:grid;grid-template-columns:repeat(5,1fr)}
+  @media(max-width:860px){.loop{grid-template-columns:1fr}}
+  .step{background:var(--card);border:1px solid var(--line);padding:18px}
+  .step:first-child{border-radius:var(--radius) 0 0 var(--radius)} .step:last-child{border-radius:0 var(--radius) var(--radius) 0}
+  @media(max-width:860px){.step{border-radius:0}.step:first-child{border-radius:var(--radius) var(--radius) 0 0}
     .step:last-child{border-radius:0 0 var(--radius) var(--radius)}}
-  .step .num{width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;
-    font-size:13.5px;font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
-  .step.gate{background:var(--amber-soft)}
-  .step.gate .num{background:var(--amber)}
-  .step h3{font-size:15.5px}
-  .step p{font-size:13.5px;color:var(--muted)}
-
-  /* Tables */
+  .step .num{width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-size:13.5px;
+    font-weight:700;display:flex;align-items:center;justify-content:center;margin-bottom:10px}
+  .step.gate{background:var(--amber-soft)} .step.gate .num{background:var(--amber)}
+  .step h3{font-size:15.5px}.step p{font-size:13.5px;color:var(--muted)}
   table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);
     border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow)}
-  th,td{text-align:left;padding:13px 16px;vertical-align:top;border-bottom:1px solid var(--line);font-size:15px}
-  th{background:#eef3f9;color:var(--navy);font-size:13px;letter-spacing:.05em;text-transform:uppercase}
+  th,td{text-align:left;padding:12px 15px;vertical-align:top;border-bottom:1px solid var(--line);font-size:14.5px}
+  th{background:#eef3f9;color:var(--navy);font-size:12.5px;letter-spacing:.05em;text-transform:uppercase}
   tr:last-child td{border-bottom:none}
-  @media(max-width:640px){th,td{padding:11px 12px;font-size:14px}}
-
-  /* Docs list */
   .docs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-  @media(max-width:820px){.docs{grid-template-columns:1fr}}
+  @media(max-width:860px){.docs{grid-template-columns:1fr}}
   .doc{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);
     border-radius:var(--radius);padding:16px 18px;box-shadow:var(--shadow);color:var(--ink)}
   .doc:hover{border-color:var(--teal);text-decoration:none}
-  .doc .no{font-weight:750;color:var(--teal);font-size:15px;min-width:26px}
-  .doc .t{font-weight:650;color:var(--navy)}
+  .doc .no{font-weight:780;color:var(--teal);min-width:26px}.doc .t{font-weight:650;color:var(--navy)}
   .doc .d{font-size:13.5px;color:var(--muted)}
-
-  /* Checklist */
-  .check{list-style:none;margin:0;padding:0}
-  .check li{padding:9px 0 9px 34px;position:relative;border-bottom:1px solid var(--line)}
-  .check li:last-child{border-bottom:none}
-  .check li::before{content:"";position:absolute;left:2px;top:13px;width:16px;height:16px;
-    border:2px solid var(--teal);border-radius:4px;background:#fff}
-  code{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:.92em;
-    background:#eef3f9;border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--navy)}
-  pre{background:var(--navy);color:#e6f0fb;border-radius:var(--radius);padding:18px 20px;overflow-x:auto;
-    font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:14px;line-height:1.6;margin:0}
-  pre code{background:none;border:none;color:inherit;padding:0}
-  .callout{border-left:4px solid var(--amber);background:var(--amber-soft);border-radius:0 var(--radius) var(--radius) 0;
-    padding:16px 20px}
+  code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-size:.92em;background:#eef3f9;
+    border:1px solid var(--line);border-radius:6px;padding:1px 6px;color:var(--navy)}
+  .callout{border-left:4px solid var(--amber);background:var(--amber-soft);border-radius:0 var(--radius) var(--radius) 0;padding:16px 20px}
   .callout.teal{border-left-color:var(--teal);background:var(--teal-soft)}
   footer{border-top:1px solid var(--line);padding-top:22px;color:var(--muted);font-size:14px}
-  @media print{body{background:#fff}header{padding:32px 22px}.card,table,.doc,.stat{box-shadow:none}
-    nav.toc{display:none}a{color:var(--navy)}}
+  /* Demo */
+  .demo-shell{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+  .demo-head{background:var(--navy);color:#fff;padding:16px 22px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+  .demo-head strong{font-size:16px}
+  .demo-head .pill{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;
+    background:#f5c542;color:#3a2c00;border-radius:999px;padding:3px 11px}
+  .demo-body{padding:22px}
+  .presets{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .chip{border:1px solid var(--line);background:#fff;color:var(--navy);border-radius:999px;
+    padding:6px 14px;font-size:13.5px;font-weight:600;cursor:pointer;font-family:inherit}
+  .chip:hover,.chip.active{border-color:var(--teal);background:var(--teal-soft)}
+  label.flabel{display:block;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0 0 7px}
+  textarea,input[type=text]{width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+    font:15px/1.55 inherit;color:var(--ink);background:#fbfcfe}
+  textarea{min-height:128px;resize:vertical}
+  textarea:focus,input:focus{outline:2px solid var(--teal);outline-offset:1px}
+  .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:14px}
+  .status{font-size:14px;color:var(--muted)} .status.err{color:var(--red);font-weight:600}
+  .status.ok{color:var(--green);font-weight:600}
+  .hidden{display:none}
+  .type{display:inline-block;font-size:11px;font-weight:750;letter-spacing:.05em;text-transform:uppercase;
+    border-radius:6px;padding:2px 8px;white-space:nowrap}
+  .type.positive{background:var(--green-soft);color:var(--green)} .type.negative{background:var(--red-soft);color:var(--red)}
+  .type.edge{background:var(--amber-soft);color:var(--amber)} .type.boundary{background:var(--teal-soft);color:var(--teal)}
+  .covline{display:grid;grid-template-columns:44px 1fr 130px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line)}
+  .covline:last-child{border-bottom:none}
+  .bar{height:9px;background:#e8eef5;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .45s ease}
+  .bar i.gap{background:var(--red)}
+  .score{font-size:42px;font-weight:800;color:var(--navy);line-height:1}
+  .gate-box{background:var(--amber-soft);border:1px solid #ecd9a8;border-radius:var(--radius);padding:18px 20px}
+  @media(max-width:640px){.covline{grid-template-columns:38px 1fr}.covline .bar{display:none}
+    th,td{padding:10px;font-size:13.5px}.demo-body{padding:16px}}
+  @media print{body{background:#fff}header{padding:32px 22px}.cta,.presets{display:none}}
 </style>
 </head>
 <body>
 
 <header>
   <div class="inner">
-    <p class="eyebrow">Portfolio project · Synthetic data only · Human approval gate</p>
-    <h1>AI QA Assistant</h1>
-    <p class="lede">Auditable AI test design. A requirement becomes schema-valid, traceable
-      test cases with visible coverage gaps — and nothing exports until a named human approves it.</p>
+    <p class="eyebrow">Auditable AI test design · Synthetic data only · Human approval gate</p>
+    <h1>Test cases you can trace.<br>Coverage you can see.<br>Approval you can prove.</h1>
+    <p class="lede">AI QA Assistant turns a requirement into schema-valid, typed test cases mapped to
+      numbered requirement lines — with explicit coverage gaps and a named-human approval gate
+      before anything exports. Built to run for real outside users, entirely on free tiers.</p>
+    <div class="cta">
+      <a class="btn primary" href="#demo">Try the interactive demo</a>
+      <a class="btn ghost" href="free-stack-and-deployment-plan.md">Free-stack &amp; deployment plan</a>
+      <a class="btn ghost" href="#docs">Product documents</a>
+    </div>
     <ul class="badges">
       <li>Working name — rename pending</li>
-      <li>Portfolio-first, not for sale</li>
-      <li>Starter built · pre-Week-1</li>
+      <li>Real product, $0 free-tier stack</li>
       <li>13 tests passing</li>
-      <li>$0 · no API key yet</li>
+      <li>No backend in this demo</li>
+      <li>Never autonomous, never self-healing claims</li>
     </ul>
-    <nav class="toc" aria-label="On this page">
-      <a href="#concept">Concept</a>
-      <a href="#problems">Problems &amp; solutions</a>
-      <a href="#mvp">MVP loop</a>
-      <a href="#docs">Documents 01–10</a>
-      <a href="#research">Research update</a>
-      <a href="#monday">Monday setup</a>
-      <a href="#decisions">Open decisions</a>
-    </nav>
   </div>
 </header>
 
 <div class="wrap">
 
-  <section id="concept">
-    <h2>The concept</h2>
-    <p class="sub">QA teams already use AI to draft test cases, but generic chat output is hard
-      to trust: no schema, no traceability to requirement lines, no coverage-gap view, no approval
-      record. This product makes AI test design <strong>auditable</strong> instead of autonomous.</p>
-    <div class="stats">
-      <div class="stat"><div class="n">13</div><div class="l">unit tests passing, standard library only</div></div>
-      <div class="stat"><div class="n">8 → 24</div><div class="l">synthetic golden eval items (starter → Week 4 target)</div></div>
-      <div class="stat"><div class="n">5</div><div class="l">language-neutral JSON Schemas as contracts</div></div>
-      <div class="stat"><div class="n">$0</div><div class="l">spent so far; free tiers first, always</div></div>
-    </div>
-  </section>
-
-  <section id="problems">
-    <h2>User problems &amp; solutions</h2>
-    <p class="sub">Grounded in labelled vendor-survey research; full evidence and sources in
-      <a href="02-user-problems-and-solutions.md">02 User problems and solutions</a>.</p>
-    <table>
-      <thead><tr><th style="width:38%">Problem</th><th>Solution in this product</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Not enough time to test thoroughly</strong> — the most prevalent QA challenge in recent surveys</td>
-            <td>One requirement → a full typed draft suite in one run; the human edits and approves instead of starting from a blank page</td></tr>
-        <tr><td><strong>AI drafting is normal, but unauditable</strong> — chat output has no schema or provenance</td>
-            <td>JSON-Schema-valid cases only; every case maps to numbered requirement lines; invalid or untraceable output is rejected in code</td></tr>
-        <tr><td><strong>Coverage gaps are invisible</strong> — headline percentages hide which sentence has no test</td>
-            <td>Per-line coverage map with an explicit gap list, plus a transparent deterministic quality score</td></tr>
-        <tr><td><strong>Trust blocks scaling AI in QA</strong> — privacy, hallucination, no approval record</td>
-            <td>Synthetic-data-only rule, PII / prompt-injection flags, named-reviewer approval gate, golden-set evals</td></tr>
-        <tr><td><strong>Edge and boundary cases get missed</strong> under deadline pressure</td>
-            <td>Forced type balance — positive / negative / edge / boundary — with ambiguous-requirement and forbidden-hallucination checks</td></tr>
-      </tbody>
-    </table>
-    <p class="small" style="margin-top:12px">Primary users: Senior SDET, QA lead, manual QA tester,
-      product manager, and regulated-industry QA — see
-      <a href="03-user-personas-and-interview-guide.md">03 Personas &amp; interview guide</a>.
-      Never claimed: fully autonomous testing, self-healing, complete coverage, or HIPAA compliance.</p>
-  </section>
-
-  <section id="mvp">
-    <h2>The MVP loop</h2>
-    <p class="sub">Built today as a mock-LLM starter that proves the pipeline shape and the gate;
-      a real provider router is Week 2 work. Detail in
-      <a href="04-product-requirements.md">04 Product requirements</a> and
-      <a href="05-architecture.md">05 Architecture</a>.</p>
-    <div class="loop">
-      <div class="step"><div class="num">1</div><h3>Synthetic requirement</h3>
-        <p>Numbered lines, length-capped, scanned for PII and prompt-injection markers. Treated as data, never instructions.</p></div>
-      <div class="step"><div class="num">2</div><h3>Typed test cases</h3>
-        <p>Positive / negative / edge / boundary, schema-valid, each mapped to the requirement lines it covers.</p></div>
-      <div class="step"><div class="num">3</div><h3>Coverage &amp; score</h3>
-        <p>Coverage map, explicit gaps, duplicates flagged, deterministic quality score with a visible rubric.</p></div>
-      <div class="step gate"><div class="num">4</div><h3>Human approve gate</h3>
-        <p>A named reviewer approves specific cases. No approval, no export — enforced in code, covered by tests.</p></div>
-      <div class="step"><div class="num">5</div><h3>Approved-only export</h3>
-        <p>CSV (formula-prefix neutralised) and a Playwright YAML plan with TODO selectors — never invented ones.</p></div>
-    </div>
-    <div class="grid c2" style="margin-top:16px">
-      <div class="card">
-        <span class="tag decision">In scope</span>
-        <ul class="tight">
-          <li>The loop above, end to end</li>
-          <li>Golden evals (8 → 24) with a CI regression gate</li>
-          <li>Synthetic-corpus RAG with citations (Week 3)</li>
-          <li>Auth + rate limits before any public link</li>
-          <li>Deployed synthetic demo, 2-minute demo, case study</li>
-        </ul>
+  <section id="demo">
+    <h2>Interactive demo</h2>
+    <p class="sub">The full product loop, running entirely in your browser with a deterministic
+      mock generator — the same shape the real Groq-backed generator will follow, including the
+      approval gate. Edit the requirement, generate, review coverage, approve as a named reviewer,
+      then export. Nothing leaves this page.</p>
+    <div class="demo-shell">
+      <div class="demo-head">
+        <strong>Requirement → test cases → coverage → approval → export</strong>
+        <span class="pill">Demo · synthetic · mock generator</span>
       </div>
-      <div class="card">
-        <span class="tag open">Out of scope (v1)</span>
-        <ul class="tight">
-          <li>Autonomous test execution and self-healing</li>
-          <li>Agents / tool-calling</li>
-          <li>Real customer, patient, or employer data — ever</li>
-          <li>Branded Jira / TestRail exports, uploads, billing</li>
-          <li>Any metric not measured by this project's own evals</li>
-        </ul>
-      </div>
-    </div>
-  </section>
+      <div class="demo-body">
+        <div class="presets" role="group" aria-label="Synthetic example requirements">
+          <button type="button" class="chip active" data-preset="clinic">Clinic reschedule</button>
+          <button type="button" class="chip" data-preset="password">Password reset</button>
+          <button type="button" class="chip" data-preset="cart">Cart discount</button>
+        </div>
+        <label class="flabel" for="req">Synthetic requirement (one rule per line — never paste real customer, patient, or employer data)</label>
+        <textarea id="req" spellcheck="false"></textarea>
+        <div class="row">
+          <button type="button" class="btn teal" id="generate">Generate test cases</button>
+          <span class="status" id="status" aria-live="polite">Mock generator ready. Lines containing “TBD” are flagged ambiguous and left as coverage gaps — on purpose.</span>
+        </div>
 
-  <section id="docs">
-    <h2>Documents 01–10</h2>
-    <p class="sub">The full product record lives in this repo. Start with the
-      <a href="../README.md">README</a> index and <a href="../SKILLS.md">SKILLS.md</a>
-      (skills, workflows, hard rules).</p>
-    <div class="docs">
-      <a class="doc" href="01-business-case.md"><span class="no">01</span><span><span class="t">Business case</span><br><span class="d">Why auditable test design, MVP scope, pitches, success criteria</span></span></a>
-      <a class="doc" href="02-user-problems-and-solutions.md"><span class="no">02</span><span><span class="t">User problems &amp; solutions</span><br><span class="d">Five sourced problems, before/after, value metrics to measure</span></span></a>
-      <a class="doc" href="03-user-personas-and-interview-guide.md"><span class="no">03</span><span><span class="t">Personas &amp; interview guide</span><br><span class="d">Five personas and the FDE discovery interview script</span></span></a>
-      <a class="doc" href="04-product-requirements.md"><span class="no">04</span><span><span class="t">Product requirements</span><br><span class="d">Functional, safety, and acceptance requirements for v1</span></span></a>
-      <a class="doc" href="05-architecture.md"><span class="no">05</span><span><span class="t">Architecture</span><br><span class="d">Starter core today; planned free-tier production shape and ADRs</span></span></a>
-      <a class="doc" href="06-production-readiness.md"><span class="no">06</span><span><span class="t">Production readiness</span><br><span class="d">The hard gate before any public link — evidence or N/A, never skipped</span></span></a>
-      <a class="doc" href="07-security-and-compliance.md"><span class="no">07</span><span><span class="t">Security &amp; compliance</span><br><span class="d">Hard rules, starter controls, license &amp; IP checklist</span></span></a>
-      <a class="doc" href="08-evaluation-plan.md"><span class="no">08</span><span><span class="t">Evaluation plan</span><br><span class="d">Golden set, scoring, CI gate — proof, not generation hype</span></span></a>
-      <a class="doc" href="09-demo-script.md"><span class="no">09</span><span><span class="t">Demo script</span><br><span class="d">2-minute and 5-minute demo outlines; metrics stay placeholders</span></span></a>
-      <a class="doc" href="10-decisions.md"><span class="no">10</span><span><span class="t">Decisions</span><br><span class="d">Recorded decisions, cut order, and what is pending</span></span></a>
-    </div>
-  </section>
+        <div id="results" class="hidden">
+          <h3 style="margin-top:26px">Generated test cases</h3>
+          <p class="small">Tick the cases a reviewer approves. Unapproved cases never export.</p>
+          <div style="overflow-x:auto">
+          <table id="cases" aria-label="Generated test cases">
+            <thead><tr><th>Approve</th><th>ID</th><th>Test case</th><th>Type</th><th>Covers</th><th>Expected result</th></tr></thead>
+            <tbody></tbody>
+          </table>
+          </div>
 
-  <section id="research">
-    <h2>Research update — Dec 23–24, 2026</h2>
-    <p class="sub">Full record: <a href="research-update-2026-12-24.md">research-update-2026-12-24.md</a>.
-      Labels matter — decisions, facts, recommendations, and unknowns are kept separate throughout.</p>
-    <div class="grid c3">
-      <div class="card">
-        <span class="tag decision">Built</span>
-        <h3>Starter base, pre-Week-1</h3>
-        <p>JSON Schemas, Python standard-library core, approval gate in code, CSV/YAML exporters,
-           8 synthetic golden items, docs 01–10. <strong>13 tests passing</strong>; demo and eval
-           smoke run with no installs, no key, $0.</p>
-      </div>
-      <div class="card">
-        <span class="tag rec">Recommendation</span>
-        <h3>OpenCode harness, Groq provider</h3>
-        <p>OpenCode (MIT) as the one Week 1 harness; Groq as the single first provider, with a
-           Groq → Workers AI router planned. free-claude-code is AGPL-3.0-only — experiment only,
-           never the foundation.</p>
-      </div>
-      <div class="card">
-        <span class="tag rec">Verified</span>
-        <h3>Free certifications</h3>
-        <p>Microsoft + LinkedIn Career Essentials is still free (~4 h). Hugging Face Agents and
-           OpenAI Academy evals/RAG badges fit the plan. Corrections: DeepLearning.AI gives no free
-           certificate; Google AI Essentials is not free; AWS AI Practitioner exam is $100.</p>
-      </div>
-    </div>
-    <div class="callout teal" style="margin-top:16px">
-      <p><strong>Roadmap:</strong> 6 weeks, Mon Dec 28, 2026 – Sun Feb 7, 2027, 5–7 h/week —
-        foundations → core loop → RAG + gate + exports → evals → deploy → package.
-        Never cut: schema validation, human gate, golden eval, auth/rate limits, deploy proof, case study.</p>
-    </div>
-  </section>
+          <div class="grid c2" style="margin-top:18px">
+            <div class="card" style="box-shadow:none">
+              <h3>Coverage by requirement line</h3>
+              <div id="coverage"></div>
+              <p class="small" id="gaps" style="margin-top:10px"></p>
+            </div>
+            <div class="card" style="box-shadow:none">
+              <h3>Deterministic quality score</h3>
+              <div class="score" id="score">–</div>
+              <p class="small" id="score-why" style="margin-top:8px"></p>
+              <p class="small">Transparent rubric, no model judging itself: line coverage,
+                type balance (positive / negative / edge / boundary), ambiguity flags.</p>
+            </div>
+          </div>
 
-  <section id="monday">
-    <h2>Monday Dec 28 — laptop setup</h2>
-    <p class="sub">Surface Pro 7 (model 1866), 128 GB, reset fresh — so Monday stays minimal:
-      <strong>Chrome, VS Code, and Git only initially.</strong> Personal accounts only;
-      Divya signs into everything herself. Full checklist in the
-      <a href="research-update-2026-12-24.md">research update</a>.</p>
-    <div class="grid c2">
-      <div class="card">
-        <h3>Setup checklist</h3>
-        <ul class="check">
-          <li>Confirm backups, finish the reset, run Windows Update, note free disk space</li>
-          <li>Install Chrome, VS Code, Git for Windows — official sources only</li>
-          <li>Sign in to GitHub as <code>@sayanadivya</code> (personal) in Chrome</li>
-          <li>Clone the private repo: <code>git clone https://github.com/sayanadivya/ai-qa-assistant.git</code></li>
-          <li>Check Python first: <code>py --version</code> — install from python.org only if no real 3.10+ exists</li>
-          <li>Record the open decisions in <a href="10-decisions.md">10 Decisions</a></li>
-        </ul>
-      </div>
-      <div>
-        <pre><code># from the repo folder — expect 13 tests, OK
-py -m unittest discover -s tests -v
-
-# full loop, mock LLM, no key, $0
-py scripts\demo.py
-py scripts\run_evals.py</code></pre>
-        <div class="callout" style="margin-top:16px">
-          <p><strong>Not Monday:</strong> no provider keys, no Cloudflare/Supabase accounts,
-             no Docker or local models on a 128 GB disk, and no push, publish, deploy,
-             or spend without Divya's explicit approval.</p>
+          <div class="gate-box" style="margin-top:18px">
+            <h3>Human approval gate</h3>
+            <p class="small" style="color:#6b5510">Export is refused until a named reviewer approves
+              specific cases — the same rule enforced in the product code and covered by tests.</p>
+            <label class="flabel" for="reviewer" style="margin-top:12px">Reviewer name</label>
+            <input type="text" id="reviewer" placeholder="e.g. demo-reviewer (synthetic)" autocomplete="off">
+            <div class="row">
+              <button type="button" class="btn teal" id="approve">Approve ticked cases</button>
+              <button type="button" class="btn line" id="export-csv" disabled>Export CSV (approved only)</button>
+              <button type="button" class="btn line" id="export-yaml" disabled>Export Playwright YAML plan</button>
+            </div>
+            <p class="status" id="gate-status" aria-live="polite" style="margin-top:10px"></p>
+          </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="decisions">
-    <h2>Open decisions for Divya</h2>
-    <p class="sub">Nothing below is assumed anywhere in this repo. Each gets recorded in
-      <a href="10-decisions.md">10 Decisions</a> when Divya calls it.</p>
+  <section id="concept">
+    <h2>Why auditable, not autonomous</h2>
+    <p class="sub">QA teams already draft test cases with AI, but generic chat output has no schema,
+      no traceability, no coverage-gap view, and no approval record. This product fixes the trust
+      layer instead of promising magic.</p>
+    <div class="stats">
+      <div class="stat"><div class="n">13</div><div class="l">unit tests passing, standard library only</div></div>
+      <div class="stat"><div class="n">8 → 24</div><div class="l">synthetic golden eval items (starter → target)</div></div>
+      <div class="stat"><div class="n">5</div><div class="l">language-neutral JSON Schemas as contracts</div></div>
+      <div class="stat"><div class="n">$0</div><div class="l">monthly stack cost until an upgrade trigger fires</div></div>
+    </div>
+    <div class="loop" style="margin-top:18px">
+      <div class="step"><div class="num">1</div><h3>Synthetic requirement</h3><p>Numbered lines, scanned for PII and prompt-injection markers. Data, never instructions.</p></div>
+      <div class="step"><div class="num">2</div><h3>Typed test cases</h3><p>Positive / negative / edge / boundary, schema-valid, mapped to requirement lines.</p></div>
+      <div class="step"><div class="num">3</div><h3>Coverage &amp; score</h3><p>Per-line coverage, explicit gaps, deterministic quality score with a visible rubric.</p></div>
+      <div class="step gate"><div class="num">4</div><h3>Human approve gate</h3><p>A named reviewer approves specific cases. No approval, no export — enforced in code.</p></div>
+      <div class="step"><div class="num">5</div><h3>Approved-only export</h3><p>CSV (formula-prefix neutralised) and a Playwright YAML plan with TODO selectors.</p></div>
+    </div>
+  </section>
+
+  <section id="stack">
+    <h2>The $0 product stack</h2>
+    <p class="sub">A real outside product, run entirely on free tiers — with the commercial-use
+      traps called out before they bite. Full plan, verified limits, guardrails, upgrade triggers,
+      and Monday signup steps: <a href="free-stack-and-deployment-plan.md">free-stack-and-deployment-plan.md</a>.</p>
     <table>
-      <thead><tr><th style="width:34%">Decision</th><th>Options / status</th></tr></thead>
+      <thead><tr><th style="width:26%">Layer</th><th style="width:30%">Choice</th><th>Why / watch-out</th></tr></thead>
       <tbody>
-        <tr><td><strong>Language</strong></td><td>TypeScript product + Python evals <em>(recommended)</em> vs Python/FastAPI product. Schemas are language-neutral, so the starter locks nothing in.</td></tr>
-        <tr><td><strong>Provider + harness</strong></td><td>Groq + OpenCode <em>(recommended)</em> — one of each in Week 1, no key-collection spree.</td></tr>
-        <tr><td><strong>Cert vs build</strong></td><td>If Week 1 is ~5 h: cert first, build first, or split across Weeks 1–2. Plus Dec 31 / Jan 1 availability.</td></tr>
-        <tr><td><strong>Repo / product name</strong></td><td>"AI QA Assistant" is a working name. Final name needs web / USPTO / GitHub / npm / domain / handle checks before any public launch.</td></tr>
-        <tr><td><strong>Public vs gated demo</strong></td><td>Public signup vs gated demo account (Week 5 call — note the preference now). Repo and license stay private until Divya decides otherwise.</td></tr>
-        <tr><td><strong>Framework metrics</strong></td><td>Placeholders only. No numbers are assumed; shareable metrics enter only if Divya supplies and approves them.</td></tr>
-        <tr><td><strong>Employer side-project policy</strong></td><td>To confirm before public launch. Safe default already in force: personal device and accounts, synthetic data, zero employer code, data, names, or metrics.</td></tr>
+        <tr><td><strong>Landing + app UI</strong></td><td>Cloudflare Pages (free)</td><td>500 builds/mo, unlimited static requests; no non-commercial trap</td></tr>
+        <tr><td><strong>API</strong></td><td>Cloudflare Workers (free)</td><td>100k requests/day; 10 ms CPU cap keeps the API thin</td></tr>
+        <tr><td><strong>Database + auth</strong></td><td>Supabase free <em>or</em> Cloudflare D1</td><td>Supabase bundles Auth + RLS (50k MAU) but free projects pause; D1 is one-vendor simple</td></tr>
+        <tr><td><strong>AI generation</strong></td><td>Groq free + mock fallback</td><td>Per-model rate limits; mock keeps the product alive at quota, labelled in UI</td></tr>
+        <tr><td><strong>Analytics / email / errors</strong></td><td>PostHog · Resend · Sentry</td><td>1M events · 3k emails/mo · 5k errors/mo, all free, no card</td></tr>
+        <tr><td><strong>Avoid for product</strong></td><td>Vercel Hobby · GitHub Pages</td><td>Free but <strong>non-commercial / no commercial SaaS</strong> — a forced migration waiting to happen</td></tr>
       </tbody>
     </table>
+    <div class="callout teal" style="margin-top:16px">
+      <p><strong>$0 guardrails:</strong> no card on file anywhere, hard caps preferred over billing
+        caps, per-user rate limits before any LLM call, a global daily generation budget with mock
+        fallback, and spend only when a named upgrade trigger fires — with Divya's explicit approval.</p>
+    </div>
+  </section>
+
+  <section id="problems">
+    <h2>User problems &amp; solutions</h2>
+    <p class="sub">Evidence and sources in <a href="02-user-problems-and-solutions.md">02 User problems and solutions</a>;
+      personas in <a href="03-user-personas-and-interview-guide.md">03 Personas &amp; interview guide</a>.</p>
+    <table>
+      <thead><tr><th style="width:38%">Problem</th><th>Solution</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Not enough time to test thoroughly</strong></td><td>One requirement → a full typed draft suite; the human edits and approves</td></tr>
+        <tr><td><strong>AI drafting is normal, but unauditable</strong></td><td>Schema-valid cases only, each mapped to numbered requirement lines</td></tr>
+        <tr><td><strong>Coverage gaps are invisible</strong></td><td>Per-line coverage map with an explicit gap list and transparent score</td></tr>
+        <tr><td><strong>Trust blocks scaling AI in QA</strong></td><td>Synthetic-only rule, PII/injection flags, approval gate, golden evals</td></tr>
+        <tr><td><strong>Edge and boundary cases get missed</strong></td><td>Forced type balance, ambiguous-requirement and hallucination checks</td></tr>
+      </tbody>
+    </table>
+    <p class="small" style="margin-top:12px">Never claimed: fully autonomous testing, self-healing,
+      complete coverage, or HIPAA compliance.</p>
+  </section>
+
+  <section id="docs">
+    <h2>Documents</h2>
+    <p class="sub">The full product record lives in this repo. Start with the
+      <a href="../README.md">README</a> and <a href="../SKILLS.md">SKILLS.md</a>.</p>
+    <div class="docs">
+      <a class="doc" href="free-stack-and-deployment-plan.md"><span class="no">$0</span><span><span class="t">Free stack &amp; deployment plan</span><br><span class="d">Verified free tiers, commercial-use trap, phases, guardrails, upgrade triggers, Monday signups</span></span></a>
+      <a class="doc" href="research-update-2026-12-24.md"><span class="no">★</span><span><span class="t">Research update 2026-12-24</span><br><span class="d">Dec 23–24 summary, setup checklist, open decisions</span></span></a>
+      <a class="doc" href="01-business-case.md"><span class="no">01</span><span><span class="t">Business case</span><br><span class="d">Why auditable test design, MVP scope, success criteria</span></span></a>
+      <a class="doc" href="02-user-problems-and-solutions.md"><span class="no">02</span><span><span class="t">User problems &amp; solutions</span><br><span class="d">Five sourced problems, before/after, metrics to measure</span></span></a>
+      <a class="doc" href="03-user-personas-and-interview-guide.md"><span class="no">03</span><span><span class="t">Personas &amp; interview guide</span><br><span class="d">Five personas and the discovery interview script</span></span></a>
+      <a class="doc" href="04-product-requirements.md"><span class="no">04</span><span><span class="t">Product requirements</span><br><span class="d">Functional, safety, and acceptance requirements for v1</span></span></a>
+      <a class="doc" href="05-architecture.md"><span class="no">05</span><span><span class="t">Architecture</span><br><span class="d">Starter core today; planned free-tier production shape</span></span></a>
+      <a class="doc" href="06-production-readiness.md"><span class="no">06</span><span><span class="t">Production readiness</span><br><span class="d">The hard gate before any public link</span></span></a>
+      <a class="doc" href="07-security-and-compliance.md"><span class="no">07</span><span><span class="t">Security &amp; compliance</span><br><span class="d">Hard rules, controls, license &amp; IP checklist</span></span></a>
+      <a class="doc" href="08-evaluation-plan.md"><span class="no">08</span><span><span class="t">Evaluation plan</span><br><span class="d">Golden set, scoring, CI gate — proof, not hype</span></span></a>
+      <a class="doc" href="09-demo-script.md"><span class="no">09</span><span><span class="t">Demo script</span><br><span class="d">2-minute and 5-minute demo outlines</span></span></a>
+      <a class="doc" href="10-decisions.md"><span class="no">10</span><span><span class="t">Decisions</span><br><span class="d">Recorded decisions, cut order, what is pending</span></span></a>
+    </div>
+  </section>
+
+  <section id="monday">
+    <h2>Next: Monday setup</h2>
+    <div class="grid c2">
+      <div class="card">
+        <span class="tag rec">In order</span>
+        <ul class="tight">
+          <li>Record decisions: product direction, name check, Supabase vs D1, invite-only beta</li>
+          <li>Divya creates accounts herself — Cloudflare first, then Groq; 2FA on, <strong>no card anywhere</strong></li>
+          <li>Deploy this page to Cloudflare Pages (<code>*.pages.dev</code> is fine; a domain is spend)</li>
+          <li>API keys straight to the secure vault / local <code>.env</code> — never repo or chat</li>
+          <li>PostHog / Sentry / Resend only when their phase starts</li>
+        </ul>
+      </div>
+      <div class="card">
+        <span class="tag open">Open decisions</span>
+        <ul class="tight">
+          <li>Final product name (web / USPTO / GitHub / npm / domain checks)</li>
+          <li>TypeScript product + Python evals (recommended) vs Python product</li>
+          <li>Supabase (auth + Postgres) vs D1 (one vendor)</li>
+          <li>Invite-only beta vs public signup; when charging is even considered</li>
+          <li>Employer side-project policy confirmation before public launch</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <footer>
-    <p>AI QA Assistant (working name) — portfolio project by Divya Sayana. Synthetic data only;
-       human approval gate; original code and content only.
+    <p>AI QA Assistant (working name) — a real product being built in the open, on free tiers,
+       by Divya Sayana. Synthetic data only; human approval gate; original code and content only.
+       This page is a standalone demo: no backend, no external assets, nothing you type leaves your browser.<br>
        <a href="../README.md">README</a> · <a href="../SKILLS.md">SKILLS.md</a> ·
-       <a href="research-update-2026-12-24.md">Research update 2026-12-24</a> ·
+       <a href="free-stack-and-deployment-plan.md">Free-stack plan</a> ·
        <a href="10-decisions.md">Decisions</a></p>
   </footer>
-
 </div>
+
+<script>
+(function(){
+  "use strict";
+  var PRESETS = {
+    clinic: [
+      "A patient can reschedule a fictional clinic appointment up to 2 hours before its start time.",
+      "Rescheduling must not create two appointments in the same time slot.",
+      "The patient receives a confirmation showing the new date and time.",
+      "Cancellation policy for no-shows is TBD."
+    ].join("\n"),
+    password: [
+      "A user can request a password reset link by email.",
+      "The reset link expires after 30 minutes and can be used only once.",
+      "The new password must be at least 12 characters and must not match the old password.",
+      "After 5 failed reset attempts the account is locked for 15 minutes."
+    ].join("\n"),
+    cart: [
+      "A 10 percent discount applies when the cart total is at least 100 dollars.",
+      "The discount must not stack with other promotions.",
+      "Free shipping applies to orders of 50 dollars or more after discount.",
+      "Tax is calculated on the discounted total."
+    ].join("\n")
+  };
+  var reqEl = document.getElementById("req"), statusEl = document.getElementById("status"),
+      resultsEl = document.getElementById("results"), tbody = document.querySelector("#cases tbody"),
+      covEl = document.getElementById("coverage"), gapsEl = document.getElementById("gaps"),
+      scoreEl = document.getElementById("score"), scoreWhy = document.getElementById("score-why"),
+      reviewerEl = document.getElementById("reviewer"), gateStatus = document.getElementById("gate-status"),
+      csvBtn = document.getElementById("export-csv"), yamlBtn = document.getElementById("export-yaml");
+  var state = { lines: [], cases: [], approved: [], reviewer: "", approvedAt: "" };
+  reqEl.value = PRESETS.clinic;
+
+  document.querySelectorAll(".chip").forEach(function(chip){
+    chip.addEventListener("click", function(){
+      document.querySelectorAll(".chip").forEach(function(c){ c.classList.remove("active"); });
+      chip.classList.add("active");
+      reqEl.value = PRESETS[chip.dataset.preset];
+      statusEl.className = "status";
+      statusEl.textContent = "Synthetic preset loaded. Generate when ready.";
+    });
+  });
+
+  function esc(s){ return String(s).replace(/[&<>"']/g, function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
+  function short(s, n){ s = s.replace(/\s+/g," ").trim(); return s.length > n ? s.slice(0, n-1) + "…" : s; }
+
+  function generate(){
+    var raw = reqEl.value.split("\n").map(function(l){ return l.replace(/^\s*(?:[-*]|\d+[.)])\s*/,"").trim(); })
+      .filter(function(l){ return l.length > 0; });
+    if (!raw.length){
+      statusEl.className = "status err";
+      statusEl.textContent = "Add at least one requirement line first.";
+      return;
+    }
+    if (/\b(ssn|social security|credit card|password is|api[_ -]?key)\b/i.test(reqEl.value)){
+      statusEl.className = "status err";
+      statusEl.textContent = "Flagged: that looks like a secret or sensitive data. Synthetic requirements only — nothing was generated.";
+      return;
+    }
+    state = { lines: raw, cases: [], approved: [], reviewer: "", approvedAt: "" };
+    var n = 0;
+    function add(type, priority, lineIdx, title, expected){
+      n += 1;
+      state.cases.push({ id: "TC-" + String(n).padStart(3,"0"), type: type, priority: priority,
+        line: lineIdx, title: title, expected: expected });
+    }
+    raw.forEach(function(line, i){
+      if (/\b(tbd|unknown|to be decided)\b/i.test(line)) return; // ambiguous -> coverage gap
+      var subject = short(line.replace(/\.$/,""), 72);
+      add("positive", "P0", i, "Happy path: " + subject,
+          "The described behaviour completes successfully and the result is visible to the user.");
+      if (/\b(must not|never|only|not|no more|locked|expires|invalid)\b/i.test(line))
+        add("negative", "P1", i, "Rule enforced: " + subject,
+            "The forbidden action is rejected with a clear message and no state change is saved.");
+      var num = line.match(/\d+(?:\.\d+)?/);
+      if (num){
+        var v = parseFloat(num[0]);
+        add("boundary", "P1", i, "Boundary values around " + num[0] + ": " + subject,
+            "Behaviour at " + (v-1) + ", " + v + ", and " + (v+1) + " matches the requirement exactly on each side of the limit.");
+      } else if (i % 2 === 0){
+        add("edge", "P2", i, "Edge case: " + subject,
+            "Empty, maximum-length, and repeated submissions behave safely with no crash or silent failure.");
+      }
+    });
+    render();
+    statusEl.className = "status ok";
+    statusEl.textContent = "Mock generator produced " + state.cases.length + " typed cases for " +
+      raw.length + " requirement lines. Review coverage, then approve.";
+  }
+
+  function render(){
+    resultsEl.classList.remove("hidden");
+    tbody.innerHTML = state.cases.map(function(c){
+      return "<tr><td><input type='checkbox' class='approve-box' value='" + c.id +
+        "' aria-label='Approve " + c.id + "'></td><td><code>" + c.id + "</code></td><td>" +
+        esc(c.title) + "</td><td><span class='type " + c.type + "'>" + c.type + "</span></td><td>L" +
+        (c.line+1) + "</td><td>" + esc(c.expected) + "</td></tr>";
+    }).join("") || "<tr><td colspan='6'>No cases generated — every line was flagged ambiguous.</td></tr>";
+
+    var covered = state.lines.map(function(_, i){
+      return state.cases.filter(function(c){ return c.line === i; }).length; });
+    covEl.innerHTML = state.lines.map(function(line, i){
+      var pct = covered[i] ? Math.min(100, covered[i] * 34) : 0;
+      return "<div class='covline'><strong>L" + (i+1) + "</strong><span>" + esc(short(line, 64)) +
+        "</span><span class='bar'><i class='" + (covered[i] ? "" : "gap") + "' style='width:" + pct + "%'></i></span></div>";
+    }).join("");
+    var gaps = state.lines.map(function(l, i){ return covered[i] ? null : "L" + (i+1); }).filter(Boolean);
+    gapsEl.innerHTML = gaps.length
+      ? "<strong style='color:var(--red)'>Coverage gaps:</strong> " + gaps.join(", ") +
+        " — ambiguous or uncovered lines are shown, never silently dropped. Clarify the requirement and regenerate."
+      : "<strong style='color:var(--green)'>No coverage gaps:</strong> every requirement line has at least one case. That is line coverage, not proof of correctness.";
+
+    var types = {}; state.cases.forEach(function(c){ types[c.type] = true; });
+    var covPct = state.lines.length ? (state.lines.length - gaps.length) / state.lines.length : 0;
+    var score = Math.round(covPct * 60 + (Object.keys(types).length / 4) * 40);
+    scoreEl.textContent = score + " / 100";
+    scoreWhy.textContent = Math.round(covPct * 100) + "% of lines covered (60 pts) + " +
+      Object.keys(types).length + " of 4 case types present (40 pts).";
+    csvBtn.disabled = yamlBtn.disabled = true;
+    gateStatus.className = "status";
+    gateStatus.textContent = "Export locked: tick cases, name the reviewer, approve.";
+  }
+
+  document.getElementById("generate").addEventListener("click", generate);
+
+  document.getElementById("approve").addEventListener("click", function(){
+    var ticked = Array.prototype.map.call(
+      document.querySelectorAll(".approve-box:checked"), function(b){ return b.value; });
+    var reviewer = reviewerEl.value.trim();
+    if (!reviewer){
+      gateStatus.className = "status err";
+      gateStatus.textContent = "Approval refused: a named reviewer is required. Anonymous approval is not approval.";
+      return;
+    }
+    if (!ticked.length){
+      gateStatus.className = "status err";
+      gateStatus.textContent = "Approval refused: tick at least one case to approve.";
+      return;
+    }
+    state.approved = state.cases.filter(function(c){ return ticked.indexOf(c.id) !== -1; });
+    state.reviewer = reviewer;
+    state.approvedAt = new Date().toISOString();
+    csvBtn.disabled = yamlBtn.disabled = false;
+    gateStatus.className = "status ok";
+    gateStatus.textContent = state.approved.length + " case(s) approved by " + reviewer +
+      " at " + state.approvedAt + ". Export unlocked — approved cases only.";
+  });
+
+  function download(name, text, mime){
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([text], { type: mime }));
+    a.download = name; document.body.appendChild(a); a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 400);
+  }
+  function csvCell(s){
+    s = String(s);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; // neutralise spreadsheet formula prefixes
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+  csvBtn.addEventListener("click", function(){
+    if (!state.approved.length) return;
+    var rows = [["id","title","type","priority","covers","expected","status","approved_by","approved_at"]];
+    state.approved.forEach(function(c){
+      rows.push([c.id, c.title, c.type, c.priority, "REQ-DEMO-L" + (c.line+1), c.expected,
+                 "approved", state.reviewer, state.approvedAt]);
+    });
+    download("approved-test-cases-demo.csv",
+      rows.map(function(r){ return r.map(csvCell).join(","); }).join("\n"), "text/csv");
+  });
+  yamlBtn.addEventListener("click", function(){
+    if (!state.approved.length) return;
+    function q(s){ return '"' + String(s).replace(/\\/g,"\\\\").replace(/"/g,'\\"') + '"'; }
+    var out = ["schema: aiqa.playwright-plan/v1", "requirement_ref: \"REQ-DEMO\"",
+      "approved_by: " + q(state.reviewer), "approved_at: " + q(state.approvedAt),
+      "selector_guidance: prefer role/label/test-id; no sleeps; verify selectors live before use",
+      "tests:"];
+    state.approved.forEach(function(c){
+      out.push("  - id: " + q(c.id), "    name: " + q(c.title), "    type: " + c.type,
+        "    priority: " + c.priority, "    coverage_tags: [\"REQ-DEMO-L" + (c.line+1) + "\"]",
+        "    steps:", "      - action: \"Open the feature with synthetic test data\"",
+        "        target: \"TODO: role/label/test-id selector\"",
+        "    assertions:", "      - " + q(c.expected));
+    });
+    download("approved-playwright-plan-demo.yaml", out.join("\n") + "\n", "text/yaml");
+  });
+})();
+</script>
 </body>
 </html>
