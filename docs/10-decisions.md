@@ -24,3 +24,6 @@
 4. Cert-first vs build-first; Dec 31/Jan 1 availability; laptop specs.
 5. Existing GitHub/HF/LinkedIn Premium accounts; $0 Week 1 ceiling.
 6. Public signup vs gated demo; shareable framework metrics (none assumed).
+
+## Saved-concepts pass (2026-12-24)
+- See `saved-concepts-applied-2026-12-24.md` in this folder. Pending Divya: harness/provider, demo openness, build-in-public cadence. No installs/signups from saved reels without license/terms check + approval.

@@ -165,3 +165,10 @@ validation, human gate, golden eval, auth/rate limits, deploy proof.
 Private/proprietary until Divya decides (see `LICENSE`). Research suggested
 MIT for a public portfolio repo; that switch is her explicit decision,
 after the name/IP checklist in `docs/07-security-and-compliance.md`.
+
+## Security
+- [SECURITY.md](SECURITY.md) — rules: no secrets/PHI in repo or logs, human approval gate, synthetic-only on free tiers.
+- [Security audit 2026-12-24](docs/security-audit-2026-12-24.md) — findings, fixes, loose ends.
+
+## Saved concepts applied
+- [Saved reels/videos concepts — considered & applied](docs/saved-concepts-applied-2026-12-24.md) — every saved AI reel/video concept reviewed, original adaptations only, rejected items listed.

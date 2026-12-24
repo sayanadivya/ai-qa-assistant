@@ -54,15 +54,15 @@ def export_csv(cases: list[dict], approval: dict | None) -> str:
                      "approved_by", "approved_at"])
     for case in selected:
         writer.writerow([
-            _csv_safe(case["id"]), _csv_safe(case["title"]), case["type"],
-            case["priority"],
+            _csv_safe(case["id"]), _csv_safe(case["title"]), _csv_safe(case["type"]),
+            _csv_safe(case["priority"]),
             _csv_safe(" | ".join(case.get("preconditions", []))),
             _csv_safe(" | ".join(
                 f"{i + 1}. {s}" for i, s in enumerate(case["steps"]))),
             _csv_safe(case["expected"]),
             _csv_safe(", ".join(case["coverage_tags"])),
-            case["status"], _csv_safe(approval["reviewer"]),
-            approval["approved_at"],
+            _csv_safe(case["status"]), _csv_safe(approval["reviewer"]),
+            _csv_safe(approval["approved_at"]),
         ])
     return buf.getvalue()
 
