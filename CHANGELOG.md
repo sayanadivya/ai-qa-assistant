@@ -1,4 +1,7 @@
 # Changelog
+## 2026-12-24 (README + SKILLS)
+- README start-here index; added SKILLS.md (skills/workflows/agent loop/hard rules).
+
 
 ## 0.1.0 — 2026-12-24 (starter base, pre-Week-1)
 - Language-neutral JSON Schemas (requirement, test case, generation,

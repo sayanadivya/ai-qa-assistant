@@ -3,6 +3,12 @@
 Portfolio-first AI test-design tool. **Not for sale** (Divya's decision,
 2026-12-23). Status: **starter base structure, pre-Week-1**. Nothing here
 is deployed, published, or connected to any account. No API keys exist yet.
+Private repo: `sayanadivya/ai-qa-assistant` (personal project #1, QA-specific;
+project #2 is clinic-ops-copilot).
+
+**Start here:** [SKILLS.md](SKILLS.md) (skills/workflows/agents + hard rules) ·
+[AGENTS.md](AGENTS.md) · [CONTRIBUTING.md](CONTRIBUTING.md) ·
+[CHANGELOG.md](CHANGELOG.md)
 
 ## The MVP loop
 
