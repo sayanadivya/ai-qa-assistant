@@ -7,6 +7,16 @@ Status: starter core built; production shape is a research recommendation,
 not built. Labels: [FACT] from saved research files dated 2026-12-23/24,
 [RECOMMENDATION] judgement, [PLACEHOLDER] unknown for Divya.
 
+**Full design: [technical-architecture.md](technical-architecture.md)**
+(2026-12-24) — component/data-flow/sequence diagrams, proposed Postgres
+schema (Supabase over D1), REST API contracts on the `aiqa/v1/*` schema
+IDs, ADR table per tool/service with alternatives/cost/reversibility,
+dev standards, observability, zero-loose-ends security checklist
+(closed-now vs gated-with-trigger), deployment phases, scaling triggers,
+failure modes. This page stays the one-screen summary. Every
+recommendation there is pending Divya's approval for signup/spend/publish
+and the final language choice.
+
 ## Today (starter)
 Python stdlib package `src/aiqa`: validation -> mock generation ->
 coverage/score -> approval gate -> CSV/YAML export. Contracts in
@@ -18,8 +28,9 @@ coverage/score -> approval gate -> CSV/YAML export. Contracts in
 - Data/auth: Supabase Postgres + pgvector + Auth, RLS per user,
   service-role key server-only. Free tier pauses after ~1 week idle
   [FACT, research] -> keep-alive + weekly export/restore test.
-- Router: Groq primary -> Workers AI fallback (narrowed from 4 lanes;
-  add lanes only on evidence). Cache by input hash + prompt version.
+- Router: Groq primary -> Workers AI fallback -> deterministic mock
+  final fallback, always labelled (narrowed from 4 lanes; add lanes only
+  on evidence). Cache by input hash + prompt version.
   Temperature 0-0.2. One repair retry, then graceful failure.
 - RAG (Week 3): synthetic sample corpus only, top-k<=5, citations
   validated server-side; weak retrieval says so, never invents policy.

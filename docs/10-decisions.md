@@ -27,3 +27,26 @@
 
 ## Saved-concepts pass (2026-12-24)
 - See `saved-concepts-applied-2026-12-24.md` in this folder. Pending Divya: harness/provider, demo openness, build-in-public cadence. No installs/signups from saved reels without license/terms check + approval.
+
+## Recommended decisions from technical architecture (2026-12-24, pending Divya)
+Full rationale/reversibility: `technical-architecture.md` §7 + §13.
+Divya said "Make bestest decision Tim" — these are Tim's single
+recommendations; signup/spend/publish/final language still need her approval.
+1. Language: TypeScript product + Python evals (reversible until Week 2 build).
+2. Hosting/API: Cloudflare Pages + Workers. Rejected: Vercel Hobby and
+   GitHub Pages (non-commercial traps), Netlify = fallback host only.
+3. Database/auth: Supabase Postgres + Auth + RLS over Cloudflare D1
+   (bundled auth/RLS; pause risk mitigated by keep-alive + weekly
+   export/tested restore).
+4. LLM router: Groq -> Workers AI -> labelled deterministic mock;
+   Workers AI/Langfuse/UptimeRobot free limits unverified — verify at
+   signup, no numbers assumed.
+5. PostHog (Phase 1), Sentry + Resend + UptimeRobot (Phase 4), Langfuse
+   (Phase 3) — accounts only when their phase starts, no card anywhere.
+6. API: REST /v1 on existing aiqa/v1/* schema IDs, Supabase JWT auth,
+   per-user 5 generations/day beta cap, idempotency keys, approval-gated
+   exports (403 without approval).
+7. Beta: invite-only, synthetic-only; public signup is a separate decision.
+8. Security: zero-loose-ends checklist (technical-architecture.md §9.3) —
+   S1-S17 closed now with evidence, S18-S30 gated with trigger/owner/
+   verification. Nothing vague.

@@ -16,3 +16,5 @@ family photos in code, docs, logs, prompts, or commits — env/vault only
 ## Reporting
 Tell Divya directly. Do not open a public issue with sensitive detail.
 Audit: `docs/security-audit-2026-12-24.md`.
+Zero-loose-ends security checklist (closed-now with evidence vs gated with
+trigger/owner/verification): `docs/technical-architecture.md` §9.3.

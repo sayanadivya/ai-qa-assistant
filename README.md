@@ -11,6 +11,7 @@ project #2 is clinic-ops-copilot).
 
 **Start here:** [Overview / landing + interactive demo](docs/overview.html) ·
 [Free-stack & deployment plan](docs/free-stack-and-deployment-plan.md) ·
+[Technical architecture](docs/technical-architecture.md) ·
 [Research update 2026-12-24](docs/research-update-2026-12-24.md) ·
 [SKILLS.md](SKILLS.md) (skills/workflows/agents + hard rules) ·
 [AGENTS.md](AGENTS.md) · [CONTRIBUTING.md](CONTRIBUTING.md) ·
@@ -55,8 +56,12 @@ flowchart LR
 
 Planned production shape (research recommendation, **not built yet**):
 Cloudflare Pages UI + Workers API (TypeScript), Supabase Postgres/pgvector/
-Auth with RLS, Groq primary → Workers AI fallback router, Langfuse traces,
-Sentry + UptimeRobot. Free tiers only; recheck limits/terms at signup.
+Auth with RLS, Groq primary → Workers AI → labelled mock fallback router,
+Langfuse traces, Sentry + UptimeRobot. Free tiers only; recheck
+limits/terms at signup. Full design — diagrams, DB schema, API contracts,
+ADR table, zero-loose-ends security checklist — in
+[docs/technical-architecture.md](docs/technical-architecture.md)
+(recommendations pending Divya's approval for signup/spend/publish/language).
 
 ## Stack decision — recommendation, reversible
 
@@ -95,7 +100,11 @@ not a redesign. Alternative considered: Python/FastAPI product on Render
 9. [09 Demo script](docs/09-demo-script.md)
 10. [10 Decisions](docs/10-decisions.md)
 
-Plus: [Free-stack & deployment plan](docs/free-stack-and-deployment-plan.md)
+Plus: [Technical architecture](docs/technical-architecture.md)
+(component/data-flow/sequence diagrams, proposed Supabase Postgres schema,
+REST API contracts, per-tool ADR table, dev standards,
+zero-loose-ends security checklist, scaling triggers, failure modes),
+[Free-stack & deployment plan](docs/free-stack-and-deployment-plan.md)
 (verified Dec 2026 free tiers, commercial-use trap, phases, $0 guardrails,
 upgrade triggers, Monday signups), [Research update 2026-12-24](docs/research-update-2026-12-24.md)
 (Dec 23–24 summary, Monday Dec 28 laptop setup, open decisions) and the

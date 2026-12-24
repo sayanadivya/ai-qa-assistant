@@ -1,4 +1,26 @@
 # Changelog
+## 2026-12-24 (technical architecture deep-dive)
+- Added `docs/technical-architecture.md`: FACT/RECOMMENDATION/DECISION
+  PENDING DIVYA labels; component + data-flow + sequence Mermaid;
+  current in-memory/file model; proposed Supabase Postgres schema SQL
+  (users, requirements, generations, test_cases, approvals, exports,
+  eval_runs, audit_events, RLS) with Supabase-over-D1 decision; REST API
+  contracts on existing aiqa/v1/* schema IDs (errors, JWT auth, rate
+  limits, idempotency); ADR table per tool/service (TS vs Python,
+  Cloudflare Pages/Workers, Groq->Workers AI->mock, PostHog/Sentry/
+  Resend/Langfuse/UptimeRobot, rejected Vercel Hobby/GitHub Pages/
+  Netlify-as-primary) with alternatives/cost/free limits from the
+  free-stack doc only; dev standards, logging/observability, deployment
+  phases, scaling triggers, failure modes.
+- Zero-loose-ends security checklist (§9.3): S1-S17 closed now with
+  evidence (secret scan 54 tracked files/0 hits, .gitignore, gate/CSV/
+  PII/injection tests, demo has no external assets), S18-S30 gated with
+  exact trigger/owner/verification. SECURITY.md points to it.
+- One recommended decision per choice with rationale + reversibility;
+  signup/spend/publish/final language remain pending Divya.
+- Docs 05 (summary + link, router line aligned), 10 (recommended
+  decisions pending), README, SKILLS updated. Nothing signed up for,
+  spent, deployed, or published.
 ## 2026-12-24 (free-stack plan + landing/demo)
 - Direction update: real outside product, entirely on free tiers (record in
   docs/10-decisions.md Monday; supersedes portfolio-first framing).
