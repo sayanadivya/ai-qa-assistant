@@ -128,8 +128,8 @@ main{max-width:1060px;margin:0 auto;padding:22px} footer{max-width:1060px;margin
           <button type="button" class="chip" data-preset="cart">Cart discount</button>
         </div>
         <div class="row" style="margin:0 0 14px">
-          <button type="button" class="btn teal" id="upload-btn">Upload Excel / Word / CSV / TXT</button>
-          <input type="file" id="upload" multiple accept=".xlsx,.docx,.csv,.txt" style="position:absolute;opacity:0;width:1px;height:1px;overflow:hidden">
+          <label class="flabel" for="upload" style="margin:0">Upload Excel / Word / CSV / TXT</label>
+          <input type="file" id="upload" multiple accept=".xlsx,.docx,.csv,.txt" style="border:2px solid var(--teal);border-radius:10px;padding:10px;background:#fff;cursor:pointer">
           <span class="status" id="upload-status">Paste below, or upload one or multiple files. Files stay in your browser.</span>
         </div>
         <label class="flabel" for="req">Synthetic requirement (one rule per line — never paste real customer, patient, or employer data)</label>
@@ -368,7 +368,6 @@ main{max-width:1060px;margin:0 auto;padding:22px} footer{max-width:1060px;margin
     }
     return lines;
   }
-  document.getElementById("upload-btn").addEventListener("click",function(){document.getElementById("upload").click();});
   document.getElementById("upload").addEventListener("change", async function(ev){
     var files=Array.prototype.slice.call(ev.target.files||[]), up=document.getElementById("upload-status");
     if(!files.length) return;
