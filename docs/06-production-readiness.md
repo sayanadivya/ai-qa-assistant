@@ -5,7 +5,7 @@
 
 This is a priority requirement. Rule: tick with evidence
 or mark N/A with reason; never silently skip security/data items.
-Nothing is live yet, so every item below is currently TODO for Week 5
+The demo and admin are live; items below gate the invite-only beta
 unless marked starter-done.
 
 ## Starter-done (evidence in repo)

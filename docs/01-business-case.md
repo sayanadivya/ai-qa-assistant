@@ -5,7 +5,7 @@
 **Owner:** Divya Sayana · **Status:** Portfolio-first QA product, synthetic data only, not for sale
 **One line:** Auditable AI test design — a requirement becomes schema-valid, traceable test cases with visible coverage gaps, and nothing exports without a named human approving it.
 
-**How to read:** **[Fact]** = sourced evidence (citations in [02](02-user-problems-and-solutions.md), vendor surveys labelled). **[Estimate]** = judgement/target, not measured. **[Decision]** = Divya's choice. No employer/customer data, no autonomous-testing claims, ever.
+**How to read:** **[Fact]** = sourced evidence (citations in [02](02-user-problems-and-solutions.md), vendor surveys labelled). **[Estimate]** = judgement/target, not measured. **[Decision]** = approved choice. No employer/customer data, no autonomous-testing claims, ever.
 
 ## Executive summary
 QA teams already use AI to draft test cases [Fact, S-QA1/S-QA2], but generic chat output is hard to trust: no schema, no traceability to requirement lines, no coverage-gap view, no approval record. This product makes AI test design **auditable**: typed cases (positive/negative/edge/boundary) mapped to numbered requirement lines, deterministic quality score, coverage gaps, human approve gate, CSV + Playwright YAML export of approved cases only. Problems/solutions: [02](02-user-problems-and-solutions.md). Users/interviews: [03](03-user-personas-and-interview-guide.md). Requirements: [04](04-product-requirements.md).
@@ -32,4 +32,4 @@ QA teams already use AI to draft test cases [Fact, S-QA1/S-QA2], but generic cha
 - [S-QA2] Katalon, State of Quality Report 2025 summary (vendor survey, 1,400 QA professionals): https://www.katalon.com/resources-center/blog/test-automation-statistics-for-2025
 - [S-QA3] World Quality Report 2024 (Capgemini/Sogeti/OpenText, 1,750+ executives): https://www.opentext.com/de/about/press-releases/world-quality-report-2024-shows-68-of-organizations-now-utilizing-gen-ai-to-advance-quality-engineering
 
-*Unknowns flagged:* real user access for discovery, manual-drafting baseline hours, employer side-project policy, Divya's total weekly capacity across QA + Clinic Ops + Tiroo, shareable framework metrics (none assumed). Vendor surveys labelled; do not quote as neutral census data.
+*Unknowns flagged:* real user access for discovery, manual-drafting baseline hours, employer side-project policy, the owner's total weekly capacity across QA + Clinic Ops + Tiroo, shareable framework metrics (none assumed). Vendor surveys labelled; do not quote as neutral census data.

@@ -18,7 +18,7 @@ human approval gate unchanged, no signups/spending/installs from this pass.
 5. Free Claude Code / free tokens — corrected: AGPL-3.0-only, synthetic-only experiment,
    never foundation, never subscription-OAuth routing.
 6. OpenCode idea — applied: primary harness recommendation, provider-agnostic fallback,
-   MCP/skills support; decision still Divya's.
+   MCP/skills support; decision still the owner's.
 7. @youraveragetechbro build-in-public scan — applied: build-in-public demo cadence,
    hook-first demo script (`docs/09-demo-script.md`), landing/demo page; earnings/audience
    claims treated as unverified.

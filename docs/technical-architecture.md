@@ -32,7 +32,7 @@ recommendation is not an approval: **signup, spend, and publish stay
    named reviewer, a timestamp, and approved case IDs. Enforced in code
    today (`src/aiqa/exporters.py`), enforced in API + DB tomorrow.
 3. **$0 until validation** — no card on file at any vendor; hard caps and
-   mock fallback instead of paid overflow; any spend needs Divya's explicit
+   mock fallback instead of paid overflow; any spend needs the owner's explicit
    approval with amount + trigger.
 4. **Never claim** fully autonomous, self-healing, complete coverage, or
    HIPAA compliance.
@@ -151,7 +151,7 @@ flowchart TB
   UPTIME -.->|"GET /v1/health"| WORKER
   AUTH -.-> RESEND
   CODE --> CI
-  CI -->|"deploy on merge to main<br/>behind Divya's merge gate"| PAGES
+  CI -->|"deploy on merge to main<br/>behind the owner's merge gate"| PAGES
 ```
 
 ### 2.2 Data-flow diagram (with trust boundaries)
@@ -777,7 +777,7 @@ free-stack plan flags it for re-check at signup because terms move.
 Covered in §6. Alternatives: single provider with hard failure (rejected:
 quota wall = dead product); four-lane router from early research
 (rejected in doc 05: add lanes only on evidence); paid provider (rejected
-until a §11 trigger + Divya's spend approval). [FACT] Groq free limits
+until a §11 trigger + the owner's spend approval). [FACT] Groq free limits
 are per-model and change; pin the model ID, verify limits at signup,
 record them in doc 10. **Reversibility:** high — provider abstraction.
 **[DECISION PENDING DIVYA]:** Groq account + key into vault (hers) in
@@ -838,7 +838,7 @@ Week 1.
 
 - **Decision:** keep the existing private repo; Actions runs tests +
   schema checks + eval gate on every PR, deploys Pages on merge to main
-  behind Divya's merge gate (§8). [FACT/VERIFY] private-repo free
+  behind the owner's merge gate (§8). [FACT/VERIFY] private-repo free
   minutes/terms must be verified at setup (free-stack plan); workflows
   stay small because the test suite is stdlib-fast.
 - **Reversibility:** high. No new account needed.
@@ -873,7 +873,7 @@ Week 1.
   small reviewable PRs (per `AGENTS.md`: one phase at a time, least new
   code, reuse helpers first, no new dependency without asking +
   license-check recorded in doc 07). `main` is always deployable;
-  deploys happen from `main` only, API changes need Divya's approval.
+  deploys happen from `main` only, API changes need the owner's approval.
 - **Migrations:** numbered SQL files in repo, forward-only, reviewed
   like code; test restore from the weekly export before Phase 6.
 - **Definition of done:** tests + proof attached (command output,
@@ -931,7 +931,7 @@ Week 1.
 
 ### 9.3 Zero-loose-ends security checklist
 
-Divya's instruction: **absolutely no loose ends in security.** Every item
+the owner's instruction: **absolutely no loose ends in security.** Every item
 below is either **CLOSED NOW** (done in this repo, with evidence) or
 **GATED** (cannot be done until a named trigger, with a named owner and
 an exact verification method). Nothing is "TODO later" without a trigger.
@@ -997,7 +997,7 @@ beta evidence exists.
 ## 11. Scaling triggers [RECOMMENDATION]
 
 Stay at $0 until a trigger fires; each trigger names the first paid (or
-architectural) step and still needs Divya's spend approval with amount.
+architectural) step and still needs the owner's spend approval with amount.
 
 | Signal | First step |
 |---|---|

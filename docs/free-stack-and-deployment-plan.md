@@ -170,7 +170,7 @@ tiers are marketing, and terms move.
 
 ### Phase 5 — CI/CD
 - GitHub Actions: unit tests + golden evals on every PR; deploy Pages on
-  merge to main only, behind Divya's merge gate. `[VERIFY]` Actions free
+  merge to main only, behind the owner's merge gate. `[VERIFY]` Actions free
   minutes for a private repo and current terms at setup; keep workflows
   small (tests are stdlib-fast) to stay inside any cap.
 - No auto-merge, no auto-deploy of API changes without Divya approval.
@@ -196,7 +196,7 @@ tiers are marketing, and terms move.
    into the repo, re-verify free-tier terms `[VERIFY]`.
 6. Keys in env/vault only, never in repo, logs, or chat. Rotate on any
    suspicion.
-7. Any spend — domain, paid tier, model credits — needs Divya's explicit
+7. Any spend — domain, paid tier, model credits — needs the owner's explicit
    approval first, with the amount and the trigger that fired.
 
 ## Upgrade triggers (spend only when one fires)

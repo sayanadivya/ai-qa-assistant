@@ -1,6 +1,6 @@
 # Human language policy
 
-Divya's rule: **only if it's mandatory, keep them.** Write for people:
+the owner's rule: **only if it's mandatory, keep them.** Write for people:
 what it does, who approves, what stays private. No hype labels
 ("AI-powered", "revolutionary", raw-automation talk) in README,
 landing page, or user-facing copy.

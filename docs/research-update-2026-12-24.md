@@ -16,7 +16,7 @@
 gate, private repo `sayanadivya/ai-qa-assistant`. Nothing deployed,
 published, or connected to a live provider yet.
 
-**How to read:** **[Decision]** = Divya's recorded choice. **[Fact]** =
+**How to read:** **[Decision]** = the owner's recorded choice. **[Fact]** =
 verified in this repo or in the Dec 23–24, 2026 research. **[Recommendation]**
 = judgement for Divya to accept or reject. **[Unknown / Placeholder]** =
 not decided or not measured — never quote it as a result.
@@ -24,7 +24,7 @@ not decided or not measured — never quote it as a result.
 **Hard rules, unchanged:** synthetic data only; zero employer code, flows,
 selectors, data, names, or metrics (no HSTM / CloudCME access); original
 code/content only; no export-as-approved without a named human reviewer +
-timestamp; no deploy, spend, publish, or push without Divya's approval.
+timestamp; no deploy, spend, publish, or push without the owner's approval.
 Never claim fully autonomous testing, self-healing, complete coverage, or
 HIPAA compliance. See [07 Security & compliance](07-security-and-compliance.md).
 
@@ -33,13 +33,13 @@ HIPAA compliance. See [07 Security & compliance](07-security-and-compliance.md).
 ## 1. What happened Dec 23–24, 2026
 
 ### Dec 23 — direction and pre-work
-- **[Decision]** Portfolio-first, not for sale. This is Divya's QA-specific
+- **[Decision]** Portfolio-first, not for sale. This is the owner's QA-specific
   project (#1); a second, separate product project follows the same
   docs 01–10 pattern. FDE is explored privately — no public FDE wording on
   LinkedIn until Divya approves it.
 - **[Decision]** Week of Dec 23 is pre-work only: research, lists, prompts,
   scripts, plans, and starter structure. No signups or spending. The build
-  becomes real in the week of Dec 28, on Divya's laptop, together.
+  becomes real in the week of Dec 28, on the owner's laptop, together.
 - **[Fact]** Research covered: free tools / coding harnesses, a minimal-token
   prompt library, AI-QA/FDE job-market gaps (deployed LLM proof, customer
   discovery language, timed coding/SQL, agents/MCP proof, tracing), a
@@ -79,7 +79,7 @@ HIPAA compliance. See [07 Security & compliance](07-security-and-compliance.md).
   [README](../README.md) is the index; [SKILLS.md](../SKILLS.md) records
   skills/workflows/agents and the hard rules.
 - **[Fact] Private GitHub repo created:** `sayanadivya/ai-qa-assistant`
-  under Divya's personal `@sayanadivya` account (snapshot pushes so far;
+  under the owner's personal `@sayanadivya` account (snapshot pushes so far;
   local git history was not transferred). Employer-linked accounts are not
   used for this project.
 - **[Fact] Week 1 prep pack, free-certifications verification, portfolio
@@ -109,7 +109,7 @@ HIPAA compliance. See [07 Security & compliance](07-security-and-compliance.md).
 - **[Recommendation]** Cap credential time at roughly 8–11 hours across the
   6 weeks; the project build is the portfolio proof, badges are support.
   Week 1 reality check: a ~4 h cert + laptop setup + first API script likely
-  exceeds 5–7 h — cert-first vs build-first is Divya's call (§6).
+  exceeds 5–7 h — cert-first vs build-first is the owner's call (§6).
 
 ## 3. Harness and provider — recommendation, labelled
 
@@ -172,7 +172,7 @@ lines → coverage gaps + transparent deterministic quality score →
 
 ## 6. Laptop setup checklist
 
-Device: **Divya's Surface Pro 7 (model 1866), 128 GB**, being reset fresh.
+Device: **the owner's Surface Pro 7 (model 1866), 128 GB**, being reset fresh.
 128 GB is tight, so the rule is minimal: **Chrome, VS Code, and
 Git only initially.** No Docker, no Ollama/local models, no Node, no
 extension packs, no extra accounts until the week each is first needed.
@@ -182,7 +182,7 @@ no employer account, code, or data on this setup path.
 ### Before / during the reset
 - [ ] Confirm anything needed from the old install is backed up elsewhere
   before wiping; keep the charger plugged in for reset + updates.
-- [ ] Finish Windows setup with Divya's personal account; run Windows
+- [ ] Finish Windows setup with the owner's personal account; run Windows
   Update until no more updates are offered; restart if asked.
 - [ ] Check free disk space after updates and note it here / in
   [10 Decisions](10-decisions.md): ______ GB free of 128 GB.
@@ -190,7 +190,7 @@ no employer account, code, or data on this setup path.
   sync does not quietly eat the disk; revisit only if space allows.
 
 ### Install only these three (official sources)
-- [ ] **Chrome** — sign in with Divya's personal Google account only.
+- [ ] **Chrome** — sign in with the owner's personal Google account only.
 - [ ] **VS Code** — default install; skip extension packs for now
   (Python extension is a later, explicit choice).
 - [ ] **Git for Windows** — default options are fine; keep Git Credential
@@ -207,7 +207,7 @@ no employer account, code, or data on this setup path.
   do not treat the clone as stale/broken.
 - [ ] Clone it into a short path, e.g. `C:\dev\ai-qa-assistant`:
   `git clone https://github.com/sayanadivya/ai-qa-assistant.git`
-- [ ] Set personal git identity (Divya's own name/email) and confirm:
+- [ ] Set personal git identity (the owner's own name/email) and confirm:
   `git config --global user.name` / `git config --global user.email`.
 - [ ] Open the cloned folder in VS Code; read [README](../README.md),
   [SKILLS.md](../SKILLS.md), and this file first.
@@ -237,7 +237,7 @@ no employer account, code, or data on this setup path.
   keys then go to a secure vault / local `.env`, never the repo or chat).
 - [ ] No Cloudflare/Supabase/Langfuse/Sentry accounts — each in the week it
   is first used. No harness install until Divya confirms OpenCode (§7).
-- [ ] No push, publish, deploy, or spend without Divya's explicit approval.
+- [ ] No push, publish, deploy, or spend without the owner's explicit approval.
 
 **Definition of done:** fresh laptop with Chrome/VS Code/Git,
 private repo cloned under `@sayanadivya`, Python 3.10+ confirmed,
@@ -264,12 +264,12 @@ explicitly deferred with a reason) in [10 Decisions](10-decisions.md).
    private until Divya decides otherwise; LICENSE stays
    private/proprietary unless she explicitly switches (e.g. to MIT).
 6. **Framework metrics placeholders:** **[Placeholder — none assumed]**
-   Any numbers about Divya's existing framework (suite size, runtime,
+   Any numbers about the owner's existing framework (suite size, runtime,
    coverage, time saved) enter this repo/resume/demo only if Divya
    supplies and approves them as shareable. Until then every metric slot
    stays a labelled placeholder, and demo/resume numbers come only from
    this project's own Week 4 eval report.
-7. **Employer side-project policy:** **[Unknown]** Confirm what Divya's
+7. **Employer side-project policy:** **[Unknown]** Confirm what the owner's
    employer policy allows (personal device/accounts/time, IP assignment,
    disclosure duties) before public launch. Until confirmed, the safe
    default already in force stays: personal device + personal accounts,

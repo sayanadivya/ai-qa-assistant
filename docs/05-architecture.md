@@ -14,7 +14,7 @@ IDs, ADR table per tool/service with alternatives/cost/reversibility,
 dev standards, observability, zero-loose-ends security checklist
 (closed-now vs gated-with-trigger), deployment phases, scaling triggers,
 failure modes. This page stays the one-screen summary. Every
-recommendation there is pending Divya's approval for signup/spend/publish
+recommendation there is pending the owner's approval for signup/spend/publish
 and the final language choice.
 
 ## Today (starter)
@@ -45,7 +45,7 @@ coverage/score -> approval gate -> CSV/YAML export. Contracts in
    are language-neutral]. 2. Schema-first output, always re-validate.
 3. Provider abstraction day one. 4. Human approval before export.
 5. Synthetic data only. 6. Deterministic scoring before LLM-judge.
-7. Repo visibility: [PLACEHOLDER] public vs private start is Divya's call
+7. Repo visibility: [PLACEHOLDER] public vs private start is the owner's call
    (blueprint assumed public; week-1 pack recommends deciding explicitly).
 8. No agents/tool-calling in v1. 9. Cache by hash+prompt version.
 10. Own YAML schema `aiqa.playwright-plan/v1`.
