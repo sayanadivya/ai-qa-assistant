@@ -3,7 +3,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI QA Assistant</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Paste or upload a requirement, generate traceable test cases, coverage gaps, human approval, approved-only CSV export.">
 <style>
   :root{--ink:#14202f;--muted:#5a6b7d;--line:#dde5ee;--bg:#f4f7fb;--card:#fff;--navy:#0f2a4a;
     --teal:#0e7c86;--teal-soft:#e6f4f5;--amber:#9a6a12;--amber-soft:#fdf3dd;--green:#1c7a3f;
@@ -111,17 +110,32 @@
     th,td{padding:10px;font-size:13.5px}.demo-body{padding:16px}}
   @media print{body{background:#fff}header{padding:32px 22px}.cta,.presets{display:none}}
 
-body{background:#eef3f9} .appbar{background:var(--navy);color:#fff;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-.appbar strong{font-size:18px} .appbar span{font-size:13px;color:#cfe2f5}
-main{max-width:1060px;margin:0 auto;padding:22px} footer{max-width:1060px;margin:0 auto;padding:0 22px 28px;color:var(--muted);font-size:13px}
+  /* App polish */
+  body{background:linear-gradient(180deg,#eaf1f8 0,#f6f8fc 320px)}
+  .demo-shell{border:none;border-radius:24px;box-shadow:0 24px 60px rgba(15,42,74,.16),0 2px 8px rgba(15,42,74,.08)}
+  .demo-head{background:linear-gradient(120deg,#0a1f3a,#123a63 60%,#0e7c86);padding:20px 26px}
+  .demo-body{padding:28px}
+  .stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 24px}
+  .stepper div{background:#f1f6fb;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px;font-weight:650;color:var(--navy)}
+  .stepper b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;align-items:center;justify-content:center;margin-right:8px;font-size:13px}
+  @media(max-width:700px){.stepper{grid-template-columns:repeat(2,1fr)}.demo-body{padding:18px}}
+  textarea,input[type=text]{border-radius:14px;background:#fff;box-shadow:inset 0 1px 3px rgba(15,42,74,.05)}
+  .btn{box-shadow:0 6px 16px rgba(14,124,134,.22)} .btn.line{box-shadow:none}
+  .chip{padding:8px 16px} table{border-radius:16px}
+  input[type=file]{background:#f1f6fb !important;border-radius:14px !important}
+
+.appbar{background:linear-gradient(120deg,#0a1f3a,#123a63 60%,#0e7c86);color:#fff;padding:18px 26px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.appbar strong{font-size:20px;letter-spacing:-.01em} .appbar span{font-size:13px;color:#cfe2f5;background:rgba(255,255,255,.12);padding:5px 12px;border-radius:999px}
+main{max-width:1060px;margin:0 auto;padding:28px 22px} footer{max-width:1060px;margin:0 auto;padding:0 22px 32px;color:var(--muted);font-size:13px;text-align:center}
 </style></head><body>
-<div class="appbar"><strong>AI QA Assistant</strong><span>Demo app · synthetic data only · nothing leaves your browser</span></div>
+<div class="appbar"><strong>AI QA Assistant</strong><span>Demo · synthetic data only · nothing leaves your browser</span></div>
 <main><div class="demo-shell">
       <div class="demo-head">
         <strong>Requirement → test cases → coverage → approval → export</strong>
         <span class="pill">Demo · synthetic · mock generator</span>
       </div>
       <div class="demo-body">
+      <div class="stepper"><div><b>1</b>Upload or paste</div><div><b>2</b>Generate cases</div><div><b>3</b>Review coverage</div><div><b>4</b>Approve + export</div></div>
         <div class="presets" role="group" aria-label="Synthetic example requirements">
           <button type="button" class="chip active" data-preset="clinic">Clinic reschedule</button>
           <button type="button" class="chip" data-preset="password">Password reset</button>

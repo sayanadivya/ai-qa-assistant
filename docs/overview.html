@@ -111,6 +111,20 @@
   @media(max-width:640px){.covline{grid-template-columns:38px 1fr}.covline .bar{display:none}
     th,td{padding:10px;font-size:13.5px}.demo-body{padding:16px}}
   @media print{body{background:#fff}header{padding:32px 22px}.cta,.presets{display:none}}
+
+  /* App polish */
+  body{background:linear-gradient(180deg,#eaf1f8 0,#f6f8fc 320px)}
+  .demo-shell{border:none;border-radius:24px;box-shadow:0 24px 60px rgba(15,42,74,.16),0 2px 8px rgba(15,42,74,.08)}
+  .demo-head{background:linear-gradient(120deg,#0a1f3a,#123a63 60%,#0e7c86);padding:20px 26px}
+  .demo-body{padding:28px}
+  .stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:0 0 24px}
+  .stepper div{background:#f1f6fb;border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:13.5px;font-weight:650;color:var(--navy)}
+  .stepper b{display:inline-flex;width:24px;height:24px;border-radius:50%;background:var(--teal);color:#fff;align-items:center;justify-content:center;margin-right:8px;font-size:13px}
+  @media(max-width:700px){.stepper{grid-template-columns:repeat(2,1fr)}.demo-body{padding:18px}}
+  textarea,input[type=text]{border-radius:14px;background:#fff;box-shadow:inset 0 1px 3px rgba(15,42,74,.05)}
+  .btn{box-shadow:0 6px 16px rgba(14,124,134,.22)} .btn.line{box-shadow:none}
+  .chip{padding:8px 16px} table{border-radius:16px}
+  input[type=file]{background:#f1f6fb !important;border-radius:14px !important}
 </style>
 </head>
 <body>
@@ -151,6 +165,7 @@
         <span class="pill">Demo · synthetic · mock generator</span>
       </div>
       <div class="demo-body">
+      <div class="stepper"><div><b>1</b>Upload or paste</div><div><b>2</b>Generate cases</div><div><b>3</b>Review coverage</div><div><b>4</b>Approve + export</div></div>
         <div class="presets" role="group" aria-label="Synthetic example requirements">
           <button type="button" class="chip active" data-preset="clinic">Clinic reschedule</button>
           <button type="button" class="chip" data-preset="password">Password reset</button>
@@ -293,7 +308,7 @@
   </section>
 
   <section id="monday">
-    <h2>Setup status</h2>
+    <h2>Setup done — what next</h2>
     <div class="grid c2">
       <div class="card">
         <span class="tag rec">In order</span>
