@@ -157,8 +157,8 @@
           <button type="button" class="chip" data-preset="cart">Cart discount</button>
         </div>
         <div class="row" style="margin:0 0 14px">
-          <label class="btn line" for="upload" style="cursor:pointer">Upload Excel / Word / CSV / TXT</label>
-          <input type="file" id="upload" multiple accept=".xlsx,.docx,.csv,.txt" class="hidden">
+          <button type="button" class="btn teal" id="upload-btn">Upload Excel / Word / CSV / TXT</button>
+          <input type="file" id="upload" multiple accept=".xlsx,.docx,.csv,.txt" style="position:absolute;opacity:0;width:1px;height:1px;overflow:hidden">
           <span class="status" id="upload-status">Paste below, or upload one or multiple files. Files stay in your browser.</span>
         </div>
         <label class="flabel" for="req">Synthetic requirement (one rule per line — never paste real customer, patient, or employer data)</label>
@@ -514,6 +514,7 @@
     }
     return lines;
   }
+  document.getElementById("upload-btn").addEventListener("click",function(){document.getElementById("upload").click();});
   document.getElementById("upload").addEventListener("change", async function(ev){
     var files=Array.prototype.slice.call(ev.target.files||[]), up=document.getElementById("upload-status");
     if(!files.length) return;
