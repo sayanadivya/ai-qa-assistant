@@ -2,12 +2,11 @@
 
 > **AI QA Assistant docs:** [01 Business case](01-business-case.md) · [02 Problems & solutions](02-user-problems-and-solutions.md) · [03 Personas & interviews](03-user-personas-and-interview-guide.md) · [04 Product requirements](04-product-requirements.md) · [05 Architecture](05-architecture.md) · [06 Production readiness](06-production-readiness.md) · [07 Security & compliance](07-security-and-compliance.md) · [08 Evaluation plan](08-evaluation-plan.md) · [09 Demo script](09-demo-script.md) · [10 Decisions](10-decisions.md) · [Free-stack & deployment plan](free-stack-and-deployment-plan.md)
 
-Status: **design document, 2026-12-24. Nothing here is deployed, signed up
-for, or spent.** Divya's instruction: *"Make bestest decision Tim"* — so
-every open choice below has **one** clear recommended decision, its
-rationale, and how reversible it is. A recommendation is not an approval:
-**signup, spend, publish, and the final language choice stay
-[DECISION PENDING DIVYA]** until she approves them (Monday laptop session).
+Status: **design document.** Deployment status is tracked in
+[10 Decisions](10-decisions.md). Every open choice below has **one** clear
+recommended decision, its rationale, and how reversible it is. A
+recommendation is not an approval: **signup, spend, and publish stay
+[DECISION PENDING]** until approved.
 
 ## Labels
 

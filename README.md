@@ -106,7 +106,7 @@ REST API contracts, per-tool ADR table, dev standards,
 zero-loose-ends security checklist, scaling triggers, failure modes),
 [Free-stack & deployment plan](docs/free-stack-and-deployment-plan.md)
 (verified Dec 2026 free tiers, commercial-use trap, phases, $0 guardrails,
-upgrade triggers, Monday signups), [Research update](docs/research-update-2026-12-24.md)
+upgrade triggers, account setup), [Research update](docs/research-update-2026-12-24.md)
 (summary, laptop setup, open decisions) and the
 standalone [overview page](docs/overview.html) — product landing with an
 interactive synthetic demo (requirement → cases → coverage → approval →
