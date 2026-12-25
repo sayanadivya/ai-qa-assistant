@@ -96,3 +96,5 @@
 - Cloudflare Pages Function POST /api/generate added: Groq real
   generation when GROQ_API_KEY secret set in Cloudflare, local mock
   fallback otherwise. Synthetic-only validation, size caps.
+- GROQ_API_KEY secret added in Cloudflare by Divya 2026-12-24;
+  redeploy triggered by this commit.
