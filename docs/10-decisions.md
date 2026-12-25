@@ -78,3 +78,8 @@ recommendations; signup/spend/publish/final language still need her approval.
   Project key exists in PostHog settings, not in repo/chat.
 - Remaining setup: Cloudflare 2FA (Divya authenticator), Groq API key
   secure storage, employer policy before public launch.
+- Cloudflare 2FA enabled by Divya 2026-12-24; backup codes saved by her
+  in Google Password Manager note (values never in repo/chat records).
+- Groq API key ai-qa-assistant created and stored in Muse secure vault
+  2026-12-24; value not in repo/chat. Monday setup complete except
+  employer policy before public launch.
