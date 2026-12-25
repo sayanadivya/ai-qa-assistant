@@ -98,3 +98,4 @@
   fallback otherwise. Synthetic-only validation, size caps.
 - GROQ_API_KEY secret added in Cloudflare by Divya 2026-12-24;
   redeploy triggered by this commit.
+- Admin docs live at /admin, password-gated (ADMIN_PASSWORD secret set by Divya 2026-12-24).
