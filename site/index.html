@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI QA Assistant</title>
 <meta name="robots" content="noindex,nofollow">
-<meta name="description" content="Requirement to traceable test cases, coverage gaps, human approval, approved-only export.">
+<meta name="description" content="Paste or upload a requirement, generate traceable test cases, coverage gaps, human approval, approved-only CSV export.">
 <style>
   :root{--ink:#14202f;--muted:#5a6b7d;--line:#dde5ee;--bg:#f4f7fb;--card:#fff;--navy:#0f2a4a;
     --teal:#0e7c86;--teal-soft:#e6f4f5;--amber:#9a6a12;--amber-soft:#fdf3dd;--green:#1c7a3f;
@@ -127,6 +127,11 @@ main{max-width:1060px;margin:0 auto;padding:22px} footer{max-width:1060px;margin
           <button type="button" class="chip" data-preset="password">Password reset</button>
           <button type="button" class="chip" data-preset="cart">Cart discount</button>
         </div>
+        <div class="row" style="margin:0 0 14px">
+          <label class="btn line" for="upload" style="cursor:pointer">Upload Excel / Word / CSV / TXT</label>
+          <input type="file" id="upload" multiple accept=".xlsx,.docx,.csv,.txt" class="hidden">
+          <span class="status" id="upload-status">Paste below, or upload one or multiple files. Files stay in your browser.</span>
+        </div>
         <label class="flabel" for="req">Synthetic requirement (one rule per line — never paste real customer, patient, or employer data)</label>
         <textarea id="req" spellcheck="false"></textarea>
         <div class="row">
@@ -176,7 +181,7 @@ main{max-width:1060px;margin:0 auto;padding:22px} footer{max-width:1060px;margin
       </div>
     </div>
   </main>
-<footer>Human approval required before export. Do not paste real customer, patient, or employer data.</footer>
+<footer>Human approval required before export. Do not paste or upload real customer, patient, or employer data.</footer>
 <script>
 (function(){
   "use strict";
@@ -299,6 +304,98 @@ main{max-width:1060px;margin:0 auto;padding:22px} footer{max-width:1060px;margin
     gateStatus.className = "status";
     gateStatus.textContent = "Export locked: tick cases, name the reviewer, approve.";
   }
+
+
+  // Upload: Excel (.xlsx), Word (.docx), CSV, TXT — parsed locally, no upload to a server.
+  function zipEntries(buf){
+    var v=new DataView(buf), u8=new Uint8Array(buf), eocd=-1;
+    for(var i=u8.length-22;i>=Math.max(0,u8.length-66000);i--){ if(v.getUint32(i,true)===0x06054b50){eocd=i;break;} }
+    if(eocd<0) throw new Error("not a valid Office file");
+    var count=v.getUint16(eocd+10,true), off=v.getUint32(eocd+16,true), entries={};
+    for(var n=0;n<count;n++){
+      if(v.getUint32(off,true)!==0x02014b50) break;
+      var method=v.getUint16(off+10,true), size=v.getUint32(off+20,true),
+          nameLen=v.getUint16(off+28,true), extraLen=v.getUint16(off+30,true),
+          commentLen=v.getUint16(off+32,true), local=v.getUint32(off+42,true);
+      var name=new TextDecoder().decode(u8.slice(off+46,off+46+nameLen));
+      entries[name]={method:method,size:size,local:local};
+      off+=46+nameLen+extraLen+commentLen;
+    }
+    return entries;
+  }
+  async function zipText(buf,entry){
+    var v=new DataView(buf), u8=new Uint8Array(buf);
+    var nameLen=v.getUint16(entry.local+26,true), extraLen=v.getUint16(entry.local+28,true);
+    var start=entry.local+30+nameLen+extraLen, data=u8.slice(start,start+entry.size);
+    if(entry.method===8){
+      var stream=new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+      data=new Uint8Array(await new Response(stream).arrayBuffer());
+    } else if(entry.method!==0) throw new Error("unsupported compression in file");
+    return new TextDecoder().decode(data);
+  }
+  function xmlTexts(xml,tag){
+    var doc=new DOMParser().parseFromString(xml,"text/xml"), out=[];
+    doc.querySelectorAll(tag).forEach(function(el){
+      var s=""; el.querySelectorAll("t").forEach(function(x){s+=x.textContent;});
+      if(s.trim()) out.push(s.trim());
+    });
+    return out;
+  }
+  async function officeLines(file){
+    var buf=await file.arrayBuffer(), entries=zipEntries(buf), lines=[];
+    if(/\.docx$/i.test(file.name)){
+      if(!entries["word/document.xml"]) throw new Error("Word document.xml not found");
+      lines=xmlTexts(await zipText(buf,entries["word/document.xml"]),"p");
+    } else {
+      var shared=[];
+      if(entries["xl/sharedStrings.xml"]) shared=xmlTexts(await zipText(buf,entries["xl/sharedStrings.xml"]),"si");
+      var sheets=Object.keys(entries).filter(function(k){return /^xl\/worksheets\/sheet\d+\.xml$/.test(k);}).sort();
+      if(!sheets.length) throw new Error("Excel sheet not found");
+      for(var s=0;s<sheets.length;s++){
+        var doc=new DOMParser().parseFromString(await zipText(buf,entries[sheets[s]]),"text/xml");
+        doc.querySelectorAll("row").forEach(function(row){
+          var cells=[];
+          row.querySelectorAll("c").forEach(function(c){
+            var val="", is=c.querySelector("is"), v=c.querySelector("v");
+            if(c.getAttribute("t")==="s" && v) val=shared[parseInt(v.textContent,10)]||"";
+            else if(is){ is.querySelectorAll("t").forEach(function(x){val+=x.textContent;}); }
+            else if(v) val=v.textContent;
+            if(String(val).trim()) cells.push(String(val).trim());
+          });
+          if(cells.length) lines.push(cells.join(" - "));
+        });
+      }
+    }
+    return lines;
+  }
+  document.getElementById("upload").addEventListener("change", async function(ev){
+    var files=Array.prototype.slice.call(ev.target.files||[]), up=document.getElementById("upload-status");
+    if(!files.length) return;
+    if(files.length>10){ up.className="status err"; up.textContent="Upload refused: maximum 10 files."; return; }
+    up.className="status"; up.textContent="Reading "+files.length+" file(s) locally...";
+    var all=[], names=[];
+    try{
+      for(var i=0;i<files.length;i++){
+        var f=files[i];
+        if(f.size>5*1024*1024) throw new Error(f.name+" is over 5 MB");
+        var lines;
+        if(/\.(xlsx|docx)$/i.test(f.name)) lines=await officeLines(f);
+        else if(/\.(csv|txt)$/i.test(f.name))
+          lines=(await f.text()).split(/\r?\n/).map(function(l){return l.replace(/,/g," - ").replace(/"/g,"").trim();}).filter(Boolean);
+        else throw new Error(f.name+": use .xlsx, .docx, .csv, or .txt");
+        all=all.concat(lines); names.push(f.name+" ("+lines.length+" lines)");
+      }
+      if(!all.length) throw new Error("no text lines found in file(s)");
+      reqEl.value=all.slice(0,500).join("\n");
+      document.querySelectorAll(".chip").forEach(function(c){c.classList.remove("active");});
+      up.className="status ok";
+      up.textContent="Loaded "+all.length+" line(s) from "+names.join(", ")+". Review/edit below, then Generate test cases.";
+      statusEl.className="status"; statusEl.textContent="Uploaded requirement ready. Synthetic data only.";
+    }catch(e){
+      up.className="status err"; up.textContent="Upload failed: "+e.message;
+    }
+    ev.target.value="";
+  });
 
   document.getElementById("generate").addEventListener("click", generate);
 

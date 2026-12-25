@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 (paste or upload)
+- Demo app accepts paste or multiple-file upload (.xlsx, .docx, .csv,
+  .txt, max 10 files/5MB each), parsed locally in browser, extracted
+  lines shown for review before Generate. CSV export kept; no .xlsx
+  export yet per Divya.
+
 ## 2026-12-24 (internal-only admin/product)
 - Public site is demo app only + noindex/robots. Added
   docs/internal-access-plan.md: private repo/docs, future /admin
