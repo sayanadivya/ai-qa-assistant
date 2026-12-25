@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI QA Assistant — Admin</title><meta name="robots" content="noindex,nofollow">
+<style>body{margin:0;font:16px/1.6 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(135deg,#0a1f3a,#0e7c86);min-height:100vh;display:flex;align-items:center;justify-content:center}
+.card{background:#fff;border-radius:20px;padding:36px;max-width:400px;width:90%;box-shadow:0 24px 60px rgba(0,0,0,.3)}
+h1{margin:0 0 6px;color:#0f2a4a;font-size:26px}p{color:#5a6b7d}
+input{width:100%;box-sizing:border-box;padding:13px 15px;border:1px solid #dde5ee;border-radius:12px;font-size:16px;margin:12px 0}
+button{width:100%;padding:13px;border:none;border-radius:999px;background:#0e7c86;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+#msg{color:#b3261e;font-weight:600}</style></head><body>
+<div class="card"><h1>Admin</h1><p>Product documentation. Divya only.</p>
+<input id="pw" type="password" placeholder="Admin password" autocomplete="current-password">
+<button id="go">Open documentation</button><p id="msg"></p></div>
+<script>
+async function openDocs(){
+  var pw=document.getElementById("pw").value;
+  var res=await fetch("/api/admin-docs",{method:"POST",headers:{"x-admin-password":pw}});
+  if(!res.ok){document.getElementById("msg").textContent=res.status===503?"Admin password not set yet in Cloudflare.":"Wrong password.";return;}
+  document.open();document.write(await res.text());document.close();
+}
+document.getElementById("go").addEventListener("click",openDocs);
+document.getElementById("pw").addEventListener("keydown",function(e){if(e.key==="Enter")openDocs();});
+</script></body></html>
