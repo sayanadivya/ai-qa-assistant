@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 (Cloudflare Phase 1 prep)
+- Added dedicated `site/` deploy folder: `site/index.html` (copy of
+  docs/overview.html) + `site/_headers` security headers. Cloudflare
+  Pages must publish `site` only, never `docs/`. Signup/deploy pending
+  Divya's Cloudflare account (no card).
+
 ## 2026-12-24 (human language; mandatory labels only)
 - Added docs/human-language-policy.md; README/landing copy reworded plainly.
   Product working name and accurate technical terms kept.

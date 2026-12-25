@@ -9,7 +9,7 @@ is deployed, published, or connected to any account. No API keys exist yet.
 Private repo: `sayanadivya/ai-qa-assistant` (personal project #1, QA-specific;
 project #2 is clinic-ops-copilot).
 
-**Start here:** [Overview / landing + interactive demo](docs/overview.html) ·
+**Start here:** [Overview / landing + interactive demo](docs/overview.html) · deploy copy: `site/index.html` (Cloudflare Pages output: `site`) ·
 [Free-stack & deployment plan](docs/free-stack-and-deployment-plan.md) ·
 [Technical architecture](docs/technical-architecture.md) ·
 [Research update 2026-12-24](docs/research-update-2026-12-24.md) ·
