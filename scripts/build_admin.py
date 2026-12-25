@@ -134,7 +134,7 @@ blockquote{{border-left:4px solid #9a6a12;background:#fdf3dd;margin:12px 0;paddi
 <script>
 function show(id){{document.querySelectorAll('.doc').forEach(d=>d.classList.toggle('active',d.id===id));
 document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
-window.scrollTo(0,0);location.hash=id}}
+window.scrollTo({{top:0,behavior:'instant'}});document.documentElement.scrollTop=0;document.body.scrollTop=0;history.replaceState(null,'','#'+id)}}
 document.querySelectorAll('nav a').forEach(a=>a.onclick=e=>{{e.preventDefault();show(a.getAttribute('href').slice(1))}});
 show((location.hash||'#diagrams').slice(1));
 </script></body></html>'''
