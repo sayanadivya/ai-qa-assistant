@@ -123,7 +123,7 @@ tiers are marketing, and terms move.
 
 ### Phase 1 — Public landing on Cloudflare Pages
 - Divya creates the Cloudflare account herself (Monday steps below), no
-  card. Deploy only the dedicated `site/` folder (landing + demo as `site/index.html`, security headers in `site/_headers`) — never `docs/`, so internal docs stay private. Pages settings: framework preset None, build command empty, output directory `site`. Started 2026-12-24 with Divya approval; Cloudflare signup by Divya, no card.
+  card. Deploy only the dedicated `site/` folder (landing + demo as `site/index.html`, security headers in `site/_headers`) — never `docs/`, so internal docs stay private. Pages settings: framework preset None, build command empty, output directory `site`. Done 2026-12-24 with Divya approval: Cloudflare account sayanadivya@gmail.com (email verified, no card), GitHub app access only to sayanadivya/ai-qa-assistant, Pages project ai-qa-assistant, branch main, output `site`, live at https://ai-qa-assistant.pages.dev/ and verified loading. PostHog not added yet.
 - Custom domain only if Divya already owns one — **buying a domain is
   spend, needs explicit approval**; the free `*.pages.dev` subdomain is
   fine for beta.
