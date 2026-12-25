@@ -50,3 +50,31 @@ recommendations; signup/spend/publish/final language still need her approval.
 8. Security: zero-loose-ends checklist (technical-architecture.md §9.3) —
    S1-S17 closed now with evidence, S18-S30 gated with trigger/owner/
    verification. Nothing vague.
+
+## Approved by Divya (2026-12-24 evening, Monday setup finished early)
+1. Working name kept: AI QA Assistant (final name check later).
+2. Language: TypeScript product + Python evals.
+3. Database/auth: Supabase Postgres + Auth + RLS over D1.
+4. Beta: invite-only, synthetic data only.
+5. Public sees demo app only (paste/upload -> generate -> approval ->
+   CSV export); product/admin internal only (internal-access-plan.md).
+6. Cloudflare Pages live: https://ai-qa-assistant.pages.dev/
+   (account sayanadivya@gmail.com, no card, GitHub access only this repo).
+7. Groq, Supabase, PostHog free accounts approved to create, no card,
+   keys to vault only. Sentry/Resend wait for Phase 4.
+8. Employer side-project policy: still to confirm before public launch.
+
+## Setup evidence (2026-12-24)
+- Groq free account created: sayanadivya@gmail.com, org Personal,
+  Default Project, no card. API key not created yet (one-time display,
+  needs secure vault storage step). Free limits seen in console:
+  gpt-oss-120b/20b and qwen3.8-27b: 10 RPM, 100 RPD, 8K TPM, 200K TPD.
+- Supabase free org Divya, project ai-qa-assistant, us-east-1, Healthy,
+  no card. DB password set by Divya herself, not recorded here.
+  Project ref recorded in internal notes only, keys not in repo/chat.
+- PostHog free US account, org/project ai-qa-assistant, no card.
+  Product Analytics only; Session Replay declined; autocapture/
+  heatmaps/session recording off. Counts only, never requirement text.
+  Project key exists in PostHog settings, not in repo/chat.
+- Remaining setup: Cloudflare 2FA (Divya authenticator), Groq API key
+  secure storage, employer policy before public launch.

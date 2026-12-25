@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 (Monday setup approved)
+- Divya approved defaults: working name, TypeScript + Python evals,
+  Supabase, invite-only synthetic beta, Groq/Supabase/PostHog free
+  accounts, no card, keys vault only. Recorded in docs/10-decisions.md.
+
 ## 2026-12-24 (paste or upload)
 - Demo app accepts paste or multiple-file upload (.xlsx, .docx, .csv,
   .txt, max 10 files/5MB each), parsed locally in browser, extracted
