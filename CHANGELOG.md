@@ -91,3 +91,8 @@
   demo outline, licenses/IP checklist, decisions/ADRs.
 - No accounts, keys, installs, deployment, or publishing. Local git only.
 - 2026-12-24: Documents reorganized 01–10 in repo only (business case, problems/solutions, personas/interviews, requirements added; licenses merged into 07).
+
+## 2026-12-24 (backend start)
+- Cloudflare Pages Function POST /api/generate added: Groq real
+  generation when GROQ_API_KEY secret set in Cloudflare, local mock
+  fallback otherwise. Synthetic-only validation, size caps.

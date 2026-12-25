@@ -389,7 +389,7 @@
     return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); }
   function short(s, n){ s = s.replace(/\s+/g," ").trim(); return s.length > n ? s.slice(0, n-1) + "…" : s; }
 
-  function generate(){
+  function generateMock(){
     var raw = reqEl.value.split("\n").map(function(l){ return l.replace(/^\s*(?:[-*]|\d+[.)])\s*/,"").trim(); })
       .filter(function(l){ return l.length > 0; });
     if (!raw.length){
@@ -558,6 +558,25 @@
     ev.target.value="";
   });
 
+  
+  async function generate(){
+    var raw = reqEl.value.split("\n").map(function(l){ return l.replace(/^\s*(?:[-*]|\d+[.)])\s*/,"").trim(); }).filter(Boolean);
+    if(raw.length && location.protocol.indexOf("http")===0){
+      statusEl.className="status"; statusEl.textContent="Generating with Groq AI...";
+      try{
+        var res=await fetch("/api/generate",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({lines:raw})});
+        var data=await res.json();
+        if(res.ok && data.cases && data.cases.length){
+          state={lines:raw,cases:data.cases,approved:[],reviewer:"",approvedAt:""};
+          render();
+          statusEl.className="status ok";
+          statusEl.textContent="Groq AI produced "+data.cases.length+" typed cases for "+raw.length+" requirement lines. Review coverage, then approve.";
+          return;
+        }
+      }catch(e){}
+    }
+    generateMock();
+  }
   document.getElementById("generate").addEventListener("click", generate);
 
   document.getElementById("approve").addEventListener("click", function(){
