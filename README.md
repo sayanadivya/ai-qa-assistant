@@ -4,7 +4,7 @@ A test-design tool that drafts cases for human review. **Direction update 2026-1
 product for outside users, run entirely on free tiers (see
 [free-stack plan](docs/free-stack-and-deployment-plan.md)); this supersedes
 the earlier portfolio-first framing — record it in `docs/10-decisions.md`
-on Monday. Status: **starter base structure, pre-Week-1**. Nothing here
+live. Status: **live demo app with real Groq generation** at https://ai-qa-assistant.pages.dev/ (app only, noindex). Nothing here
 is deployed, published, or connected to any account. No API keys exist yet.
 Private repo: `sayanadivya/ai-qa-assistant` (personal project #1, QA-specific;
 project #2 is clinic-ops-copilot).
@@ -47,7 +47,7 @@ demo reviewer. It proves pipeline shape and the approval gate — it does
 ```mermaid
 flowchart LR
   R[Synthetic requirement] --> V[Validate + scan<br/>PII / injection flags]
-  V --> G[Generate typed cases<br/>mock today, provider router Week 2]
+  V --> G[Generate typed cases<br/>Groq live, mock fallback]
   G --> S[Coverage map + gaps<br/>deterministic quality score]
   S --> H{Human review<br/>approve / reject}
   H -->|approved only| E[Export CSV +<br/>Playwright YAML plan]
@@ -131,7 +131,7 @@ assets, no backend).
 Cut order and non-goals are in `docs/10-decisions.md`. Never cut: schema
 validation, human gate, golden eval, auth/rate limits, deploy proof.
 
-## Laptop setup (Monday, in order)
+## Setup status (done 2026-12-24)
 
 1. Confirm laptop OS/tools, employer side-project policy, repo name and
    public-vs-private start (decisions below).
@@ -160,7 +160,7 @@ validation, human gate, golden eval, auth/rate limits, deploy proof.
 - Product name needs web/USPTO/GitHub/npm/domain/handle checks before any
   public launch. "AI QA Assistant" is a descriptive working name only.
 
-## Decisions pending for Divya (Monday)
+## Next decisions for Divya
 
 1. Language: TypeScript product + Python evals (recommended) vs Python product.
 2. Single Week 1 provider (Groq recommended) and harness (OpenCode recommended).

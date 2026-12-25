@@ -83,3 +83,8 @@ recommendations; signup/spend/publish/final language still need her approval.
 - Groq API key ai-qa-assistant created and stored in Muse secure vault
   2026-12-24; value not in repo/chat. Monday setup complete except
   employer policy before public launch.
+
+- Backend live 2026-12-24: Cloudflare Pages Function POST /api/generate
+  calls Groq (openai/gpt-oss-20b) with GROQ_API_KEY secret added by
+  Divya in Cloudflare; verified live returning typed cases. Local mock
+  fallback remains. Next: Supabase login/save, admin, PostHog counts.
