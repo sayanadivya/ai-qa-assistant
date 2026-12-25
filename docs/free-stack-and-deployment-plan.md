@@ -1,10 +1,10 @@
 # Free stack & deployment plan — a real outside product at $0
 
-**Direction (2026-12-24):** Divya wants this to become a real product for
+**Direction:** a real product for
 outside users, built and run **entirely on free tiers** until validation /
 revenue justifies spend. This supersedes the earlier "portfolio-first, not
 for sale" framing in the README — **record the change in
-[10 Decisions](10-decisions.md) on Monday** so the repo has one source of
+[10 Decisions](10-decisions.md) ** so the repo has one source of
 truth. Nothing in this plan is deployed, signed up for, or spent yet.
 
 **Labels used below:** `[FACT]` = verified against the official source
@@ -122,8 +122,8 @@ tiers are marketing, and terms move.
   the file.
 
 ### Phase 1 — Public landing on Cloudflare Pages
-- Divya creates the Cloudflare account herself (Monday steps below), no
-  card. Deploy only the dedicated `site/` folder (landing + demo as `site/index.html`, security headers in `site/_headers`) — never `docs/`, so internal docs stay private. Pages settings: framework preset None, build command empty, output directory `site`. Done 2026-12-24 with Divya approval: Cloudflare account sayanadivya@gmail.com (email verified, no card), GitHub app access only to sayanadivya/ai-qa-assistant, Pages project ai-qa-assistant, branch main, output `site`, live at https://ai-qa-assistant.pages.dev/ and verified loading. PostHog not added yet.
+- Cloudflare account created, no
+  card. Deploy only the dedicated `site/` folder (landing + demo as `site/index.html`, security headers in `site/_headers`) — never `docs/`, so internal docs stay private. Pages settings: framework preset None, build command empty, output directory `site`. Completed: Cloudflare account sayanadivya@gmail.com (email verified, no card), GitHub app access only to sayanadivya/ai-qa-assistant, Pages project ai-qa-assistant, branch main, output `site`, live at https://ai-qa-assistant.pages.dev/ and verified loading. PostHog not added yet.
 - Custom domain only if Divya already owns one — **buying a domain is
   spend, needs explicit approval**; the free `*.pages.dev` subdomain is
   fine for beta.
@@ -214,7 +214,7 @@ tiers are marketing, and terms move.
 for a beta of roughly dozens-to-hundreds of users, bounded mainly by
 Groq's per-model daily request cap.
 
-## Monday signup steps (Divya does these herself, in order)
+## Account setup steps
 
 1. Decide/record: product direction change, name check, Supabase-vs-D1,
    public-vs-invite beta ([10 Decisions](10-decisions.md)).

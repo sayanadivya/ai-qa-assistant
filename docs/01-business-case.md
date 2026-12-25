@@ -2,7 +2,7 @@
 
 > **AI QA Assistant docs:** [01 Business case](01-business-case.md) · [02 Problems & solutions](02-user-problems-and-solutions.md) · [03 Personas & interviews](03-user-personas-and-interview-guide.md) · [04 Product requirements](04-product-requirements.md) · [05 Architecture](05-architecture.md) · [06 Production readiness](06-production-readiness.md) · [07 Security & compliance](07-security-and-compliance.md) · [08 Evaluation plan](08-evaluation-plan.md) · [09 Demo script](09-demo-script.md) · [10 Decisions](10-decisions.md)
 
-**Date:** 2026-12-24 · **Owner:** Divya Sayana · **Status:** Portfolio-first QA product, synthetic data only, not for sale
+**Owner:** Divya Sayana · **Status:** Portfolio-first QA product, synthetic data only, not for sale
 **One line:** Auditable AI test design — a requirement becomes schema-valid, traceable test cases with visible coverage gaps, and nothing exports without a named human approving it.
 
 **How to read:** **[Fact]** = sourced evidence (citations in [02](02-user-problems-and-solutions.md), vendor surveys labelled). **[Estimate]** = judgement/target, not measured. **[Decision]** = Divya's choice. No employer/customer data, no autonomous-testing claims, ever.
@@ -17,7 +17,7 @@ QA teams already use AI to draft test cases [Fact, S-QA1/S-QA2], but generic cha
 ## MVP scope
 **In:** synthetic requirement → validated typed cases → coverage map/gaps + score → human approve/edit → approved-only CSV/YAML export; golden evals; demo + case study.
 **Out:** autonomous test execution, self-healing, real customer/employer data, Jira/TestRail branded exports, billing, agents/tool-calling.
-**Starter status [Fact, 2026-12-24]:** local repo, Python stdlib core, 13 tests passing, mock-LLM demo + eval smoke run, approval gate enforced in code.
+**Current status:** local repo, Python stdlib core, 13 tests passing, mock-LLM demo + eval smoke run, approval gate enforced in code.
 
 ## Success criteria
 **Portfolio (6 weeks) [Estimate]:** deployed synthetic demo, golden set 24 with CI regression gate, before/after prompt report, 2-min demo, case study with eval numbers only.

@@ -722,7 +722,7 @@ free-stack plan flags it for re-check at signup because terms move.
   Worker/UI are built (Week 2); after that, medium — but schemas, prompts,
   golden set, and DB all survive a language reversal.
 - **[DECISION PENDING DIVYA]:** final language confirmation is hers
-  (Monday). Nothing is built in TypeScript before she confirms.
+  . TypeScript build follows approval.
 
 ### 7.2 Hosting/compute: Cloudflare Pages + Workers [RECOMMENDATION]
 
@@ -939,35 +939,35 @@ an exact verification method). Nothing is "TODO later" without a trigger.
 
 | # | Item | Status | Owner | Trigger | Verification / evidence |
 |---|---|---|---|---|---|
-| S1 | No secrets in tracked files | CLOSED NOW | tim | — | Secret-pattern scan 2026-12-24: 54 tracked files, 0 hits (API-key/private-key patterns); re-run in CI once CI exists (S18) |
-| S2 | `.gitignore` blocks secrets | CLOSED NOW | tim | — | `.gitignore` covers `.env`, `.env.*` (except `.env.example`), `*.pem`, `*.key`, `credentials*`, `*secret*`, `backups/`, `*.local.json`; no `.env`/key file tracked (`git ls-files` check 2026-12-24) |
-| S3 | `.env.example` names only, no values | CLOSED NOW | tim | — | File lists variable names with empty/placeholder values only |
-| S4 | `SECURITY.md` policy + reporting path | CLOSED NOW | tim | — | `SECURITY.md` in repo root; pointer to this checklist added 2026-12-24 |
-| S5 | Approval gate enforced in code | CLOSED NOW | tim | — | `exporters.require_approval()` + 4 gate tests (refused w/o approval, refused while draft, allowed after, reviewer/IDs required); 13 tests pass 2026-12-24 |
-| S6 | CSV formula-injection neutralisation | CLOSED NOW | tim | — | `_csv_safe()` prefixes `= + - @ tab CR`; unit test `test_csv_formula_neutralised` |
-| S7 | PII-pattern flags (SSN-like/email/phone-like) | CLOSED NOW | tim | — | `validation.scan_input()`; unit test `test_pii_and_injection_flags`. Flags warn the human; not proof of PII |
-| S8 | Prompt-injection flags + requirement-as-data | CLOSED NOW | tim | — | Injection markers in `scan_input()`; golden item GOLD-005 injection case asserted in tests; prompt template delimits requirement as data, no tools |
-| S9 | Input caps (8,000 chars, ≤20 cases) | CLOSED NOW | tim | — | Schema caps + `validation.py` caps; oversize/empty unit tests |
-| S10 | Output re-validation, unknown coverage tags invalid | CLOSED NOW | tim | — | `validate_generation()`; unit test `test_unknown_coverage_tag_invalid` |
-| S11 | YAML export: quoted values, TODO selectors, no invented selectors/sleeps | CLOSED NOW | tim | — | `export_playwright_yaml()` + test assertions |
-| S12 | Demo page: no external assets, no backend, no data leaves browser | CLOSED NOW | tim | — | `docs/overview.html` scan 2026-12-24: 0 external `http(s)` refs, 0 external script/link/img sources; mock generator in-page, labelled demo |
-| S13 | Synthetic-only + no-HIPAA-claim statements | CLOSED NOW | tim | — | README, docs 04/07, `SECURITY.md`, demo copy; schema `synthetic_confirmed` field |
+| S1 | No secrets in tracked files | CLOSED NOW | Owner | — | Secret-pattern scan: 54 tracked files, 0 hits (API-key/private-key patterns); re-run in CI once CI exists (S18) |
+| S2 | `.gitignore` blocks secrets | CLOSED NOW | Owner | — | `.gitignore` covers `.env`, `.env.*` (except `.env.example`), `*.pem`, `*.key`, `credentials*`, `*secret*`, `backups/`, `*.local.json`; no `.env`/key file tracked (`git ls-files` check) |
+| S3 | `.env.example` names only, no values | CLOSED NOW | Owner | — | File lists variable names with empty/placeholder values only |
+| S4 | `SECURITY.md` policy + reporting path | CLOSED NOW | Owner | — | `SECURITY.md` in repo root; pointer to this checklist added |
+| S5 | Approval gate enforced in code | CLOSED NOW | Owner | — | `exporters.require_approval()` + 4 gate tests (refused w/o approval, refused while draft, allowed after, reviewer/IDs required); 13 tests pass |
+| S6 | CSV formula-injection neutralisation | CLOSED NOW | Owner | — | `_csv_safe()` prefixes `= + - @ tab CR`; unit test `test_csv_formula_neutralised` |
+| S7 | PII-pattern flags (SSN-like/email/phone-like) | CLOSED NOW | Owner | — | `validation.scan_input()`; unit test `test_pii_and_injection_flags`. Flags warn the human; not proof of PII |
+| S8 | Prompt-injection flags + requirement-as-data | CLOSED NOW | Owner | — | Injection markers in `scan_input()`; golden item GOLD-005 injection case asserted in tests; prompt template delimits requirement as data, no tools |
+| S9 | Input caps (8,000 chars, ≤20 cases) | CLOSED NOW | Owner | — | Schema caps + `validation.py` caps; oversize/empty unit tests |
+| S10 | Output re-validation, unknown coverage tags invalid | CLOSED NOW | Owner | — | `validate_generation()`; unit test `test_unknown_coverage_tag_invalid` |
+| S11 | YAML export: quoted values, TODO selectors, no invented selectors/sleeps | CLOSED NOW | Owner | — | `export_playwright_yaml()` + test assertions |
+| S12 | Demo page: no external assets, no backend, no data leaves browser | CLOSED NOW | Owner | — | `docs/overview.html` scan: 0 external `http(s)` refs, 0 external script/link/img sources; mock generator in-page, labelled demo |
+| S13 | Synthetic-only + no-HIPAA-claim statements | CLOSED NOW | Owner | — | README, docs 04/07, `SECURITY.md`, demo copy; schema `synthetic_confirmed` field |
 | S14 | Employer-IP separation (no employer code/data/names) | CLOSED NOW | Divya + tim | — | Repo contains original synthetic material only (doc 07); pre-launch history scan is S27 |
-| S15 | Auth design for hosted API (JWT every endpoint, RLS, service-role server-only) | CLOSED NOW (design) | tim | Implementation at Phase 2 | §5.4 + §4 RLS policies in this document; implementation proof = S20 |
-| S16 | Rate-limit/quota design (per-user 5/day beta, per-IP, global budget, mock fallback) | CLOSED NOW (design) | tim | Implementation at Phase 3 | §5.4 + §6 in this document; implementation proof = S21 |
-| S17 | Error/log hygiene design (no requirement text in logs/analytics/errors/traces) | CLOSED NOW (design) | tim | Implementation Phases 1–4 | §9.1–9.2 + §7.5–7.8; proof = S22 log inspection |
-| S18 | CI: tests + schema + eval gate + secret scan on every PR | GATED | tim | Phase 5 / first hosted deploy, whichever first; needs GitHub Actions terms verified | Workflow file in repo + a PR showing all checks green + a deliberately planted fake secret in a test branch proving the scan blocks |
-| S19 | Vendor accounts: 2FA on, no card on file, personal email, keys to vault only | GATED | Divya (creates) + tim (checklist) | Each phase's signup (§10), one vendor at a time | Written confirmation commit per vendor: 2FA on, no card, key in vault, free limits/terms screenshot in repo (free-stack Monday steps) |
-| S20 | RLS proof: user A cannot read/write user B's rows | GATED | tim | Phase 2, before any second user exists | Automated test with two test users against every table; test output attached to doc 06 checklist |
-| S21 | Rate limits + global budget enforced; mock fallback labelled | GATED | tim | Phase 3, before real provider key is used | Test: exceed per-user cap → `429`; exhaust global budget in staging → labelled mock response, no provider call |
-| S22 | Log/analytics/error payload inspection (no requirement text) | GATED | tim | Phases 1/3/4 as each tool is added | Generate with a unique synthetic marker string; grep Worker logs, PostHog events, Sentry event, Langfuse trace — marker absent everywhere except DB row |
-| S23 | CORS allowlist + security headers on Pages/Worker | GATED | tim | Phase 1 (Pages) / Phase 2 (Worker) | `curl -i` evidence: disallowed origin rejected; headers present; recorded in doc 06 |
+| S15 | Auth design for hosted API (JWT every endpoint, RLS, service-role server-only) | CLOSED NOW (design) | Owner | Implementation at Phase 2 | §5.4 + §4 RLS policies in this document; implementation proof = S20 |
+| S16 | Rate-limit/quota design (per-user 5/day beta, per-IP, global budget, mock fallback) | CLOSED NOW (design) | Owner | Implementation at Phase 3 | §5.4 + §6 in this document; implementation proof = S21 |
+| S17 | Error/log hygiene design (no requirement text in logs/analytics/errors/traces) | CLOSED NOW (design) | Owner | Implementation Phases 1–4 | §9.1–9.2 + §7.5–7.8; proof = S22 log inspection |
+| S18 | CI: tests + schema + eval gate + secret scan on every PR | GATED | Owner | Phase 5 / first hosted deploy, whichever first; needs GitHub Actions terms verified | Workflow file in repo + a PR showing all checks green + a deliberately planted fake secret in a test branch proving the scan blocks |
+| S19 | Vendor accounts: 2FA on, no card on file, personal email, keys to vault only | GATED | Account owner | Each phase's signup (§10), one vendor at a time | Written confirmation commit per vendor: 2FA on, no card, key in vault, free limits/terms screenshot in repo (free-stack setup steps) |
+| S20 | RLS proof: user A cannot read/write user B's rows | GATED | Owner | Phase 2, before any second user exists | Automated test with two test users against every table; test output attached to doc 06 checklist |
+| S21 | Rate limits + global budget enforced; mock fallback labelled | GATED | Owner | Phase 3, before real provider key is used | Test: exceed per-user cap → `429`; exhaust global budget in staging → labelled mock response, no provider call |
+| S22 | Log/analytics/error payload inspection (no requirement text) | GATED | Owner | Phases 1/3/4 as each tool is added | Generate with a unique synthetic marker string; grep Worker logs, PostHog events, Sentry event, Langfuse trace — marker absent everywhere except DB row |
+| S23 | CORS allowlist + security headers on Pages/Worker | GATED | Owner | Phase 1 (Pages) / Phase 2 (Worker) | `curl -i` evidence: disallowed origin rejected; headers present; recorded in doc 06 |
 | S24 | Supabase pause mitigation (keep-alive) + weekly export + tested restore | GATED | tim (build) + Divya (approve schedule) | Phase 2 signup | Keep-alive ping running; restore drill into a scratch project with row counts matching export; dated evidence in doc 06 |
 | S25 | Privacy/terms pages + synthetic-only banner + account/data deletion (`DELETE /v1/me`) | GATED | Divya (approve copy) + tim (build) | Before Phase 6 beta invite to any outside user | Pages live at stable URLs; deletion test: account + rows gone, audit event retained without personal data |
 | S26 | Provider terms re-check (free-tier training/review, commercial use) | GATED | tim (research) + Divya (approve) | At each signup AND before charging anyone | Terms summary + screenshot committed per vendor; synthetic-only rule holds regardless of terms |
 | S27 | Pre-launch IP/name checks (web, USPTO, GitHub, npm, domain, handles) + git-history employer-artifact scan | GATED | tim (search) + Divya (decide name/license) | Before any public launch or repo visibility change | Checklist in doc 07 appendix ticked with evidence links; LICENSE decision recorded in doc 10 |
-| S28 | Dependency audit cadence + license record for every new dep | GATED | tim | First TypeScript dependency added (Phase 1/2) | Doc 07 license table updated in same PR as the dependency; weekly audit job or calendar check with dated notes |
-| S29 | Incident basics: key rotation runbook, rollback drill, provider-kill drill | GATED | tim | Week 5 gate, before public link (doc 06) | Drill evidence: rotated a test key, rolled back a deploy, killed provider lane → mock served; each dated in doc 06 |
+| S28 | Dependency audit cadence + license record for every new dep | GATED | Owner | First TypeScript dependency added (Phase 1/2) | Doc 07 license table updated in same PR as the dependency; weekly audit job or calendar check with dated notes |
+| S29 | Incident basics: key rotation runbook, rollback drill, provider-kill drill | GATED | Owner | Week 5 gate, before public link (doc 06) | Drill evidence: rotated a test key, rolled back a deploy, killed provider lane → mock served; each dated in doc 06 |
 | S30 | Spend guardrails live: vendor alerts at lowest threshold, quota counters at 50%/80%, monthly quota review | GATED | Divya (vendor settings) + tim (counters/review) | First vendor signup; review monthly thereafter | Screenshot of each vendor's alert setting in repo; monthly review note with usage numbers |
 
 Rule for this table: an item moves GATED → CLOSED only with its
@@ -1034,7 +1034,7 @@ daily request cap (free-stack estimate).
 | Export attempted without approval | `403 approval_required`, audited as `export.refused` | Clear refusal message; approval flow one click away |
 | Vendor changes free terms | Monthly re-verify (S30); portable choices (static UI, vanilla Postgres, provider abstraction) | Migration, not a shutdown |
 
-## 13. Decision summary for Divya (Monday)
+## 13. Decision summary for Divya 
 
 Tim's recommended decisions, each pending her approval where marked.
 Approving this document approves the *direction*; signups, spend, and

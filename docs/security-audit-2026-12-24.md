@@ -1,11 +1,11 @@
-# Security Audit — 2026-12-24 (ai-qa-assistant)
+# Security Audit (ai-qa-assistant)
 
 Scope: tracked files (51), secrets scan, .gitignore/.env.example, logging,
 approval gate, injection/PII flags, CSV/YAML export, HTML XSS, dependencies,
 license, GitHub visibility. No secret values reproduced here.
 
 ## Verified good
-- GitHub `sayanadivya/ai-qa-assistant`: **private=true** (2026-12-24).
+- GitHub `sayanadivya/ai-qa-assistant`: **private=true**.
 - Secrets scan clean; `.env.example` names only. SSN/email pattern hits are
   synthetic test fixtures for the PII flagger, not real identifiers.
 - Approval gate: export refuses without named reviewer + timestamp +

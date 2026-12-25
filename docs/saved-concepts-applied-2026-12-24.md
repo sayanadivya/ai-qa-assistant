@@ -1,4 +1,4 @@
-# Saved reels/videos concepts — considered & applied (2026-12-24)
+# Saved concepts — considered & applied
 
 Original adaptations only; no creator text/code/UI copied. Synthetic data only,
 human approval gate unchanged, no signups/spending/installs from this pass.

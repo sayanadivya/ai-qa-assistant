@@ -1,6 +1,6 @@
 # Internal / admin access plan
 
-Decision (Divya, 2026-12-24): public sees only the demo app.
+Decision: public sees only the demo app.
 Everything else — product docs, stack plans, metrics, admin — is
 Divya-only / internal.
 

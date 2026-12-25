@@ -1,6 +1,6 @@
 # AI QA Assistant (working name — Divya can rename)
 
-A test-design tool that drafts cases for human review. **Direction update 2026-12-24:** Divya wants a real
+A test-design tool that drafts cases for human review. **Direction:** a real
 product for outside users, run entirely on free tiers (see
 [free-stack plan](docs/free-stack-and-deployment-plan.md)); this supersedes
 the earlier portfolio-first framing — record it in `docs/10-decisions.md`
@@ -12,7 +12,7 @@ project #2 is clinic-ops-copilot).
 **Start here:** [Overview / landing + interactive demo](docs/overview.html) · deploy copy: `site/index.html` (Cloudflare Pages output: `site`) · **Live demo app only:** https://ai-qa-assistant.pages.dev/ · internal/admin plan: `docs/internal-access-plan.md` ·
 [Free-stack & deployment plan](docs/free-stack-and-deployment-plan.md) ·
 [Technical architecture](docs/technical-architecture.md) ·
-[Research update 2026-12-24](docs/research-update-2026-12-24.md) ·
+[Research update](docs/research-update-2026-12-24.md) ·
 [SKILLS.md](SKILLS.md) (skills/workflows/agents + hard rules) ·
 [AGENTS.md](AGENTS.md) · [CONTRIBUTING.md](CONTRIBUTING.md) ·
 [CHANGELOG.md](CHANGELOG.md)
@@ -65,7 +65,7 @@ ADR table, zero-loose-ends security checklist — in
 
 ## Stack decision — recommendation, reversible
 
-**[RECOMMENDATION — Divya decides Monday]** TypeScript for the product
+**[RECOMMENDATION]** TypeScript for the product
 (UI + Worker + Playwright, Workers-native) with Python for eval/CLI scripts.
 That is why this starter core is Python stdlib: it is the eval lane, runs
 anywhere with zero installs, and every contract lives in language-neutral
@@ -106,8 +106,8 @@ REST API contracts, per-tool ADR table, dev standards,
 zero-loose-ends security checklist, scaling triggers, failure modes),
 [Free-stack & deployment plan](docs/free-stack-and-deployment-plan.md)
 (verified Dec 2026 free tiers, commercial-use trap, phases, $0 guardrails,
-upgrade triggers, Monday signups), [Research update 2026-12-24](docs/research-update-2026-12-24.md)
-(Dec 23–24 summary, Monday Dec 28 laptop setup, open decisions) and the
+upgrade triggers, Monday signups), [Research update](docs/research-update-2026-12-24.md)
+(summary, laptop setup, open decisions) and the
 standalone [overview page](docs/overview.html) — product landing with an
 interactive synthetic demo (requirement → cases → coverage → approval →
 export, mock generator in-browser; open it in a browser, no external
@@ -131,7 +131,7 @@ assets, no backend).
 Cut order and non-goals are in `docs/10-decisions.md`. Never cut: schema
 validation, human gate, golden eval, auth/rate limits, deploy proof.
 
-## Setup status (done 2026-12-24)
+## Setup status
 
 1. Confirm laptop OS/tools, employer side-project policy, repo name and
    public-vs-private start (decisions below).
@@ -177,9 +177,9 @@ after the name/IP checklist in `docs/07-security-and-compliance.md`.
 
 ## Security
 - [SECURITY.md](SECURITY.md) — rules: no secrets/PHI in repo or logs, human approval gate, synthetic-only on free tiers.
-- [Security audit 2026-12-24](docs/security-audit-2026-12-24.md) — findings, fixes, loose ends.
+- [Security audit](docs/security-audit-2026-12-24.md) — findings, fixes, loose ends.
 
 ## Saved concepts applied
-- [Saved reels/videos concepts — considered & applied](docs/saved-concepts-applied-2026-12-24.md) — every saved reel/video concept reviewed, original adaptations only, rejected items listed.
+- [Saved concepts — considered & applied](docs/saved-concepts-applied-2026-12-24.md) — every saved reel/video concept reviewed, original adaptations only, rejected items listed.
 
 Human language: [docs/human-language-policy.md](docs/human-language-policy.md) — mandatory labels only, plain wording elsewhere.

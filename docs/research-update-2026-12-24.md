@@ -1,4 +1,4 @@
-# Research update — 2026-12-24
+# Research update
 
 > **Start here:** [README](../README.md) · [SKILLS.md](../SKILLS.md) ·
 > [Overview page](overview.html) · [01 Business case](01-business-case.md) ·
@@ -49,7 +49,7 @@ HIPAA compliance. See [07 Security & compliance](07-security-and-compliance.md).
   Senior SDET with Playwright/YAML framework experience; FDE is the stretch
   direction the same portfolio evidence supports.
 
-### Dec 24 — starter built, docs organized, research verified
+### Starter built, docs organized, research verified
 - **[Fact] Starter base built locally** (pre-Week-1): language-neutral JSON
   Schemas (requirement, test case, generation, coverage report, approval);
   Python standard-library core (validation with PII / prompt-injection
@@ -128,7 +128,7 @@ HIPAA compliance. See [07 Security & compliance](07-security-and-compliance.md).
   fallback (Week 2). Do not create keys for every provider in Week 1.
   Free-tier lanes that may train/review get synthetic data only — which is
   already the rule for everything in this project.
-- **[Decision pending]** Divya confirms harness + provider on Monday (§6);
+- **[Decision pending]** Confirm harness + provider (§6);
   nothing is installed or signed up for until she does.
 
 ## 4. Portfolio MVP scope
@@ -159,7 +159,7 @@ lines → coverage gaps + transparent deterministic quality score →
 
 ## 5. Next steps
 
-1. **Monday Dec 28:** laptop setup (§6 checklist) + open decisions (§7)
+1. **Next session:** laptop setup (§6 checklist) + open decisions (§7)
    recorded in [10 Decisions](10-decisions.md) before product code.
 2. **Week 1:** name/IP check, language ADR, repo hygiene, one real provider
    structured-JSON call (Groq recommended), cert only if it fits the hours.
@@ -170,10 +170,10 @@ lines → coverage gaps + transparent deterministic quality score →
    [06 Production readiness](06-production-readiness.md) — auth/RLS proof,
    rate limits, backup + tested restore, rollback + provider-kill drills.
 
-## 6. Monday Dec 28, 2026 — laptop setup checklist
+## 6. Laptop setup checklist
 
 Device: **Divya's Surface Pro 7 (model 1866), 128 GB**, being reset fresh.
-128 GB is tight, so the rule for Monday is minimal: **Chrome, VS Code, and
+128 GB is tight, so the rule is minimal: **Chrome, VS Code, and
 Git only initially.** No Docker, no Ollama/local models, no Node, no
 extension packs, no extra accounts until the week each is first needed.
 Divya creates/signs into every account herself; personal accounts only —
@@ -232,14 +232,14 @@ no employer account, code, or data on this setup path.
 - [ ] If anything fails, stop and capture the exact error text before
   changing settings or installing more tools.
 
-### Explicitly not Monday
+### Explicitly deferred
 - [ ] No provider accounts/keys yet (Groq etc. come after the §7 decisions;
   keys then go to a secure vault / local `.env`, never the repo or chat).
 - [ ] No Cloudflare/Supabase/Langfuse/Sentry accounts — each in the week it
   is first used. No harness install until Divya confirms OpenCode (§7).
 - [ ] No push, publish, deploy, or spend without Divya's explicit approval.
 
-**Monday definition of done:** fresh laptop with Chrome/VS Code/Git,
+**Definition of done:** fresh laptop with Chrome/VS Code/Git,
 private repo cloned under `@sayanadivya`, Python 3.10+ confirmed,
 13 tests green, demo + eval smoke run, §7 decisions recorded (or
 explicitly deferred with a reason) in [10 Decisions](10-decisions.md).
@@ -277,7 +277,7 @@ explicitly deferred with a reason) in [10 Decisions](10-decisions.md).
 
 ---
 
-*Sources for §2–§3: official provider pages checked Dec 24, 2026 in the
+*Sources for §2–§3: official provider pages checked in the
 free-certifications and Week 1 prep research saved with the 6-week plan;
 market figures in [01](01-business-case.md)/[02](02-user-problems-and-solutions.md)
 are vendor surveys, labelled as such. Recheck free-tier limits, terms, and

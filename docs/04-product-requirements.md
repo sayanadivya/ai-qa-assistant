@@ -19,5 +19,5 @@ Auth + rate limits before public link; RLS proof; secrets vault-only; logs witho
 ## Out of scope (v1)
 Autonomous execution, self-healing, agents/tool-calling, branded Jira/TestRail exports, uploads, user RAG corpus, billing, real data of any kind.
 
-## Acceptance (starter, verified 2026-12-24)
+## Acceptance criteria
 13 unit tests pass; demo full loop with mock LLM; export refused pre-approval; eval smoke script runs (smoke only, not quality claim).

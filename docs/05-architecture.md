@@ -8,7 +8,7 @@ not built. Labels: [FACT] from saved research files dated 2026-12-23/24,
 [RECOMMENDATION] judgement, [PLACEHOLDER] unknown for Divya.
 
 **Full design: [technical-architecture.md](technical-architecture.md)**
-(2026-12-24) — component/data-flow/sequence diagrams, proposed Postgres
+— component/data-flow/sequence diagrams, proposed Postgres
 schema (Supabase over D1), REST API contracts on the `aiqa/v1/*` schema
 IDs, ADR table per tool/service with alternatives/cost/reversibility,
 dev standards, observability, zero-loose-ends security checklist

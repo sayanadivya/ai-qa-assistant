@@ -4,8 +4,8 @@
 
 
 ## Recorded
-- Portfolio-first, not selling (Divya, 2026-12-23).
-- FDE explored privately; no public FDE wording yet (Divya, 2026-12-23).
+- Portfolio-first, not selling .
+- FDE explored privately; no public FDE wording yet .
 - Synthetic data only; employer-IP separation; original code only.
 - Human approval + merge gates; production readiness is a hard gate.
 - Router narrowed to Groq -> Workers AI first [RECOMMENDATION in
@@ -16,7 +16,7 @@
   shrink RAG corpus -> course completion. Never cut schema validation,
   human gate, golden eval, auth/rate limits, deploy proof, case study.
 
-## Pending for Divya (Monday laptop session)
+## Open decisions
 1. Language ADR: TypeScript product + Python evals (recommended) vs
    Python/FastAPI product. Starter core does not lock this in.
 2. Harness (OpenCode recommended) + single Week 1 provider (Groq rec.).
@@ -25,12 +25,12 @@
 5. Existing GitHub/HF/LinkedIn Premium accounts; $0 Week 1 ceiling.
 6. Public signup vs gated demo; shareable framework metrics (none assumed).
 
-## Saved-concepts pass (2026-12-24)
-- See `saved-concepts-applied-2026-12-24.md` in this folder. Pending Divya: harness/provider, demo openness, build-in-public cadence. No installs/signups from saved reels without license/terms check + approval.
+## Saved-concepts pass
+- See `saved-concepts-applied-2026-12-24.md` in this folder. Pending: harness/provider, demo openness, build-in-public cadence. No installs/signups from saved reels without license/terms check + approval.
 
-## Recommended decisions from technical architecture (2026-12-24, pending Divya)
+## Recommended architecture decisions
 Full rationale/reversibility: `technical-architecture.md` §7 + §13.
-Divya said "Make bestest decision Tim" — these are Tim's single
+These are the recommended single
 recommendations; signup/spend/publish/final language still need her approval.
 1. Language: TypeScript product + Python evals (reversible until Week 2 build).
 2. Hosting/API: Cloudflare Pages + Workers. Rejected: Vercel Hobby and
@@ -51,7 +51,7 @@ recommendations; signup/spend/publish/final language still need her approval.
    S1-S17 closed now with evidence, S18-S30 gated with trigger/owner/
    verification. Nothing vague.
 
-## Approved by Divya (2026-12-24 evening, Monday setup finished early)
+## Approved setup
 1. Working name kept: AI QA Assistant (final name check later).
 2. Language: TypeScript product + Python evals.
 3. Database/auth: Supabase Postgres + Auth + RLS over D1.
@@ -64,7 +64,7 @@ recommendations; signup/spend/publish/final language still need her approval.
    keys to vault only. Sentry/Resend wait for Phase 4.
 8. Employer side-project policy: still to confirm before public launch.
 
-## Setup evidence (2026-12-24)
+## Setup evidence
 - Groq free account created: sayanadivya@gmail.com, org Personal,
   Default Project, no card. API key not created yet (one-time display,
   needs secure vault storage step). Free limits seen in console:
@@ -78,13 +78,13 @@ recommendations; signup/spend/publish/final language still need her approval.
   Project key exists in PostHog settings, not in repo/chat.
 - Remaining setup: Cloudflare 2FA (Divya authenticator), Groq API key
   secure storage, employer policy before public launch.
-- Cloudflare 2FA enabled by Divya 2026-12-24; backup codes saved by her
+- Cloudflare 2FA enabled; backup codes saved securely
   in Google Password Manager note (values never in repo/chat records).
 - Groq API key ai-qa-assistant created and stored in Muse secure vault
-  2026-12-24; value not in repo/chat. Monday setup complete except
+ ; value not in repo/chat. Setup complete except
   employer policy before public launch.
 
-- Backend live 2026-12-24: Cloudflare Pages Function POST /api/generate
+- Backend live: Cloudflare Pages Function POST /api/generate
   calls Groq (openai/gpt-oss-20b) with GROQ_API_KEY secret added by
   Divya in Cloudflare; verified live returning typed cases. Local mock
   fallback remains. Next: Supabase login/save, admin, PostHog counts.

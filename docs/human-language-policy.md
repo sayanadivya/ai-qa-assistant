@@ -1,4 +1,4 @@
-# Human language policy (2026-12-24)
+# Human language policy
 
 Divya's rule: **only if it's mandatory, keep them.** Write for people:
 what it does, who approves, what stays private. No hype labels
