@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-24 (internal-only admin/product)
+- Public site is demo app only + noindex/robots. Added
+  docs/internal-access-plan.md: private repo/docs, future /admin
+  behind Cloudflare Access allowlist Divya only, RLS, private
+  dashboards, secrets/audit rules.
+
 ## 2026-12-24 (app-only live page)
 - Live site/index.html is now only the demo app (requirement -> cases ->
   coverage -> approval -> export), no landing/marketing sections, per
