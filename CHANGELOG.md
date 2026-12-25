@@ -1,5 +1,10 @@
 # Changelog
 
+## 2026-12-24 (app-only live page)
+- Live site/index.html is now only the demo app (requirement -> cases ->
+  coverage -> approval -> export), no landing/marketing sections, per
+  Divya feedback. Full overview stays in docs/overview.html.
+
 ## 2026-12-24 (Cloudflare Phase 1 prep)
 - Added dedicated `site/` deploy folder: `site/index.html` (copy of
   docs/overview.html) + `site/_headers` security headers. Cloudflare

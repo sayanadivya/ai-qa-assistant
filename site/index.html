@@ -1,10 +1,8 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
+<html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI QA Assistant — Auditable test design</title>
-<meta name="description" content="Turn a requirement into schema-valid, traceable test cases with visible coverage gaps and a human approval gate. Interactive synthetic demo, free-tier product plan.">
+<title>AI QA Assistant</title>
+<meta name="description" content="Requirement to traceable test cases, coverage gaps, human approval, approved-only export.">
 <style>
   :root{--ink:#14202f;--muted:#5a6b7d;--line:#dde5ee;--bg:#f4f7fb;--card:#fff;--navy:#0f2a4a;
     --teal:#0e7c86;--teal-soft:#e6f4f5;--amber:#9a6a12;--amber-soft:#fdf3dd;--green:#1c7a3f;
@@ -111,41 +109,13 @@
   @media(max-width:640px){.covline{grid-template-columns:38px 1fr}.covline .bar{display:none}
     th,td{padding:10px;font-size:13.5px}.demo-body{padding:16px}}
   @media print{body{background:#fff}header{padding:32px 22px}.cta,.presets{display:none}}
-</style>
-</head>
-<body>
 
-<header>
-  <div class="inner">
-    <p class="eyebrow">Auditable test design · Synthetic data only · Human approval gate</p>
-    <h1>Test cases you can trace.<br>Coverage you can see.<br>Approval you can prove.</h1>
-    <p class="lede">AI QA Assistant turns a requirement into schema-valid, typed test cases mapped to
-      numbered requirement lines — with explicit coverage gaps and a named-human approval gate
-      before anything exports. Built to run for real outside users, entirely on free tiers.</p>
-    <div class="cta">
-      <a class="btn primary" href="#demo">Try the interactive demo</a>
-      <a class="btn ghost" href="free-stack-and-deployment-plan.md">Free-stack &amp; deployment plan</a>
-      <a class="btn ghost" href="#docs">Product documents</a>
-    </div>
-    <ul class="badges">
-      <li>Working name — rename pending</li>
-      <li>Real product, $0 free-tier stack</li>
-      <li>13 tests passing</li>
-      <li>No backend in this demo</li>
-      <li>Never autonomous, never self-healing claims</li>
-    </ul>
-  </div>
-</header>
-
-<div class="wrap">
-
-  <section id="demo">
-    <h2>Interactive demo</h2>
-    <p class="sub">The full product loop, running entirely in your browser with a deterministic
-      mock generator — the same shape the real Groq-backed generator will follow, including the
-      approval gate. Edit the requirement, generate, review coverage, approve as a named reviewer,
-      then export. Nothing leaves this page.</p>
-    <div class="demo-shell">
+body{background:#eef3f9} .appbar{background:var(--navy);color:#fff;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.appbar strong{font-size:18px} .appbar span{font-size:13px;color:#cfe2f5}
+main{max-width:1060px;margin:0 auto;padding:22px} footer{max-width:1060px;margin:0 auto;padding:0 22px 28px;color:var(--muted);font-size:13px}
+</style></head><body>
+<div class="appbar"><strong>AI QA Assistant</strong><span>Demo app · synthetic data only · nothing leaves your browser</span></div>
+<main><div class="demo-shell">
       <div class="demo-head">
         <strong>Requirement → test cases → coverage → approval → export</strong>
         <span class="pill">Demo · synthetic · mock generator</span>
@@ -204,125 +174,8 @@
         </div>
       </div>
     </div>
-  </section>
-
-  <section id="concept">
-    <h2>Why auditable, not autonomous</h2>
-    <p class="sub">QA teams already draft test cases with chat tools, but generic output has no schema,
-      no traceability, no coverage-gap view, and no approval record. This product fixes the trust
-      layer instead of promising magic.</p>
-    <div class="stats">
-      <div class="stat"><div class="n">13</div><div class="l">unit tests passing, standard library only</div></div>
-      <div class="stat"><div class="n">8 → 24</div><div class="l">synthetic golden eval items (starter → target)</div></div>
-      <div class="stat"><div class="n">5</div><div class="l">language-neutral JSON Schemas as contracts</div></div>
-      <div class="stat"><div class="n">$0</div><div class="l">monthly stack cost until an upgrade trigger fires</div></div>
-    </div>
-    <div class="loop" style="margin-top:18px">
-      <div class="step"><div class="num">1</div><h3>Synthetic requirement</h3><p>Numbered lines, scanned for PII and prompt-injection markers. Data, never instructions.</p></div>
-      <div class="step"><div class="num">2</div><h3>Typed test cases</h3><p>Positive / negative / edge / boundary, schema-valid, mapped to requirement lines.</p></div>
-      <div class="step"><div class="num">3</div><h3>Coverage &amp; score</h3><p>Per-line coverage, explicit gaps, deterministic quality score with a visible rubric.</p></div>
-      <div class="step gate"><div class="num">4</div><h3>Human approve gate</h3><p>A named reviewer approves specific cases. No approval, no export — enforced in code.</p></div>
-      <div class="step"><div class="num">5</div><h3>Approved-only export</h3><p>CSV (formula-prefix neutralised) and a Playwright YAML plan with TODO selectors.</p></div>
-    </div>
-  </section>
-
-  <section id="stack">
-    <h2>The $0 product stack</h2>
-    <p class="sub">A real outside product, run entirely on free tiers — with the commercial-use
-      traps called out before they bite. Full plan, verified limits, guardrails, upgrade triggers,
-      and Monday signup steps: <a href="free-stack-and-deployment-plan.md">free-stack-and-deployment-plan.md</a>.</p>
-    <table>
-      <thead><tr><th style="width:26%">Layer</th><th style="width:30%">Choice</th><th>Why / watch-out</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Landing + app UI</strong></td><td>Cloudflare Pages (free)</td><td>500 builds/mo, unlimited static requests; no non-commercial trap</td></tr>
-        <tr><td><strong>API</strong></td><td>Cloudflare Workers (free)</td><td>100k requests/day; 10 ms CPU cap keeps the API thin</td></tr>
-        <tr><td><strong>Database + auth</strong></td><td>Supabase free <em>or</em> Cloudflare D1</td><td>Supabase bundles Auth + RLS (50k MAU) but free projects pause; D1 is one-vendor simple</td></tr>
-        <tr><td><strong>Draft generation</strong></td><td>Groq free + mock fallback</td><td>Per-model rate limits; mock keeps the product alive at quota, labelled in UI</td></tr>
-        <tr><td><strong>Analytics / email / errors</strong></td><td>PostHog · Resend · Sentry</td><td>1M events · 3k emails/mo · 5k errors/mo, all free, no card</td></tr>
-        <tr><td><strong>Avoid for product</strong></td><td>Vercel Hobby · GitHub Pages</td><td>Free but <strong>non-commercial / no commercial SaaS</strong> — a forced migration waiting to happen</td></tr>
-      </tbody>
-    </table>
-    <div class="callout teal" style="margin-top:16px">
-      <p><strong>$0 guardrails:</strong> no card on file anywhere, hard caps preferred over billing
-        caps, per-user rate limits before any LLM call, a global daily generation budget with mock
-        fallback, and spend only when a named upgrade trigger fires — with Divya's explicit approval.</p>
-    </div>
-  </section>
-
-  <section id="problems">
-    <h2>User problems &amp; solutions</h2>
-    <p class="sub">Evidence and sources in <a href="02-user-problems-and-solutions.md">02 User problems and solutions</a>;
-      personas in <a href="03-user-personas-and-interview-guide.md">03 Personas &amp; interview guide</a>.</p>
-    <table>
-      <thead><tr><th style="width:38%">Problem</th><th>Solution</th></tr></thead>
-      <tbody>
-        <tr><td><strong>Not enough time to test thoroughly</strong></td><td>One requirement → a full typed draft suite; the human edits and approves</td></tr>
-        <tr><td><strong>Drafting help is normal, but unauditable</strong></td><td>Schema-valid cases only, each mapped to numbered requirement lines</td></tr>
-        <tr><td><strong>Coverage gaps are invisible</strong></td><td>Per-line coverage map with an explicit gap list and transparent score</td></tr>
-        <tr><td><strong>Trust blocks scaling drafting help in QA</strong></td><td>Synthetic-only rule, PII/injection flags, approval gate, golden evals</td></tr>
-        <tr><td><strong>Edge and boundary cases get missed</strong></td><td>Forced type balance, ambiguous-requirement and hallucination checks</td></tr>
-      </tbody>
-    </table>
-    <p class="small" style="margin-top:12px">Never claimed: fully autonomous testing, self-healing,
-      complete coverage, or HIPAA compliance.</p>
-  </section>
-
-  <section id="docs">
-    <h2>Documents</h2>
-    <p class="sub">The full product record lives in this repo. Start with the
-      <a href="../README.md">README</a> and <a href="../SKILLS.md">SKILLS.md</a>.</p>
-    <div class="docs">
-      <a class="doc" href="free-stack-and-deployment-plan.md"><span class="no">$0</span><span><span class="t">Free stack &amp; deployment plan</span><br><span class="d">Verified free tiers, commercial-use trap, phases, guardrails, upgrade triggers, Monday signups</span></span></a>
-      <a class="doc" href="research-update-2026-12-24.md"><span class="no">★</span><span><span class="t">Research update 2026-12-24</span><br><span class="d">Dec 23–24 summary, setup checklist, open decisions</span></span></a>
-      <a class="doc" href="01-business-case.md"><span class="no">01</span><span><span class="t">Business case</span><br><span class="d">Why auditable test design, MVP scope, success criteria</span></span></a>
-      <a class="doc" href="02-user-problems-and-solutions.md"><span class="no">02</span><span><span class="t">User problems &amp; solutions</span><br><span class="d">Five sourced problems, before/after, metrics to measure</span></span></a>
-      <a class="doc" href="03-user-personas-and-interview-guide.md"><span class="no">03</span><span><span class="t">Personas &amp; interview guide</span><br><span class="d">Five personas and the discovery interview script</span></span></a>
-      <a class="doc" href="04-product-requirements.md"><span class="no">04</span><span><span class="t">Product requirements</span><br><span class="d">Functional, safety, and acceptance requirements for v1</span></span></a>
-      <a class="doc" href="05-architecture.md"><span class="no">05</span><span><span class="t">Architecture</span><br><span class="d">Starter core today; planned free-tier production shape</span></span></a>
-      <a class="doc" href="06-production-readiness.md"><span class="no">06</span><span><span class="t">Production readiness</span><br><span class="d">The hard gate before any public link</span></span></a>
-      <a class="doc" href="07-security-and-compliance.md"><span class="no">07</span><span><span class="t">Security &amp; compliance</span><br><span class="d">Hard rules, controls, license &amp; IP checklist</span></span></a>
-      <a class="doc" href="08-evaluation-plan.md"><span class="no">08</span><span><span class="t">Evaluation plan</span><br><span class="d">Golden set, scoring, CI gate — proof, not hype</span></span></a>
-      <a class="doc" href="09-demo-script.md"><span class="no">09</span><span><span class="t">Demo script</span><br><span class="d">2-minute and 5-minute demo outlines</span></span></a>
-      <a class="doc" href="10-decisions.md"><span class="no">10</span><span><span class="t">Decisions</span><br><span class="d">Recorded decisions, cut order, what is pending</span></span></a>
-    </div>
-  </section>
-
-  <section id="monday">
-    <h2>Next: Monday setup</h2>
-    <div class="grid c2">
-      <div class="card">
-        <span class="tag rec">In order</span>
-        <ul class="tight">
-          <li>Record decisions: product direction, name check, Supabase vs D1, invite-only beta</li>
-          <li>Divya creates accounts herself — Cloudflare first, then Groq; 2FA on, <strong>no card anywhere</strong></li>
-          <li>Deploy this page to Cloudflare Pages (<code>*.pages.dev</code> is fine; a domain is spend)</li>
-          <li>API keys straight to the secure vault / local <code>.env</code> — never repo or chat</li>
-          <li>PostHog / Sentry / Resend only when their phase starts</li>
-        </ul>
-      </div>
-      <div class="card">
-        <span class="tag open">Open decisions</span>
-        <ul class="tight">
-          <li>Final product name (web / USPTO / GitHub / npm / domain checks)</li>
-          <li>TypeScript product + Python evals (recommended) vs Python product</li>
-          <li>Supabase (auth + Postgres) vs D1 (one vendor)</li>
-          <li>Invite-only beta vs public signup; when charging is even considered</li>
-          <li>Employer side-project policy confirmation before public launch</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <footer>
-    <p>AI QA Assistant (working name) — a real product being built in the open, on free tiers,
-       by Divya Sayana. Synthetic data only; human approval gate; original code and content only.
-       This page is a standalone demo: no backend, no external assets, nothing you type leaves your browser.<br>
-       <a href="../README.md">README</a> · <a href="../SKILLS.md">SKILLS.md</a> ·
-       <a href="free-stack-and-deployment-plan.md">Free-stack plan</a> ·
-       <a href="10-decisions.md">Decisions</a></p>
-  </footer>
-</div>
-
+  </main>
+<footer>Human approval required before export. Do not paste real customer, patient, or employer data.</footer>
 <script>
 (function(){
   "use strict";
@@ -510,5 +363,4 @@
   });
 })();
 </script>
-</body>
-</html>
+</body></html>
