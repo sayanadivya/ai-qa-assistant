@@ -75,6 +75,24 @@ hero='''<section class="doc" id="diagrams"><div class="tag">Start here</div><h2>
 <div><b>Supabase</b><span>Login + saved projects, next phase</span></div>
 <div><b>PostHog</b><span>Usage counts only, never requirement text</span></div>
 <div><b>GitHub</b><span>Private repo, source of truth</span></div></div>
+
+<h3>2.1 Component diagram</h3><div class="levels">
+<div><b>Browser</b><span>UI + in-browser mock demo (labelled)</span></div>
+<div><b>Cloudflare</b><span>Pages + Worker API: auth, rate limit, validate, routing, export gate</span></div>
+<div><b>Supabase</b><span>Auth magic link + Postgres RLS</span></div>
+<div><b>Providers</b><span>Groq, then Workers AI, then mock (labelled)</span></div>
+<div><b>Observability</b><span>PostHog, Sentry, Langfuse, Uptime, Resend</span></div>
+<div><b>GitHub</b><span>Private repo + Actions CI eval gate</span></div></div>
+'''+flow(['UI','Pages','Worker API','Groq / fallback','Review','Export'])+'''
+
+<h3>2.2 Data-flow + trust boundaries</h3>
+<div class="levels"><div><b>Zone 1 - User device</b><span>Synthetic requirement, max 8,000 chars</span></div>
+<div><b>Zone 2 - Our server</b><span>PII scan, prompt as DATA, router, re-validate, score, approval gate</span></div>
+<div><b>Zone 3 - Data / third parties</b><span>Supabase RLS, LLM synthetic only, logs IDs/counts only</span></div></div>
+'''+flow(['User','UI + JWT','Worker scan','Provider router','!Human approval','CSV / YAML export'])+'''
+<p><b>Rule:</b> browser never holds provider or service-role keys. Requirement text never goes into logs, analytics, or traces.</p>
+<h3>2.3 Sequence: generate, review, approve, export</h3>
+'''+flow(['Paste requirement','POST /generations','JWT + rate limit','LLM generate','Re-validate + score','Review cases','!Approve','Export approved only'])+'''
 <h3>Deployment flow</h3>'''+flow(['Push GitHub','Cloudflare build','Live ~1 min'])+'</section>'
 for name in order:
     p=pathlib.Path('docs')/(name+'.md')
