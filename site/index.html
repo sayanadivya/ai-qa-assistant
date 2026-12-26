@@ -198,7 +198,7 @@ main{max-width:1060px;margin:0 auto;padding:28px 22px} footer{max-width:1060px;m
             <input id="app-url" placeholder="App URL e.g. https://example.com" style="width:100%;padding:10px;margin:6px 0"><input id="test-user" placeholder="Test username (synthetic)" style="width:49%;padding:10px"><input id="test-pass" placeholder="Test password (synthetic)" style="width:49%;padding:10px"><select id="framework"><option value="playwright">Playwright YAML</option><option value="selenium">Selenium .NET (C#)</option></select>
             <div class="row">
               <button type="button" class="btn teal" id="gen-auto">Generate automated tests</button>
-              <button type="button" class="btn line" id="dl-repo" disabled>Download repo zip</button> <button type="button" class="btn line" id="run-tests">Run tests (demo)</button> <button type="button" class="btn line" id="jira-export">Jira/Azure export</button><div id="run-out"></div>
+              <button type="button" class="btn line" id="dl-repo" disabled>Download repo zip</button> <button type="button" class="btn line" id="run-tests">Run tests (demo)</button> <button type="button" class="btn line" id="jira-export">Jira/Azure export</button><div id="run-out"></div><p id="coverage-score"></p>
             </div>
             <div id="auto-out"></div>
             <p class="small"><b>Prerequisite starter repos:</b> <a href="https://github.com/sayanadivya/ai-qa-assistant/tree/main/starters/playwright" download>Playwright starter repo</a> · <a href="https://github.com/sayanadivya/ai-qa-assistant/tree/main/starters/selenium-dotnet" download>Selenium .NET starter repo</a></p><p class="small"><b>Playwright setup:</b> unzip → <code>npm install</code> → <code>npx playwright install</code> → <code>npx playwright test</code><br>
@@ -557,5 +557,5 @@ main{max-width:1060px;margin:0 auto;padding:28px 22px} footer{max-width:1060px;m
 
   document.getElementById('run-tests').addEventListener('click',function(){var a=window.__approved||[];document.getElementById('run-out').innerHTML=a.length?a.map(function(c){return '<p>'+c.id+' — PASS (demo run)</p>'}).join('')+'<p><b>'+a.length+' passed, 0 failed</b></p>':'<p>Approve cases first.</p>';});
   document.getElementById('jira-export').addEventListener('click',function(){var a=window.__approved||[];var csv='Summary,Issue Type,Description\n'+a.map(function(c){return '"'+c.title+'",Test,"'+(c.expected||'')+'"'}).join('\n');var el=document.createElement('a');el.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));el.download='jira-azure-export.csv';document.body.appendChild(el);el.click();el.remove();});
-</script>
+setInterval(function(){var a=window.__approved||[];var types={};a.forEach(function(c){types[c.type]=1});var dup=a.length-new Set(a.map(function(c){return c.title})).size;document.getElementById('coverage-score').textContent=a.length?('Coverage: '+Object.keys(types).length+' types, duplicates: '+dup+', approved: '+a.length):'';},1000);</script>
 </body></html>
