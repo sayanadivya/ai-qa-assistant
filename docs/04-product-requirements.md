@@ -2,7 +2,7 @@
 
 
 ## Scope
-Synthetic requirement in → schema-valid typed test cases mapped to requirement lines → coverage gaps + deterministic quality score → human approve/edit → approved-only export (CSV, Playwright YAML `aiqa.playwright-plan/v1`). Portfolio-first, $0, synthetic only [Decision].
+Synthetic requirement in → schema-valid typed test cases mapped to requirement lines → coverage gaps + deterministic quality score → human approve/edit → approved-only export (CSV, Playwright YAML `aiqa.playwright-plan/v1`). Portfolio-first, $0, synthetic only .
 
 ## Functional requirements
 - **Input:** requirement text (cap 8,000 chars), numbered lines; PII-pattern and injection-marker flags warn human; requirement treated as data, never instructions.

@@ -16,7 +16,6 @@
 gate, private repo `sayanadivya/ai-qa-assistant`. Nothing deployed,
 published, or connected to a live provider yet.
 
-**How to read:** **[Decision]** = the owner's recorded choice. **[Fact]** =
 verified in this repo or in the Dec 23–24, 2026 research. **[Recommendation]**
 = judgement for Divya to accept or reject. **[Unknown / Placeholder]** =
 not decided or not measured — never quote it as a result.
@@ -33,24 +32,24 @@ HIPAA compliance. See [07 Security & compliance](07-security-and-compliance.md).
 ## 1. What happened Dec 23–24, 2026
 
 ### Dec 23 — direction and pre-work
-- **[Decision]** Portfolio-first, not for sale. This is the owner's QA-specific
+- **** Portfolio-first, not for sale. This is the owner's QA-specific
   project (#1); a second, separate product project follows the same
   docs 01–10 pattern. FDE is explored privately — no public FDE wording on
   LinkedIn until Divya approves it.
-- **[Decision]** Week of Dec 23 is pre-work only: research, lists, prompts,
+- **** Week of Dec 23 is pre-work only: research, lists, prompts,
   scripts, plans, and starter structure. No signups or spending. The build
   becomes real in the week of Dec 28, on the owner's laptop, together.
-- **[Fact]** Research covered: free tools / coding harnesses, a minimal-token
+- **** Research covered: free tools / coding harnesses, a minimal-token
   prompt library, AI-QA/FDE job-market gaps (deployed LLM proof, customer
   discovery language, timed coding/SQL, agents/MCP proof, tracing), a
   product blueprint ("auditable test design, not autonomous testing"), and
   a production-readiness checklist Divya flagged as very important.
-- **[Fact]** Positioning from that research: AI QA is the nearest fit for a
+- **** Positioning from that research: AI QA is the nearest fit for a
   Senior SDET with Playwright/YAML framework experience; FDE is the stretch
   direction the same portfolio evidence supports.
 
 ### Starter built, docs organized, research verified
-- **[Fact] Starter base built locally** (pre-Week-1): language-neutral JSON
+- **Starter base built locally** (pre-Week-1): language-neutral JSON
   Schemas (requirement, test case, generation, coverage report, approval);
   Python standard-library core (validation with PII / prompt-injection
   flags, deterministic quality score, coverage gaps, mock LLM, pipeline,
@@ -58,15 +57,15 @@ HIPAA compliance. See [07 Security & compliance](07-security-and-compliance.md).
   (formula-prefix neutralised) + Playwright YAML plan
   (`aiqa.playwright-plan/v1`, TODO selectors, no sleeps) exporters for
   approved cases only; versioned prompt templates; synthetic examples.
-- **[Fact] 13 unit tests passing** (`python3 -m unittest discover -s tests`),
+- **13 unit tests passing** (`python3 -m unittest discover -s tests`),
   plus a full-loop mock-LLM demo (`scripts/demo.py`) and a golden-set smoke
   score (`scripts/run_evals.py`). No installs, no API key, $0. The demo
   proves pipeline shape and the approval gate — it does **not** prove
   generation quality, and mock scores must never be quoted as product quality.
-- **[Fact] 8 original synthetic golden items** in `evals/golden/`, including
+- **8 original synthetic golden items** in `evals/golden/`, including
   prompt-injection and ambiguous-requirement cases. Target: 24 by Week 4
   (see [08 Evaluation plan](08-evaluation-plan.md)).
-- **[Fact] Docs 01–10 written and organized in this repo only:**
+- **Docs 01–10 written and organized in this repo only:**
   [01 business case](01-business-case.md) ·
   [02 user problems & solutions](02-user-problems-and-solutions.md) ·
   [03 personas & interview guide](03-user-personas-and-interview-guide.md) ·
@@ -78,26 +77,26 @@ HIPAA compliance. See [07 Security & compliance](07-security-and-compliance.md).
   [09 demo script](09-demo-script.md) · [10 decisions](10-decisions.md).
   [README](../README.md) is the index; [SKILLS.md](../SKILLS.md) records
   skills/workflows/agents and the hard rules.
-- **[Fact] Private GitHub repo created:** `sayanadivya/ai-qa-assistant`
+- **Private GitHub repo created:** `sayanadivya/ai-qa-assistant`
   under the owner's personal `@sayanadivya` account (snapshot pushes so far;
   local git history was not transferred). Employer-linked accounts are not
   used for this project.
-- **[Fact] Week 1 prep pack, free-certifications verification, portfolio
+- **Week 1 prep pack, free-certifications verification, portfolio
   MVP scope/demo plan, and an FDE targets refresh** were researched and
   saved with the 6-week plan (outside this repo). Key findings are
   summarized in §2–§4 below; this file is the in-repo record.
 
 ## 2. Free certifications — verified findings (Dec 24)
 
-- **[Fact]** Microsoft + LinkedIn *Career Essentials in Generative AI* is
+- **** Microsoft + LinkedIn *Career Essentials in Generative AI* is
   still free (through 2027 via LinkedIn's free-learning page), ~4 hours.
   Enter via the free-learning page; do not start a paid trial to reach it.
   Quick public signal, nontechnical depth — it does not substitute for the build.
-- **[Fact]** Hugging Face *AI Agents Course* certification is free
+- **** Hugging Face *AI Agents Course* certification is free
   (Fundamentals = Unit 1; ~3–4 h/week per chapter). Strongest free
   technical certificate found; fits around Week 3. The Hugging Face MCP
   course is a post-plan (February) option, not stacked into the 6 weeks.
-- **[Fact]** OpenAI Academy badges (e.g. *Evaluate AI Applications*,
+- **** OpenAI Academy badges (e.g. *Evaluate AI Applications*,
   *Build with RAG*, ~170 min together) map directly onto the evals/RAG
   differentiator. They are badges/certificates of completion, explicitly
   not "certifications."

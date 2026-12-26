@@ -4,14 +4,13 @@
 **Owner:** Divya Sayana · **Status:** Portfolio-first QA product, synthetic data only, not for sale
 **One line:** Auditable AI test design — a requirement becomes schema-valid, traceable test cases with visible coverage gaps, and nothing exports without a named human approving it.
 
-**How to read:** **[Fact]** = sourced evidence (citations in [02](02-user-problems-and-solutions.md), vendor surveys labelled). **[Estimate]** = judgement/target, not measured. **[Decision]** = approved choice. No employer/customer data, no autonomous-testing claims, ever.
 
 ## Executive summary
 QA teams already use AI to draft test cases [Fact, S-QA1/S-QA2], but generic chat output is hard to trust: no schema, no traceability to requirement lines, no coverage-gap view, no approval record. This product makes AI test design **auditable**: typed cases (positive/negative/edge/boundary) mapped to numbered requirement lines, deterministic quality score, coverage gaps, human approve gate, CSV + Playwright YAML export of approved cases only. Problems/solutions: [02](02-user-problems-and-solutions.md). Users/interviews: [03](03-user-personas-and-interview-guide.md). Requirements: [04](04-product-requirements.md).
 
 ## Business model (later — portfolio first)
-**Now [Decision]:** portfolio/resume/LinkedIn artifact, $0 spend, synthetic data, not selling.
-**Later options [Estimate]:** per-seat SaaS for small QA teams; team workspace with shared golden sets; export integrations (Jira/TestRail) as paid tier. Wedge = regulated/healthcare-adjacent QA teams who need traceability and approval records, not autonomous agents. Market is crowded [Estimate] — differentiation is auditability (schema + traceability + gate + evals), not raw generation.
+**Now :** portfolio/resume/LinkedIn artifact, $0 spend, synthetic data, not selling.
+**Later options :** per-seat SaaS for small QA teams; team workspace with shared golden sets; export integrations (Jira/TestRail) as paid tier. Wedge = regulated/healthcare-adjacent QA teams who need traceability and approval records, not autonomous agents. Market is crowded — differentiation is auditability (schema + traceability + gate + evals), not raw generation.
 
 ## MVP scope
 **In:** synthetic requirement → validated typed cases → coverage map/gaps + score → human approve/edit → approved-only CSV/YAML export; golden evals; demo + case study.
@@ -19,7 +18,7 @@ QA teams already use AI to draft test cases [Fact, S-QA1/S-QA2], but generic cha
 **Current status:** local repo, Python stdlib core, 13 tests passing, mock-LLM demo + eval smoke run, approval gate enforced in code.
 
 ## Success criteria
-**Portfolio (6 weeks) [Estimate]:** deployed synthetic demo, golden set 24 with CI regression gate, before/after prompt report, 2-min demo, case study with eval numbers only.
+**Portfolio (6 weeks) :** deployed synthetic demo, golden set 24 with CI regression gate, before/after prompt report, 2-min demo, case study with eval numbers only.
 **Product (later) [Estimate targets]:** draft acceptance >50%, time-to-first-approved-suite down vs manual baseline, zero unapproved exports, coverage-gap recall measured on golden set.
 
 ## Pitches
