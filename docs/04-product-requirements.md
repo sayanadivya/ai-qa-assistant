@@ -1,6 +1,5 @@
 # 04 — Product Requirements
 
-> **AI QA Assistant docs:** [01 Business case](01-business-case.md) · [02 Problems & solutions](02-user-problems-and-solutions.md) · [03 Personas & interviews](03-user-personas-and-interview-guide.md) · [04 Product requirements](04-product-requirements.md) · [05 Architecture](05-architecture.md) · [06 Production readiness](06-production-readiness.md) · [07 Security & compliance](07-security-and-compliance.md) · [08 Evaluation plan](08-evaluation-plan.md) · [09 Demo script](09-demo-script.md) · [10 Decisions](10-decisions.md)
 
 ## Scope
 Synthetic requirement in → schema-valid typed test cases mapped to requirement lines → coverage gaps + deterministic quality score → human approve/edit → approved-only export (CSV, Playwright YAML `aiqa.playwright-plan/v1`). Portfolio-first, $0, synthetic only [Decision].

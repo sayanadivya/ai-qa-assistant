@@ -1,6 +1,5 @@
 # 01 — Business Case
 
-> **AI QA Assistant docs:** [01 Business case](01-business-case.md) · [02 Problems & solutions](02-user-problems-and-solutions.md) · [03 Personas & interviews](03-user-personas-and-interview-guide.md) · [04 Product requirements](04-product-requirements.md) · [05 Architecture](05-architecture.md) · [06 Production readiness](06-production-readiness.md) · [07 Security & compliance](07-security-and-compliance.md) · [08 Evaluation plan](08-evaluation-plan.md) · [09 Demo script](09-demo-script.md) · [10 Decisions](10-decisions.md)
 
 **Owner:** Divya Sayana · **Status:** Portfolio-first QA product, synthetic data only, not for sale
 **One line:** Auditable AI test design — a requirement becomes schema-valid, traceable test cases with visible coverage gaps, and nothing exports without a named human approving it.
