@@ -101,3 +101,7 @@
 - Admin docs live at /admin, password-gated (ADMIN_PASSWORD secret set by Divya 2026-12-24).
 
 - Automated tests after approval: Selenium .NET / Playwright YAML scripts, repo zip, starter repos.
+
+
+## Current flow
+Requirement -> test cases -> coverage/duplicate score -> approval -> Selenium .NET/Playwright YAML automated scripts -> script/repo zip download -> demo run results -> Jira/Azure export. Architecture: Cloudflare Pages/Functions, Groq, Supabase, PostHog, logs/evals/alerts/monitoring.

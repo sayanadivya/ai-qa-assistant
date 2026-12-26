@@ -194,3 +194,7 @@ After a reviewer approves test cases, the next step generates automated tests fo
 
 Runnable scripts use the app URL and synthetic test data entered in the UI. Demo run results and Jira/Azure DevOps CSV export are available after approval.
 Coverage score shows types covered, duplicates, approved count.
+
+
+## Current flow
+Requirement -> test cases -> coverage/duplicate score -> approval -> Selenium .NET/Playwright YAML automated scripts -> script/repo zip download -> demo run results -> Jira/Azure export. Architecture: Cloudflare Pages/Functions, Groq, Supabase, PostHog, logs/evals/alerts/monitoring.

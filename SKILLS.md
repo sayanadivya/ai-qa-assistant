@@ -74,3 +74,7 @@ Python 3.10+ standard library only. No installs, no key, $0.
 Human language: [docs/human-language-policy.md](docs/human-language-policy.md) — mandatory labels only, plain wording elsewhere.
 
 - Automated tests after approval: Selenium .NET / Playwright YAML scripts, repo zip, starter repos.
+
+
+## Current flow
+Requirement -> test cases -> coverage/duplicate score -> approval -> Selenium .NET/Playwright YAML automated scripts -> script/repo zip download -> demo run results -> Jira/Azure export. Architecture: Cloudflare Pages/Functions, Groq, Supabase, PostHog, logs/evals/alerts/monitoring.

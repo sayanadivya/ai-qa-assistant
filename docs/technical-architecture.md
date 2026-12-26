@@ -1058,3 +1058,7 @@ free tiers) · [06 Production readiness](06-production-readiness.md) ·
 [07 Security & compliance](07-security-and-compliance.md) ·
 [08 Evaluation plan](08-evaluation-plan.md) ·
 [10 Decisions](10-decisions.md)
+
+
+## Current flow
+Requirement -> test cases -> coverage/duplicate score -> approval -> Selenium .NET/Playwright YAML automated scripts -> script/repo zip download -> demo run results -> Jira/Azure export. Architecture: Cloudflare Pages/Functions, Groq, Supabase, PostHog, logs/evals/alerts/monitoring.
