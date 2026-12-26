@@ -57,3 +57,7 @@ delimited, no tools, schema constrains output. Cost -> no card where
 avoidable, $0 spend caps, per-user + global daily caps. Data loss ->
 weekly export + tested restore. Rollback -> previous Pages/Worker deploy
 + prompt version pinning, tested once in Week 5.
+
+
+## Automated test generation
+After a reviewer approves test cases, the next step generates automated tests for the approved cases only. The user selects Selenium .NET (C#) or Playwright YAML, downloads an individual script per approved case, or downloads a full repo zip with setup README. Starter repos for both frameworks are in `starters/` and linked from the UI as prerequisites.
