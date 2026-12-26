@@ -544,7 +544,7 @@ main{max-width:1060px;margin:0 auto;padding:28px 22px} footer{max-width:1060px;m
       return '<p><code>'+f.name+'</code> <button type="button" class="btn line dl-one" data-i="'+i+'">Download script</button></p>';
     }).join('');
     document.querySelectorAll('.dl-one').forEach(function(b){b.addEventListener('click',function(){
-      var f=autoFiles[+b.dataset.i];download(f.name,f.text,'text/plain');
+      var f=autoFiles[+b.dataset.i];var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([f.text],{type:'text/plain'}));a.download=f.name;document.body.appendChild(a);a.click();a.remove();
     });});}catch(e){document.getElementById('auto-out').textContent='Error: '+e.message;}
   });
   repoBtn.addEventListener('click',function(){
