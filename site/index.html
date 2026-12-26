@@ -464,7 +464,7 @@ main{max-width:1060px;margin:0 auto;padding:28px 22px} footer{max-width:1060px;m
     state.approvedAt = new Date().toISOString();
     csvBtn.disabled = false;
     gateStatus.className = "status ok";
-    document.getElementById("gen-auto").disabled=false;
+    window.__approved=state.approved;document.getElementById("gen-auto").disabled=false;
     gateStatus.textContent = state.approved.length + " case(s) approved by " + reviewer +
       " at " + state.approvedAt + ". Export unlocked — approved cases only.";
   });
@@ -538,7 +538,7 @@ main{max-width:1060px;margin:0 auto;padding:28px 22px} footer{max-width:1060px;m
   
   genBtn.addEventListener('click',function(){try{
     var fw=document.getElementById('framework').value;
-    autoFiles=state.approved.map(function(c){return scriptFor(c,fw);});
+    autoFiles=(window.__approved||[]).map(function(c){return scriptFor(c,fw);});
     repoBtn.disabled=false;
     document.getElementById('auto-out').innerHTML=autoFiles.map(function(f,i){
       return '<p><code>'+f.name+'</code> <button type="button" class="btn line dl-one" data-i="'+i+'">Download script</button></p>';
