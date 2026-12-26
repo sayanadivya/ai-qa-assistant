@@ -536,7 +536,7 @@ main{max-width:1060px;margin:0 auto;padding:28px 22px} footer{max-width:1060px;m
   }
   var genBtn=document.getElementById('gen-auto'),repoBtn=document.getElementById('dl-repo');
   
-  genBtn.addEventListener('click',function(){
+  genBtn.addEventListener('click',function(){try{
     var fw=document.getElementById('framework').value;
     autoFiles=state.approved.map(function(c){return scriptFor(c,fw);});
     repoBtn.disabled=false;
@@ -545,7 +545,7 @@ main{max-width:1060px;margin:0 auto;padding:28px 22px} footer{max-width:1060px;m
     }).join('');
     document.querySelectorAll('.dl-one').forEach(function(b){b.addEventListener('click',function(){
       var f=autoFiles[+b.dataset.i];download(f.name,f.text,'text/plain');
-    });});
+    });});}catch(e){document.getElementById('auto-out').textContent='Error: '+e.message;}
   });
   repoBtn.addEventListener('click',function(){
     var fw=document.getElementById('framework').value;
