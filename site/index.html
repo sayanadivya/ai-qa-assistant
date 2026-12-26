@@ -464,6 +464,7 @@ main{max-width:1060px;margin:0 auto;padding:28px 22px} footer{max-width:1060px;m
     state.approvedAt = new Date().toISOString();
     csvBtn.disabled = false;
     gateStatus.className = "status ok";
+    document.getElementById("gen-auto").disabled=false;
     gateStatus.textContent = state.approved.length + " case(s) approved by " + reviewer +
       " at " + state.approvedAt + ". Export unlocked — approved cases only.";
   });
