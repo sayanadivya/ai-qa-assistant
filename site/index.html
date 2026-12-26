@@ -197,7 +197,7 @@ main{max-width:1060px;margin:0 auto;padding:28px 22px} footer{max-width:1060px;m
             <label class="flabel" for="framework">Framework</label>
             <select id="framework"><option value="playwright">Playwright YAML</option><option value="selenium">Selenium .NET (C#)</option></select>
             <div class="row">
-              <button type="button" class="btn teal" id="gen-auto" disabled>Generate automated tests</button>
+              <button type="button" class="btn teal" id="gen-auto">Generate automated tests</button>
               <button type="button" class="btn line" id="dl-repo" disabled>Download repo zip</button>
             </div>
             <div id="auto-out"></div>
@@ -535,7 +535,7 @@ main{max-width:1060px;margin:0 auto;padding:28px 22px} footer{max-width:1060px;m
     return new Blob(parts.concat(central,[new Uint8Array(end.buffer)]),{type:'application/zip'});
   }
   var genBtn=document.getElementById('gen-auto'),repoBtn=document.getElementById('dl-repo');
-  setInterval(function(){genBtn.disabled=!state.approved.length;},500);
+  
   genBtn.addEventListener('click',function(){
     var fw=document.getElementById('framework').value;
     autoFiles=state.approved.map(function(c){return scriptFor(c,fw);});
