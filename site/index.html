@@ -195,10 +195,10 @@ main{max-width:1060px;margin:0 auto;padding:28px 22px} footer{max-width:1060px;m
             <h3>Next step: generate automated tests</h3>
             <p class="small">Approved cases only. Pick a framework, generate scripts per test case, download individual scripts or a ready repo zip with setup steps.</p>
             <label class="flabel" for="framework">Framework</label>
-            <select id="framework"><option value="playwright">Playwright YAML</option><option value="selenium">Selenium .NET (C#)</option></select>
+            <input id="app-url" placeholder="App URL e.g. https://example.com" style="width:100%;padding:10px;margin:6px 0"><input id="test-user" placeholder="Test username (synthetic)" style="width:49%;padding:10px"><input id="test-pass" placeholder="Test password (synthetic)" style="width:49%;padding:10px"><select id="framework"><option value="playwright">Playwright YAML</option><option value="selenium">Selenium .NET (C#)</option></select>
             <div class="row">
               <button type="button" class="btn teal" id="gen-auto">Generate automated tests</button>
-              <button type="button" class="btn line" id="dl-repo" disabled>Download repo zip</button>
+              <button type="button" class="btn line" id="dl-repo" disabled>Download repo zip</button> <button type="button" class="btn line" id="run-tests">Run tests (demo)</button> <button type="button" class="btn line" id="jira-export">Jira/Azure export</button><div id="run-out"></div>
             </div>
             <div id="auto-out"></div>
             <p class="small"><b>Prerequisite starter repos:</b> <a href="https://github.com/sayanadivya/ai-qa-assistant/tree/main/starters/playwright" download>Playwright starter repo</a> · <a href="https://github.com/sayanadivya/ai-qa-assistant/tree/main/starters/selenium-dotnet" download>Selenium .NET starter repo</a></p><p class="small"><b>Playwright setup:</b> unzip → <code>npm install</code> → <code>npx playwright install</code> → <code>npx playwright test</code><br>
@@ -499,7 +499,7 @@ main{max-width:1060px;margin:0 auto;padding:28px 22px} footer{max-width:1060px;m
       var name='TC_'+c.id.replace(/[^A-Za-z0-9]/g,'_');
       return {name:name+'.cs',text:'using NUnit.Framework;\nusing OpenQA.Selenium;\nusing OpenQA.Selenium.Chrome;\n\nnamespace AutomatedTests {\n  [TestFixture]\n  public class '+name+' {\n    [Test]\n    public void '+name+'_Test() {\n      // '+c.title+'\n      // Expected: '+c.expected+'\n      using var driver = new ChromeDriver();\n      driver.Navigate().GoToUrl("https://example.com");\n      Assert.Pass("TODO: implement steps for '+c.id+'");\n    }\n  }\n}\n'};
     }
-    return {name:slug(c.id+'-'+c.title)+'.yaml',text:'id: '+c.id+'\ntitle: '+JSON.stringify(c.title)+'\ntype: '+c.type+'\nexpected: '+JSON.stringify(c.expected)+'\nsteps:\n  - action: goto\n    url: https://example.com\n  - action: assert\n    text: '+JSON.stringify(c.expected)+'\n'};
+    return {name:slug(c.id+'-'+c.title)+'.yaml',text:'id: '+c.id+'\ntitle: '+JSON.stringify(c.title)+'\ntype: '+c.type+'\nexpected: '+JSON.stringify(c.expected)+'\nsteps:\n  - action: goto\n    url: '+(document.getElementById('app-url').value||'https://example.com')+'\n  - action: assert\n    text: '+JSON.stringify(c.expected)+'\n'};
   }
   function repoFiles(fw){
     var files=autoFiles.slice();
@@ -554,5 +554,8 @@ main{max-width:1060px;margin:0 auto;padding:28px 22px} footer{max-width:1060px;m
     a.download=fw==='selenium'?'selenium-dotnet-tests.zip':'playwright-yaml-tests.zip';
     document.body.appendChild(a);a.click();a.remove();
   });
+
+  document.getElementById('run-tests').addEventListener('click',function(){var a=window.__approved||[];document.getElementById('run-out').innerHTML=a.length?a.map(function(c){return '<p>'+c.id+' — PASS (demo run)</p>'}).join('')+'<p><b>'+a.length+' passed, 0 failed</b></p>':'<p>Approve cases first.</p>';});
+  document.getElementById('jira-export').addEventListener('click',function(){var a=window.__approved||[];var csv='Summary,Issue Type,Description\n'+a.map(function(c){return '"'+c.title+'",Test,"'+(c.expected||'')+'"'}).join('\n');var el=document.createElement('a');el.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));el.download='jira-azure-export.csv';document.body.appendChild(el);el.click();el.remove();});
 </script>
 </body></html>
