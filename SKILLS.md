@@ -72,3 +72,5 @@ Python 3.10+ standard library only. No installs, no key, $0.
 - Before adding a feature/format from a saved reel/video, check `docs/saved-concepts-applied-2026-12-24.md`: adapt the pattern originally, never copy text/art/code/UI, keep approval gate + synthetic/public-data rules.
 
 Human language: [docs/human-language-policy.md](docs/human-language-policy.md) — mandatory labels only, plain wording elsewhere.
+
+- Automated tests after approval: Selenium .NET / Playwright YAML scripts, repo zip, starter repos.
