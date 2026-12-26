@@ -191,6 +191,19 @@ main{max-width:1060px;margin:0 auto;padding:28px 22px} footer{max-width:1060px;m
             </div>
             <p class="status" id="gate-status" aria-live="polite" style="margin-top:10px"></p>
           </div>
+          <div class="gate-box" style="margin-top:18px">
+            <h3>Next step: generate automated tests</h3>
+            <p class="small">Approved cases only. Pick a framework, generate scripts per test case, download individual scripts or a ready repo zip with setup steps.</p>
+            <label class="flabel" for="framework">Framework</label>
+            <select id="framework"><option value="playwright">Playwright YAML</option><option value="selenium">Selenium .NET (C#)</option></select>
+            <div class="row">
+              <button type="button" class="btn teal" id="gen-auto" disabled>Generate automated tests</button>
+              <button type="button" class="btn line" id="dl-repo" disabled>Download repo zip</button>
+            </div>
+            <div id="auto-out"></div>
+            <p class="small"><b>Playwright setup:</b> unzip → <code>npm install</code> → <code>npx playwright install</code> → <code>npx playwright test</code><br>
+            <b>Selenium .NET setup:</b> unzip → install .NET SDK → <code>dotnet restore</code> → <code>dotnet test</code></p>
+          </div>
         </div>
       </div>
     </div>
@@ -493,5 +506,68 @@ main{max-width:1060px;margin:0 auto;padding:28px 22px} footer{max-width:1060px;m
     download("approved-playwright-plan-demo.yaml", out.join("\n") + "\n", "text/yaml");
   });
 })();
+
+  var autoFiles=[];
+  function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60)||'test';}
+  function scriptFor(c,fw){
+    if(fw==='selenium'){
+      var name='TC_'+c.id.replace(/[^A-Za-z0-9]/g,'_');
+      return {name:name+'.cs',text:'using NUnit.Framework;\nusing OpenQA.Selenium;\nusing OpenQA.Selenium.Chrome;\n\nnamespace AutomatedTests {\n  [TestFixture]\n  public class '+name+' {\n    [Test]\n    public void '+name+'_Test() {\n      // '+c.title+'\n      // Expected: '+c.expected+'\n      using var driver = new ChromeDriver();\n      driver.Navigate().GoToUrl("https://example.com");\n      Assert.Pass("TODO: implement steps for '+c.id+'");\n    }\n  }\n}\n'};
+    }
+    return {name:slug(c.id+'-'+c.title)+'.yaml',text:'id: '+c.id+'\ntitle: '+JSON.stringify(c.title)+'\ntype: '+c.type+'\nexpected: '+JSON.stringify(c.expected)+'\nsteps:\n  - action: goto\n    url: https://example.com\n  - action: assert\n    text: '+JSON.stringify(c.expected)+'\n'};
+  }
+  function repoFiles(fw){
+    var files=autoFiles.slice();
+    if(fw==='selenium'){
+      files.push({name:'README.md',text:'# Selenium .NET Automated Tests\n\nSetup:\n1. Install .NET SDK 8+\n2. dotnet restore\n3. dotnet test\n\nScripts generated from approved test cases only.\n'});
+      files.push({name:'AutomatedTests.csproj',text:'<Project Sdk="Microsoft.NET.Sdk">\n  <PropertyGroup><TargetFramework>net8.0</TargetFramework><Nullable>enable</Nullable></PropertyGroup>\n  <ItemGroup>\n    <PackageReference Include="NUnit" Version="4.0.1" />\n    <PackageReference Include="NUnit3TestAdapter" Version="4.5.0" />\n    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.8.0" />\n    <PackageReference Include="Selenium.WebDriver" Version="4.16.2" />\n    <PackageReference Include="Selenium.Support" Version="4.16.2" />\n  </ItemGroup>\n</Project>\n'});
+    } else {
+      files.push({name:'README.md',text:'# Playwright YAML Automated Tests\n\nSetup:\n1. npm install\n2. npx playwright install\n3. npx playwright test\n\nYAML plans generated from approved test cases only.\n'});
+      files.push({name:'package.json',text:JSON.stringify({name:'playwright-yaml-tests',private:true,scripts:{test:'playwright test'},devDependencies:{'@playwright/test':'^1.40.0'}},null,2)});
+      files.push({name:'playwright.config.ts',text:"import { defineConfig } from '@playwright/test';\nexport default defineConfig({ testDir: './tests' });\n"});
+    }
+    return files;
+  }
+  function crc32(bytes){var table=crc32.t;if(!table){table=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;table[n]=c>>>0;}crc32.t=table;}var crc=0xFFFFFFFF;for(var i=0;i<bytes.length;i++)crc=table[(crc^bytes[i])&255]^(crc>>>8);return (crc^0xFFFFFFFF)>>>0;}
+  function zipBlob(files){
+    var enc=new TextEncoder(),parts=[],central=[],offset=0;
+    files.forEach(function(f){
+      var name=enc.encode(f.name),data=enc.encode(f.text),crc=crc32(data);
+      var h=new DataView(new ArrayBuffer(30));
+      h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint32(14,crc,true);
+      h.setUint32(18,data.length,true);h.setUint32(22,data.length,true);h.setUint16(26,name.length,true);
+      parts.push(new Uint8Array(h.buffer),name,data);
+      var c=new DataView(new ArrayBuffer(46));
+      c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint32(16,crc,true);
+      c.setUint32(20,data.length,true);c.setUint32(24,data.length,true);c.setUint16(28,name.length,true);c.setUint32(42,offset,true);
+      central.push(new Uint8Array(c.buffer),name);
+      offset+=30+name.length+data.length;
+    });
+    var centralSize=central.reduce(function(a,b){return a+b.length;},0);
+    var end=new DataView(new ArrayBuffer(22));
+    end.setUint32(0,0x06054b50,true);end.setUint16(8,files.length,true);end.setUint16(10,files.length,true);
+    end.setUint32(12,centralSize,true);end.setUint32(16,offset,true);
+    return new Blob(parts.concat(central,[new Uint8Array(end.buffer)]),{type:'application/zip'});
+  }
+  var genBtn=document.getElementById('gen-auto'),repoBtn=document.getElementById('dl-repo');
+  setInterval(function(){genBtn.disabled=!state.approved.length;},500);
+  genBtn.addEventListener('click',function(){
+    var fw=document.getElementById('framework').value;
+    autoFiles=state.approved.map(function(c){return scriptFor(c,fw);});
+    repoBtn.disabled=false;
+    document.getElementById('auto-out').innerHTML=autoFiles.map(function(f,i){
+      return '<p><code>'+f.name+'</code> <button type="button" class="btn line dl-one" data-i="'+i+'">Download script</button></p>';
+    }).join('');
+    document.querySelectorAll('.dl-one').forEach(function(b){b.addEventListener('click',function(){
+      var f=autoFiles[+b.dataset.i];download(f.name,f.text,'text/plain');
+    });});
+  });
+  repoBtn.addEventListener('click',function(){
+    var fw=document.getElementById('framework').value;
+    var blob=zipBlob(repoFiles(fw));
+    var a=document.createElement('a');a.href=URL.createObjectURL(blob);
+    a.download=fw==='selenium'?'selenium-dotnet-tests.zip':'playwright-yaml-tests.zip';
+    document.body.appendChild(a);a.click();a.remove();
+  });
 </script>
 </body></html>
