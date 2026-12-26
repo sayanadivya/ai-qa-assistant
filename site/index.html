@@ -327,7 +327,7 @@ main{max-width:1060px;margin:0 auto;padding:28px 22px} footer{max-width:1060px;m
     scoreEl.textContent = score + " / 100";
     scoreWhy.textContent = Math.round(covPct * 100) + "% of lines covered (60 pts) + " +
       Object.keys(types).length + " of 4 case types present (40 pts).";
-    csvBtn.disabled = yamlBtn.disabled = true;
+    csvBtn.disabled = true;
     gateStatus.className = "status";
     gateStatus.textContent = "Export locked: tick cases, name the reviewer, approve.";
   }
@@ -462,7 +462,7 @@ main{max-width:1060px;margin:0 auto;padding:28px 22px} footer{max-width:1060px;m
     state.approved = state.cases.filter(function(c){ return ticked.indexOf(c.id) !== -1; });
     state.reviewer = reviewer;
     state.approvedAt = new Date().toISOString();
-    csvBtn.disabled = yamlBtn.disabled = false;
+    csvBtn.disabled = false;
     gateStatus.className = "status ok";
     gateStatus.textContent = state.approved.length + " case(s) approved by " + reviewer +
       " at " + state.approvedAt + ". Export unlocked — approved cases only.";
@@ -488,22 +488,6 @@ main{max-width:1060px;margin:0 auto;padding:28px 22px} footer{max-width:1060px;m
     });
     download("approved-test-cases-demo.csv",
       rows.map(function(r){ return r.map(csvCell).join(","); }).join("\n"), "text/csv");
-  });
-  yamlBtn.addEventListener("click", function(){
-    if (!state.approved.length) return;
-    function q(s){ return '"' + String(s).replace(/\\/g,"\\\\").replace(/"/g,'\\"') + '"'; }
-    var out = ["schema: aiqa.playwright-plan/v1", "requirement_ref: \"REQ-DEMO\"",
-      "approved_by: " + q(state.reviewer), "approved_at: " + q(state.approvedAt),
-      "selector_guidance: prefer role/label/test-id; no sleeps; verify selectors live before use",
-      "tests:"];
-    state.approved.forEach(function(c){
-      out.push("  - id: " + q(c.id), "    name: " + q(c.title), "    type: " + c.type,
-        "    priority: " + c.priority, "    coverage_tags: [\"REQ-DEMO-L" + (c.line+1) + "\"]",
-        "    steps:", "      - action: \"Open the feature with synthetic test data\"",
-        "        target: \"TODO: role/label/test-id selector\"",
-        "    assertions:", "      - " + q(c.expected));
-    });
-    download("approved-playwright-plan-demo.yaml", out.join("\n") + "\n", "text/yaml");
   });
 })();
 
