@@ -1,24 +1,7 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AI QA Assistant — Admin</title><meta name="robots" content="noindex,nofollow">
-<style>body{margin:0;font:16px/1.6 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;background:linear-gradient(135deg,#0a1f3a,#0e7c86);min-height:100vh;display:flex;align-items:center;justify-content:center}
-.card{background:#fff;border-radius:20px;padding:36px;max-width:400px;width:90%;box-shadow:0 24px 60px rgba(0,0,0,.3)}
-h1{margin:0 0 6px;color:#0f2a4a;font-size:26px}p{color:#5a6b7d}
-input{width:100%;box-sizing:border-box;padding:13px 15px;border:1px solid #dde5ee;border-radius:12px;font-size:16px;margin:12px 0}
-button{width:100%;padding:13px;border:none;border-radius:999px;background:#0e7c86;color:#fff;font-size:16px;font-weight:700;cursor:pointer}
-#msg{color:#b3261e;font-weight:600}</style></head><body>
-<div class="card"><h1>AI QA Assistant — Admin</h1><p>Internal product documentation. Authorized access only.</p>
-<label for="pw" style="font-weight:700;color:#0f2a4a">Admin password</label>
-<input id="pw" type="password" placeholder="Enter password" autocomplete="current-password">
-<p><a href="/" style="color:#0e7c86;font-weight:600;text-decoration:none">← Back to demo</a></p>
-<button id="go">Open documentation</button><p id="msg"></p></div>
-<script>
-async function openDocs(){
-  var pw=document.getElementById("pw").value;
-  var res=await fetch("/api/admin-docs",{method:"POST",headers:{"x-admin-password":pw}});
-  if(!res.ok){document.getElementById("msg").textContent=res.status===503?"Admin password not set yet in Cloudflare.":"Wrong password.";return;}
-  document.open();document.write(await res.text());document.close();
-}
-document.getElementById("go").addEventListener("click",openDocs);
-document.getElementById("pw").addEventListener("keydown",function(e){if(e.key==="Enter")openDocs();});
-</script></body></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>AI QA Assistant — Admin</title>
+<style>body{font-family:system-ui;background:#07111f;color:#e6f1ff;padding:24px;max-width:1000px;margin:auto}.card{background:#0d1b2e;padding:20px;border-radius:16px;margin:16px 0}.layer{display:flex;justify-content:space-between;gap:12px;background:#123a63;border:1px solid #2dd4bf;padding:12px 16px;border-radius:12px;margin:8px 0}.layer span{color:#bcd}input{padding:12px;border-radius:10px;border:0;width:60%}button{background:#2dd4bf;border:0;padding:12px 18px;border-radius:10px;font-weight:700;cursor:pointer}a{color:#2dd4bf}</style></head><body>
+<p><a href="/">← Live demo</a> · <a href="/how-built/">How I built it</a></p><h1>AI QA Assistant — Admin</h1><p>Divya only · architecture, evals, logs, DB, alerts, monitoring</p>
+<div class="card"><div class="layer"><b>Client</b><span>Browser UI</span></div><div class="layer"><b>Edge</b><span>Cloudflare Pages + Functions</span></div><div class="layer"><b>AI</b><span>Groq / engine + human gate</span></div><div class="layer"><b>Data</b><span>Supabase Postgres</span></div><div class="layer"><b>Observability</b><span>Logs · PostHog · Evals · Monitoring</span></div><div class="layer"><b>Delivery</b><span>GitHub → Cloudflare</span></div></div>
+<div class="card"><input type="password" id="pw" placeholder="Admin password"> <button onclick="unlock()">Unlock docs</button><p id="msg"></p></div><div id="docs"></div>
+<script>async function unlock(){const r=await fetch("/api/admin-docs",{method:"POST",headers:{"x-admin-password":document.getElementById("pw").value}});if(!r.ok){document.getElementById("msg").textContent=r.status===503?"Admin password secret not set yet in Cloudflare.":"Wrong password.";return;}document.open();document.write(await r.text());document.close();}</script>
+</body></html>
