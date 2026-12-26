@@ -2,7 +2,7 @@
 
 
 Status: **design document.** Deployment status is tracked in
-[10 Decisions](10-decisions.md). Every open choice below has **one** clear
+10 Decisions. Every open choice below has **one** clear
 recommended decision, its rationale, and how reversible it is. A
 recommendation is not an approval: **signup, spend, and publish stay
 [DECISION PENDING]** until approved.
@@ -10,60 +10,60 @@ recommendation is not an approval: **signup, spend, and publish stay
 ## Labels
 
 - **[FACT]** — true of the repo today, or a free-tier limit/term verified in
-  [free-stack-and-deployment-plan.md](free-stack-and-deployment-plan.md)
-  (Dec 2026, official sources). Free-tier numbers in this document come
-  **only** from that file; where it has no number, this document says so
-  instead of inventing one.
+ free-stack-and-deployment-plan.md
+ (Dec 2026, official sources). Free-tier numbers in this document come
+ **only** from that file; where it has no number, this document says so
+ instead of inventing one.
 - **[RECOMMENDATION]** — Tim's single best decision, with rationale and
-  reversibility. Divya can reverse any of them before the trigger that
-  makes reversal expensive.
+ reversibility. Divya can reverse any of them before the trigger that
+ makes reversal expensive.
 - **[DECISION PENDING DIVYA]** — needs her explicit approval before anyone
-  acts (signup, spend, publish, final language, public-vs-invite beta).
+ acts (signup, spend, publish, final language, public-vs-invite beta).
 
 ## Hard rules the architecture must never break
 
 [FACT] From `AGENTS.md`, `SECURITY.md`, docs 04/07, and the free-stack plan:
 
 1. **Synthetic data only**, on every tier, forever until a privacy/security
-   review says otherwise. No employer/customer/patient data in prompts,
-   code, logs, screenshots, or evals.
+ review says otherwise. No employer/customer/patient data in prompts,
+ code, logs, screenshots, or evals.
 2. **Human approval before export** — no export is "approved" without a
-   named reviewer, a timestamp, and approved case IDs. Enforced in code
-   today (`src/aiqa/exporters.py`), enforced in API + DB tomorrow.
+ named reviewer, a timestamp, and approved case IDs. Enforced in code
+ today (`src/aiqa/exporters.py`), enforced in API + DB tomorrow.
 3. **$0 until validation** — no card on file at any vendor; hard caps and
-   mock fallback instead of paid overflow; any spend needs the owner's explicit
-   approval with amount + trigger.
+ mock fallback instead of paid overflow; any spend needs the owner's explicit
+ approval with amount + trigger.
 4. **Never claim** fully autonomous, self-healing, complete coverage, or
-   HIPAA compliance.
+ HIPAA compliance.
 5. **Human merge gate always** — no auto-merge, no auto-deploy of API
-   changes, no publish without Divya.
+ changes, no publish without Divya.
 
 ## 1. Where we are today [FACT]
 
 - Python 3.10+ **standard library only** package `src/aiqa/` (~460 lines):
-  `validation.py` (line splitting, PII/injection flags, generation
-  validation), `mock_llm.py` (deterministic fake generator,
-  `mock-deterministic-v1`, prompt `generate-v1`), `scoring.py` (coverage
-  report + deterministic quality rubric /100), `exporters.py` (approval
-  gate, CSV with formula-prefix neutralisation, Playwright YAML plan
-  `aiqa.playwright-plan/v1`), `pipeline.py` (the MVP loop),
-  `evals.py` (golden-set smoke scoring).
+ `validation.py` (line splitting, PII/injection flags, generation
+ validation), `mock_llm.py` (deterministic fake generator,
+ `mock-deterministic-v1`, prompt `generate-v1`), `scoring.py` (coverage
+ report + deterministic quality rubric /100), `exporters.py` (approval
+ gate, CSV with formula-prefix neutralisation, Playwright YAML plan
+ `aiqa.playwright-plan/v1`), `pipeline.py` (the MVP loop),
+ `evals.py` (golden-set smoke scoring).
 - **Contracts are language-neutral JSON Schema (draft 2020-12)** in
-  `schemas/`, with stable `$id`s: `aiqa/v1/requirement`,
-  `aiqa/v1/test-case`, `aiqa/v1/generation`, `aiqa/v1/coverage-report`,
-  `aiqa/v1/approval`. Key caps baked into the schemas: requirement text
-  ≤ 8,000 chars, `max_cases` 1–20 (default 12), generation `cases` 1–20,
-  case `type` ∈ positive/negative/edge/boundary/security/accessibility,
-  `priority` ∈ P0/P1/P2, `status` ∈ draft/approved/rejected,
-  `coverage_tags` ≥ 1 (requirement line IDs like `REQ-001-L3`).
+ `schemas/`, with stable `$id`s: `aiqa/v1/requirement`,
+ `aiqa/v1/test-case`, `aiqa/v1/generation`, `aiqa/v1/coverage-report`,
+ `aiqa/v1/approval`. Key caps baked into the schemas: requirement text
+ ≤ 8,000 chars, `max_cases` 1–20 (default 12), generation `cases` 1–20,
+ case `type` ∈ positive/negative/edge/boundary/security/accessibility,
+ `priority` ∈ P0/P1/P2, `status` ∈ draft/approved/rejected,
+ `coverage_tags` ≥ 1 (requirement line IDs like `REQ-001-L3`).
 - **13 unit tests** (`tests/test_core.py`) cover line splitting, caps,
-  PII/injection flags, unknown coverage tags, the approval gate (refused
-  without approval, refused while draft, allowed after approval), CSV
-  formula neutralisation, gaps, and the 8-item golden set.
+ PII/injection flags, unknown coverage tags, the approval gate (refused
+ without approval, refused while draft, allowed after approval), CSV
+ formula neutralisation, gaps, and the 8-item golden set.
 - `docs/overview.html` is a standalone landing page + in-browser synthetic
-  demo: no backend, no external assets, mock generator, clearly labelled.
+ demo: no backend, no external assets, mock generator, clearly labelled.
 - No accounts, no keys, no network calls, no database, no deployment.
-  `.env.example` lists names only. Private repo `sayanadivya/ai-qa-assistant`.
+ `.env.example` lists names only. Private repo `sayanadivya/ai-qa-assistant`.
 
 ### Current data model: in-memory dicts + files [FACT]
 
@@ -72,19 +72,19 @@ built by `pipeline.run_generation()` and mutated in place:
 
 ```text
 payload (dict, in memory only)
-├── requirement_id        "REQ-001"
-├── summary / assumptions[] / open_questions[]     (aiqa/v1/generation)
-├── cases[]               aiqa/v1/test-case objects, status draft→approved
-├── lines[]               [{id: "REQ-001-L1", text: …}]  (derived, not a schema)
-├── input_flags           {pii_flags[], injection_flags[], synthetic_only_reminder}
-├── validation_errors[]   [] means format-valid
-├── coverage              {mapped_lines, total_lines, gaps[], gap_texts[]}
-├── quality               {score, breakdown{…_30/_20/_15/_15/_10/_10}, note}
-└── run                   {model, prompt_version, provider, tokens, cost_usd, latency_ms}
+├── requirement_id "REQ-001"
+├── summary / assumptions[] / open_questions[] (aiqa/v1/generation)
+├── cases[] aiqa/v1/test-case objects, status draft→approved
+├── lines[] [{id: "REQ-001-L1", text: …}] (derived, not a schema)
+├── input_flags {pii_flags[], injection_flags[], synthetic_only_reminder}
+├── validation_errors[] [] means format-valid
+├── coverage {mapped_lines, total_lines, gaps[], gap_texts[]}
+├── quality {score, breakdown{…_30/_20/_15/_15/_10/_10}, note}
+└── run {model, prompt_version, provider, tokens, cost_usd, latency_ms}
 
-approval (dict, separate)  {reviewer, approved_at, approved_case_ids[], notes?}
-                           (aiqa/v1/approval; caller supplies reviewer+time,
-                            code never invents either)
+approval (dict, separate) {reviewer, approved_at, approved_case_ids[], notes?}
+ (aiqa/v1/approval; caller supplies reviewer+time,
+ code never invents either)
 ```
 
 Files are the only durable store: `evals/golden/GOLD-001…008.json`
@@ -109,77 +109,77 @@ when their phase starts.
 
 ```mermaid
 flowchart TB
-  subgraph Browser["User browser (untrusted)"]
-    UI["React + TS + Vite UI<br/>landing + demo + app"]
-    DEMO["In-browser mock demo<br/>(no backend, labelled)"]
-  end
-  subgraph CF["Cloudflare (free tier)"]
-    PAGES["Pages: static hosting<br/>500 builds/mo, unlimited static req"]
-    WORKER["Worker API (TypeScript, thin)<br/>auth check · rate limit · validate<br/>LLM routing · scoring · export gate"]
-  end
-  subgraph SB["Supabase (free tier)"]
-    AUTH["Auth (magic link first)<br/>50k MAU free"]
-    PG[("Postgres + RLS<br/>500 MB DB · pgvector later")]
-  end
-  subgraph LLM["Generation providers"]
-    GROQ["Groq free tier (primary)<br/>per-model rate limits"]
-    WAI["Workers AI (fallback 1)<br/>limits: verify at signup"]
-    MOCK["Deterministic mock (fallback 2)<br/>always labelled in UI"]
-  end
-  subgraph OBS["Observability (phased, free)"]
-    POSTHOG["PostHog analytics<br/>1M events/mo"]
-    SENTRY["Sentry errors<br/>5k errors/mo"]
-    LANGFUSE["Langfuse traces<br/>limits: verify at signup"]
-    UPTIME["UptimeRobot health +<br/>Supabase keep-alive ping"]
-    RESEND["Resend email<br/>3,000/mo · 100/day"]
-  end
-  subgraph REPO["GitHub (private repo)"]
-    CODE["schemas/ · prompts/ · evals/golden/<br/>src/aiqa (Python eval lane)"]
-    CI["GitHub Actions CI<br/>tests + schema + eval gate"]
-  end
-  UI --> PAGES
-  UI -->|"HTTPS + Bearer JWT"| WORKER
-  UI -->|"magic-link sign-in"| AUTH
-  WORKER -->|"verify JWT, RLS-scoped queries"| PG
-  WORKER --> GROQ
-  WORKER -.->|"429 / timeout"| WAI
-  WORKER -.->|"quota exhausted"| MOCK
-  UI -.->|"funnel events only,<br/>never requirement text"| POSTHOG
-  WORKER -.-> SENTRY
-  WORKER -.-> LANGFUSE
-  UPTIME -.->|"GET /v1/health"| WORKER
-  AUTH -.-> RESEND
-  CODE --> CI
-  CI -->|"deploy on merge to main<br/>behind the owner's merge gate"| PAGES
+ subgraph Browser["User browser (untrusted)"]
+ UI["React + TS + Vite UI<br/>landing + demo + app"]
+ DEMO["In-browser mock demo<br/>(no backend, labelled)"]
+ end
+ subgraph CF["Cloudflare (free tier)"]
+ PAGES["Pages: static hosting<br/>500 builds/mo, unlimited static req"]
+ WORKER["Worker API (TypeScript, thin)<br/>auth check · rate limit · validate<br/>LLM routing · scoring · export gate"]
+ end
+ subgraph SB["Supabase (free tier)"]
+ AUTH["Auth (magic link first)<br/>50k MAU free"]
+ PG[("Postgres + RLS<br/>500 MB DB · pgvector later")]
+ end
+ subgraph LLM["Generation providers"]
+ GROQ["Groq free tier (primary)<br/>per-model rate limits"]
+ WAI["Workers AI (fallback 1)<br/>limits: verify at signup"]
+ MOCK["Deterministic mock (fallback 2)<br/>always labelled in UI"]
+ end
+ subgraph OBS["Observability (phased, free)"]
+ POSTHOG["PostHog analytics<br/>1M events/mo"]
+ SENTRY["Sentry errors<br/>5k errors/mo"]
+ LANGFUSE["Langfuse traces<br/>limits: verify at signup"]
+ UPTIME["UptimeRobot health +<br/>Supabase keep-alive ping"]
+ RESEND["Resend email<br/>3,000/mo · 100/day"]
+ end
+ subgraph REPO["GitHub (private repo)"]
+ CODE["schemas/ · prompts/ · evals/golden/<br/>src/aiqa (Python eval lane)"]
+ CI["GitHub Actions CI<br/>tests + schema + eval gate"]
+ end
+ UI --> PAGES
+ UI -->|"HTTPS + Bearer JWT"| WORKER
+ UI -->|"magic-link sign-in"| AUTH
+ WORKER -->|"verify JWT, RLS-scoped queries"| PG
+ WORKER --> GROQ
+ WORKER -.->|"429 / timeout"| WAI
+ WORKER -.->|"quota exhausted"| MOCK
+ UI -.->|"funnel events only,<br/>never requirement text"| POSTHOG
+ WORKER -.-> SENTRY
+ WORKER -.-> LANGFUSE
+ UPTIME -.->|"GET /v1/health"| WORKER
+ AUTH -.-> RESEND
+ CODE --> CI
+ CI -->|"deploy on merge to main<br/>behind the owner's merge gate"| PAGES
 ```
 
 ### 2.2 Data-flow diagram (with trust boundaries)
 
 ```mermaid
 flowchart LR
-  subgraph T1["Trust zone: user device"]
-    U["Signed-in user"] -->|"synthetic requirement<br/>≤8,000 chars"| UI2["UI"]
-  end
-  subgraph T2["Trust zone: our server (Worker)"]
-    API["Worker API"] --> SCAN["PII / injection scan<br/>(flags warn, never block silently)"]
-    SCAN --> PROMPT["Prompt assembly<br/>requirement = delimited DATA"]
-    PROMPT --> ROUTER["Provider router<br/>Groq → Workers AI → mock"]
-    ROUTER --> REVAL["Schema re-validation<br/>+ 1 repair retry"]
-    REVAL --> SCORE["Coverage + deterministic score"]
-    SCORE --> GATE{"Human approval<br/>named reviewer + timestamp"}
-    GATE -->|"approved cases only"| EXP["CSV / YAML export"]
-    GATE -->|"no approval"| REFUSE["403 approval_required"]
-  end
-  subgraph T3["Trust zone: data + third parties"]
-    DB[("Supabase Postgres<br/>RLS per user")]
-    PROV["LLM provider<br/>synthetic text only"]
-    LOGS["Logs / traces / analytics<br/>IDs + counts + hashes ONLY<br/>never requirement text"]
-  end
-  UI2 -->|"JWT"| API
-  PROMPT -->|"synthetic only"| PROV
-  API <--> DB
-  API -.-> LOGS
-  EXP --> U
+ subgraph T1["Trust zone: user device"]
+ U["Signed-in user"] -->|"synthetic requirement<br/>≤8,000 chars"| UI2["UI"]
+ end
+ subgraph T2["Trust zone: our server (Worker)"]
+ API["Worker API"] --> SCAN["PII / injection scan<br/>(flags warn, never block silently)"]
+ SCAN --> PROMPT["Prompt assembly<br/>requirement = delimited DATA"]
+ PROMPT --> ROUTER["Provider router<br/>Groq → Workers AI → mock"]
+ ROUTER --> REVAL["Schema re-validation<br/>+ 1 repair retry"]
+ REVAL --> SCORE["Coverage + deterministic score"]
+ SCORE --> GATE{"Human approval<br/>named reviewer + timestamp"}
+ GATE -->|"approved cases only"| EXP["CSV / YAML export"]
+ GATE -->|"no approval"| REFUSE["403 approval_required"]
+ end
+ subgraph T3["Trust zone: data + third parties"]
+ DB[("Supabase Postgres<br/>RLS per user")]
+ PROV["LLM provider<br/>synthetic text only"]
+ LOGS["Logs / traces / analytics<br/>IDs + counts + hashes ONLY<br/>never requirement text"]
+ end
+ UI2 -->|"JWT"| API
+ PROMPT -->|"synthetic only"| PROV
+ API <--> DB
+ API -.-> LOGS
+ EXP --> U
 ```
 
 Rules that follow from the boundaries: the browser never holds a provider
@@ -192,70 +192,70 @@ analytics, error reports, or traces by default.
 
 ```mermaid
 sequenceDiagram
-  actor User
-  participant UI as Pages UI
-  participant API as Worker API
-  participant DB as Supabase Postgres (RLS)
-  participant LLM as Groq → Workers AI → mock
-  User->>UI: paste synthetic requirement, confirm synthetic-only
-  UI->>API: POST /v1/generations (JWT, Idempotency-Key)
-  API->>API: verify JWT · rate-limit check · validate aiqa/v1/requirement
-  API->>API: PII/injection scan → flags (warn, shown to user)
-  API->>DB: insert requirement + generation (status=pending), audit event
-  API->>LLM: generate-v1 prompt, requirement as delimited data, temp 0–0.2
-  alt provider 429 / timeout
-    API->>LLM: next lane (Workers AI, then labelled mock)
-  end
-  LLM-->>API: JSON payload
-  API->>API: re-validate vs aiqa/v1/generation + known line IDs
-  opt invalid output
-    API->>LLM: repair-v1 retry (once, with validation errors)
-    LLM-->>API: corrected JSON (re-validated; still bad → 502, quarantined)
-  end
-  API->>API: coverage report + deterministic quality score
-  API->>DB: persist cases (draft), coverage, run metadata, audit event
-  API-->>UI: 201 generation + cases + coverage + quality + flags
-  User->>UI: review, edit/reject cases, select cases to approve
-  UI->>API: POST /v1/generations/{id}/approvals (reviewer = JWT user)
-  API->>DB: insert approval, set case status=approved, audit event
-  API-->>UI: 201 approval (aiqa/v1/approval)
-  UI->>API: POST /v1/generations/{id}/exports {format: csv|yaml}
-  API->>DB: check approval exists for requested cases
-  alt no valid approval
-    API-->>UI: 403 approval_required (export refused, audited)
-  else approved
-    API->>DB: insert export record + audit event
-    API-->>UI: 200 file download (approved cases only)
-  end
+ actor User
+ participant UI as Pages UI
+ participant API as Worker API
+ participant DB as Supabase Postgres (RLS)
+ participant LLM as Groq → Workers AI → mock
+ User->>UI: paste synthetic requirement, confirm synthetic-only
+ UI->>API: POST /v1/generations (JWT, Idempotency-Key)
+ API->>API: verify JWT · rate-limit check · validate aiqa/v1/requirement
+ API->>API: PII/injection scan → flags (warn, shown to user)
+ API->>DB: insert requirement + generation (status=pending), audit event
+ API->>LLM: generate-v1 prompt, requirement as delimited data, temp 0–0.2
+ alt provider 429 / timeout
+ API->>LLM: next lane (Workers AI, then labelled mock)
+ end
+ LLM-->>API: JSON payload
+ API->>API: re-validate vs aiqa/v1/generation + known line IDs
+ opt invalid output
+ API->>LLM: repair-v1 retry (once, with validation errors)
+ LLM-->>API: corrected JSON (re-validated; still bad → 502, quarantined)
+ end
+ API->>API: coverage report + deterministic quality score
+ API->>DB: persist cases (draft), coverage, run metadata, audit event
+ API-->>UI: 201 generation + cases + coverage + quality + flags
+ User->>UI: review, edit/reject cases, select cases to approve
+ UI->>API: POST /v1/generations/{id}/approvals (reviewer = JWT user)
+ API->>DB: insert approval, set case status=approved, audit event
+ API-->>UI: 201 approval (aiqa/v1/approval)
+ UI->>API: POST /v1/generations/{id}/exports {format: csv|yaml}
+ API->>DB: check approval exists for requested cases
+ alt no valid approval
+ API-->>UI: 403 approval_required (export refused, audited)
+ else approved
+ API->>DB: insert export record + audit event
+ API-->>UI: 200 file download (approved cases only)
+ end
 ```
 
 ## 3. Design principles [RECOMMENDATION, mostly already ADRs in 05]
 
 1. **Schema-first, always re-validate.** `schemas/` is the contract in
-   every language; provider "structured output" is never trusted — the
-   Worker re-validates against `aiqa/v1/generation` and the known
-   requirement line IDs, exactly as `validation.py` does today.
+ every language; provider "structured output" is never trusted — the
+ Worker re-validates against `aiqa/v1/generation` and the known
+ requirement line IDs, exactly as `validation.py` does today.
 2. **Provider abstraction day one.** One internal `generate()` interface
-   (the shape `mock_llm.generate()` already has); Groq, Workers AI, and
-   mock are interchangeable lanes behind it. No provider SDK types leak
-   into domain code.
+ (the shape `mock_llm.generate()` already has); Groq, Workers AI, and
+ mock are interchangeable lanes behind it. No provider SDK types leak
+ into domain code.
 3. **Deterministic before probabilistic.** Coverage, quality score, and
-   eval gates are deterministic arithmetic; an LLM judge, if ever added,
-   is sampled and calibrated, never the sole gate (ADR-6 in doc 05).
+ eval gates are deterministic arithmetic; an LLM judge, if ever added,
+ is sampled and calibrated, never the sole gate (ADR-6 in doc 05).
 4. **Thin Worker.** [FACT] Workers Free allows 100,000 requests/day but
-   only **10 ms CPU time per request** (free-stack plan). So the Worker
-   validates, routes, and persists; LLM calls are I/O wait, not CPU;
-   scoring is small arithmetic. Spike-test CPU in Phase 2 before
-   committing (already in the roadmap).
+ only **10 ms CPU time per request** (free-stack plan). So the Worker
+ validates, routes, and persists; LLM calls are I/O wait, not CPU;
+ scoring is small arithmetic. Spike-test CPU in Phase 2 before
+ committing (already in the roadmap).
 5. **Cache by input hash + prompt version** (ADR-9): identical synthetic
-   requirement + same prompt version returns the cached generation instead
-   of burning provider quota. Cache key never includes user identity;
-   cached payloads are still per-user rows once persisted.
+ requirement + same prompt version returns the cached generation instead
+ of burning provider quota. Cache key never includes user identity;
+ cached payloads are still per-user rows once persisted.
 6. **Graceful quota state, never a hard failure.** Every quota wall ends
-   in a labelled mock generation or a clear "try again later" — never a
-   surprise bill, because there is no card on file anywhere.
+ in a labelled mock generation or a clear "try again later" — never a
+ surprise bill, because there is no card on file anywhere.
 7. **No agents / tool-calling in v1** (ADR-8). The model emits JSON data;
-   it never calls tools, browses, or executes anything.
+ it never calls tools, browses, or executes anything.
 
 
 ## 4. Proposed database schema [RECOMMENDATION]
@@ -273,236 +273,236 @@ with a tested restore (§10, §12).
 Design rules for the schema:
 
 - **Mirror the JSON Schemas, don't reinvent them.** Column checks repeat
-  the schema enums/caps (`type`, `priority`, `status`, 8,000 chars,
-  20 cases) so the DB refuses what the API would refuse. Flexible,
-  list-shaped case fields (`steps`, `preconditions`, `test_data`,
-  `source_refs`) are `jsonb` validated against `aiqa/v1/test-case` in the
-  Worker before insert — schema-first in code, integrity in DB.
+ the schema enums/caps (`type`, `priority`, `status`, 8,000 chars,
+ 20 cases) so the DB refuses what the API would refuse. Flexible,
+ list-shaped case fields (`steps`, `preconditions`, `test_data`,
+ `source_refs`) are `jsonb` validated against `aiqa/v1/test-case` in the
+ Worker before insert — schema-first in code, integrity in DB.
 - **Every user-owned row carries `user_id`** and RLS policies scope all
-  reads/writes to `auth.uid() = user_id`. The Worker uses the user's JWT
-  for user queries; the service-role key (server-only secret) is reserved
-  for audit/eval writes and admin jobs.
+ reads/writes to `auth.uid() = user_id`. The Worker uses the user's JWT
+ for user queries; the service-role key (server-only secret) is reserved
+ for audit/eval writes and admin jobs.
 - **Append-only audit.** `audit_events` has no UPDATE/DELETE policy for
-  any app role; approvals and exports are insert-only records, so "who
-  approved what, when" can never be rewritten.
+ any app role; approvals and exports are insert-only records, so "who
+ approved what, when" can never be rewritten.
 - **UUID primary keys** everywhere; human-facing IDs from the schemas
-  (`REQ-001`, `TC-001`, line IDs `REQ-001-L3`) are stored as data
-  (`client_ref`, `case_ref`, `coverage_tags`) because they are only unique
-  within one requirement/generation.
+ (`REQ-001`, `TC-001`, line IDs `REQ-001-L3`) are stored as data
+ (`client_ref`, `case_ref`, `coverage_tags`) because they are only unique
+ within one requirement/generation.
 - **No requirement text in logs** — but it *is* stored in
-  `requirements.text` (synthetic only, RLS-scoped, deletable by the user),
-  because users need their history. Retention/deletion is a Phase 4 gate
-  (§9 checklist).
+ `requirements.text` (synthetic only, RLS-scoped, deletable by the user),
+ because users need their history. Retention/deletion is a Phase 4 gate
+ (§9 checklist).
 
 ```sql
 -- AI QA Assistant — proposed Postgres schema (Supabase). NOT applied anywhere.
 -- Mirrors schemas/*.json ($id aiqa/v1/*). RLS on every table.
 
-create extension if not exists pgcrypto;          -- gen_random_uuid()
--- create extension if not exists vector;         -- pgvector: Phase 3 RAG only
+create extension if not exists pgcrypto; -- gen_random_uuid()
+-- create extension if not exists vector; -- pgvector: Phase 3 RAG only
 
 -- users: profile row per Supabase Auth user (auth.users holds credentials;
 -- we never store passwords). Created by trigger on signup.
 create table public.users (
-  id            uuid primary key,                  -- = auth.users.id
-  email         text not null unique,
-  display_name  text,                              -- shown as approver name
-  role          text not null default 'user'
-                check (role in ('user','admin')),
-  daily_generation_cap int not null default 5      -- beta cap, see §5.4
-                check (daily_generation_cap >= 0),
-  created_at    timestamptz not null default now(),
-  deleted_at    timestamptz                        -- soft delete, then purge job
+ id uuid primary key, -- = auth.users.id
+ email text not null unique,
+ display_name text, -- shown as approver name
+ role text not null default 'user'
+ check (role in ('user','admin')),
+ daily_generation_cap int not null default 5 -- beta cap, see §5.4
+ check (daily_generation_cap >= 0),
+ created_at timestamptz not null default now(),
+ deleted_at timestamptz -- soft delete, then purge job
 );
 
 -- requirements: one synthetic requirement as submitted (aiqa/v1/requirement)
 create table public.requirements (
-  id                  uuid primary key default gen_random_uuid(),
-  user_id             uuid not null references public.users(id) on delete cascade,
-  client_ref          text not null check (client_ref ~ '^REQ-[A-Za-z0-9-]+$'),
-  title               text,
-  text                text not null check (char_length(text) between 1 and 8000),
-  domain              text not null default 'generic'
-                      check (domain in ('generic','healthcare-synthetic')),
-  max_cases           int  not null default 12 check (max_cases between 1 and 20),
-  synthetic_confirmed boolean not null check (synthetic_confirmed = true),
-  lines               jsonb not null,              -- [{id:"REQ-001-L1",text:"…"}]
-  input_flags         jsonb not null default '{}', -- pii_flags/injection_flags
-  input_hash          text not null,               -- sha256(text) for cache
-  created_at          timestamptz not null default now(),
-  unique (user_id, client_ref)
+ id uuid primary key default gen_random_uuid(),
+ user_id uuid not null references public.users(id) on delete cascade,
+ client_ref text not null check (client_ref ~ '^REQ-[A-Za-z0-9-]+$'),
+ title text,
+ text text not null check (char_length(text) between 1 and 8000),
+ domain text not null default 'generic'
+ check (domain in ('generic','healthcare-synthetic')),
+ max_cases int not null default 12 check (max_cases between 1 and 20),
+ synthetic_confirmed boolean not null check (synthetic_confirmed = true),
+ lines jsonb not null, -- [{id:"REQ-001-L1",text:"…"}]
+ input_flags jsonb not null default '{}', -- pii_flags/injection_flags
+ input_hash text not null, -- sha256(text) for cache
+ created_at timestamptz not null default now(),
+ unique (user_id, client_ref)
 );
 create index requirements_user_created_idx
-  on public.requirements (user_id, created_at desc);
+ on public.requirements (user_id, created_at desc);
 
 -- generations: one provider run against one requirement (aiqa/v1/generation
 -- header + run metadata). Cases live in test_cases.
 create table public.generations (
-  id              uuid primary key default gen_random_uuid(),
-  user_id         uuid not null references public.users(id) on delete cascade,
-  requirement_id  uuid not null references public.requirements(id) on delete cascade,
-  status          text not null default 'pending'
-                  check (status in ('pending','succeeded','failed','quarantined')),
-  summary         text check (char_length(summary) <= 200),
-  assumptions     jsonb not null default '[]',
-  open_questions  jsonb not null default '[]',
-  coverage        jsonb,                           -- aiqa/v1/coverage-report
-  quality         jsonb,                           -- {score, breakdown, note}
-  provider        text not null,                   -- 'groq'|'workers-ai'|'mock'
-  model           text not null,                   -- pinned model id, never 'latest'
-  prompt_version  text not null,                   -- e.g. 'generate-v1'
-  schema_version  text not null default 'aiqa/v1',
-  repair_attempts int  not null default 0 check (repair_attempts between 0 and 1),
-  validation_errors jsonb not null default '[]',
-  input_tokens    int, output_tokens int,
-  cost_usd        numeric(10,6) not null default 0,
-  latency_ms      int,
-  cache_hit       boolean not null default false,
-  idempotency_key text,                            -- client-supplied, see §5.5
-  created_at      timestamptz not null default now(),
-  unique (user_id, idempotency_key)
+ id uuid primary key default gen_random_uuid(),
+ user_id uuid not null references public.users(id) on delete cascade,
+ requirement_id uuid not null references public.requirements(id) on delete cascade,
+ status text not null default 'pending'
+ check (status in ('pending','succeeded','failed','quarantined')),
+ summary text check (char_length(summary) <= 200),
+ assumptions jsonb not null default '[]',
+ open_questions jsonb not null default '[]',
+ coverage jsonb, -- aiqa/v1/coverage-report
+ quality jsonb, -- {score, breakdown, note}
+ provider text not null, -- 'groq'|'workers-ai'|'mock'
+ model text not null, -- pinned model id, never 'latest'
+ prompt_version text not null, -- e.g. 'generate-v1'
+ schema_version text not null default 'aiqa/v1',
+ repair_attempts int not null default 0 check (repair_attempts between 0 and 1),
+ validation_errors jsonb not null default '[]',
+ input_tokens int, output_tokens int,
+ cost_usd numeric(10,6) not null default 0,
+ latency_ms int,
+ cache_hit boolean not null default false,
+ idempotency_key text, -- client-supplied, see §5.5
+ created_at timestamptz not null default now(),
+ unique (user_id, idempotency_key)
 );
 create index generations_user_created_idx
-  on public.generations (user_id, created_at desc);
+ on public.generations (user_id, created_at desc);
 create index generations_cache_idx
-  on public.generations (prompt_version, status);  -- + requirement input_hash join
+ on public.generations (prompt_version, status); -- + requirement input_hash join
 
 -- test_cases: generated cases (aiqa/v1/test-case), draft → approved/rejected
 create table public.test_cases (
-  id            uuid primary key default gen_random_uuid(),
-  user_id       uuid not null references public.users(id) on delete cascade,
-  generation_id uuid not null references public.generations(id) on delete cascade,
-  case_ref      text not null,                     -- 'TC-001' within generation
-  title         text not null check (char_length(title) >= 1),
-  type          text not null check (type in
-                ('positive','negative','edge','boundary','security','accessibility')),
-  priority      text not null check (priority in ('P0','P1','P2')),
-  preconditions jsonb not null default '[]',
-  steps         jsonb not null check (jsonb_typeof(steps) = 'array'
-                                      and jsonb_array_length(steps) >= 1),
-  expected      text not null check (char_length(expected) >= 1),
-  test_data     jsonb not null default '{}',
-  coverage_tags jsonb not null check (jsonb_typeof(coverage_tags) = 'array'
-                                      and jsonb_array_length(coverage_tags) >= 1),
-  source_refs   jsonb not null default '[]',       -- [{doc, chunk}] RAG citations
-  risk          text,
-  status        text not null default 'draft'
-                check (status in ('draft','approved','rejected')),
-  edited_by_user boolean not null default false,   -- human edits are first-class
-  created_at    timestamptz not null default now(),
-  updated_at    timestamptz not null default now(),
-  unique (generation_id, case_ref)
+ id uuid primary key default gen_random_uuid(),
+ user_id uuid not null references public.users(id) on delete cascade,
+ generation_id uuid not null references public.generations(id) on delete cascade,
+ case_ref text not null, -- 'TC-001' within generation
+ title text not null check (char_length(title) >= 1),
+ type text not null check (type in
+ ('positive','negative','edge','boundary','security','accessibility')),
+ priority text not null check (priority in ('P0','P1','P2')),
+ preconditions jsonb not null default '[]',
+ steps jsonb not null check (jsonb_typeof(steps) = 'array'
+ and jsonb_array_length(steps) >= 1),
+ expected text not null check (char_length(expected) >= 1),
+ test_data jsonb not null default '{}',
+ coverage_tags jsonb not null check (jsonb_typeof(coverage_tags) = 'array'
+ and jsonb_array_length(coverage_tags) >= 1),
+ source_refs jsonb not null default '[]', -- [{doc, chunk}] RAG citations
+ risk text,
+ status text not null default 'draft'
+ check (status in ('draft','approved','rejected')),
+ edited_by_user boolean not null default false, -- human edits are first-class
+ created_at timestamptz not null default now(),
+ updated_at timestamptz not null default now(),
+ unique (generation_id, case_ref)
 );
 create index test_cases_generation_idx on public.test_cases (generation_id, status);
 
 -- approvals: human approval records (aiqa/v1/approval). Insert-only.
 create table public.approvals (
-  id                uuid primary key default gen_random_uuid(),
-  user_id           uuid not null references public.users(id) on delete cascade,
-  generation_id     uuid not null references public.generations(id) on delete cascade,
-  reviewer          text not null check (char_length(reviewer) >= 1),
-  reviewer_user_id  uuid not null references public.users(id),
-  approved_at       timestamptz not null default now(),  -- server clock, not client
-  approved_case_ids jsonb not null check (jsonb_typeof(approved_case_ids) = 'array'
-                                          and jsonb_array_length(approved_case_ids) >= 1),
-  notes             text,
-  created_at        timestamptz not null default now()
+ id uuid primary key default gen_random_uuid(),
+ user_id uuid not null references public.users(id) on delete cascade,
+ generation_id uuid not null references public.generations(id) on delete cascade,
+ reviewer text not null check (char_length(reviewer) >= 1),
+ reviewer_user_id uuid not null references public.users(id),
+ approved_at timestamptz not null default now(), -- server clock, not client
+ approved_case_ids jsonb not null check (jsonb_typeof(approved_case_ids) = 'array'
+ and jsonb_array_length(approved_case_ids) >= 1),
+ notes text,
+ created_at timestamptz not null default now()
 );
 create index approvals_generation_idx on public.approvals (generation_id);
 
 -- exports: every export attempt that passed the gate (refusals go to audit)
 create table public.exports (
-  id            uuid primary key default gen_random_uuid(),
-  user_id       uuid not null references public.users(id) on delete cascade,
-  generation_id uuid not null references public.generations(id) on delete cascade,
-  approval_id   uuid not null references public.approvals(id),
-  format        text not null check (format in ('csv','yaml')),
-  schema_version text not null,                    -- 'aiqa/v1' or 'aiqa.playwright-plan/v1'
-  case_count    int  not null check (case_count >= 1),
-  content_hash  text not null,                     -- sha256 of file bytes
-  created_at    timestamptz not null default now()
+ id uuid primary key default gen_random_uuid(),
+ user_id uuid not null references public.users(id) on delete cascade,
+ generation_id uuid not null references public.generations(id) on delete cascade,
+ approval_id uuid not null references public.approvals(id),
+ format text not null check (format in ('csv','yaml')),
+ schema_version text not null, -- 'aiqa/v1' or 'aiqa.playwright-plan/v1'
+ case_count int not null check (case_count >= 1),
+ content_hash text not null, -- sha256 of file bytes
+ created_at timestamptz not null default now()
 );
 
 -- eval_runs: golden-set runs (CI or manual). Service-role writes only.
 create table public.eval_runs (
-  id              uuid primary key default gen_random_uuid(),
-  git_sha         text not null,
-  prompt_version  text not null,
-  provider        text not null,                   -- 'mock' until real provider
-  model           text not null,
-  golden_set_size int  not null check (golden_set_size >= 1),
-  format_valid_pct    numeric(5,2),
-  mean_coverage_recall numeric(4,3),
-  duplicate_rate      numeric(4,3),
-  injection_passed    boolean,
-  latency_p50_ms  int, latency_p95_ms int,
-  rows            jsonb not null default '[]',     -- per-item scores, no req text
-  passed          boolean not null,                -- CI gate verdict, §8
-  created_at      timestamptz not null default now()
+ id uuid primary key default gen_random_uuid(),
+ git_sha text not null,
+ prompt_version text not null,
+ provider text not null, -- 'mock' until real provider
+ model text not null,
+ golden_set_size int not null check (golden_set_size >= 1),
+ format_valid_pct numeric(5,2),
+ mean_coverage_recall numeric(4,3),
+ duplicate_rate numeric(4,3),
+ injection_passed boolean,
+ latency_p50_ms int, latency_p95_ms int,
+ rows jsonb not null default '[]', -- per-item scores, no req text
+ passed boolean not null, -- CI gate verdict, §8
+ created_at timestamptz not null default now()
 );
 
 -- audit_events: append-only who/what/when. No requirement text, ever.
 create table public.audit_events (
-  id          bigint generated always as identity primary key,
-  user_id     uuid references public.users(id) on delete set null,
-  event       text not null check (event in (
-                'requirement.created','generation.requested',
-                'generation.succeeded','generation.failed',
-                'generation.quarantined','case.edited','case.rejected',
-                'approval.created','export.created','export.refused',
-                'auth.signed_in','account.deleted','quota.exceeded')),
-  entity_type text, entity_id uuid,
-  metadata    jsonb not null default '{}',         -- ids/counts/hashes/versions only
-  request_id  text,                                -- correlates Worker logs
-  created_at  timestamptz not null default now()
+ id bigint generated always as identity primary key,
+ user_id uuid references public.users(id) on delete set null,
+ event text not null check (event in (
+ 'requirement.created','generation.requested',
+ 'generation.succeeded','generation.failed',
+ 'generation.quarantined','case.edited','case.rejected',
+ 'approval.created','export.created','export.refused',
+ 'auth.signed_in','account.deleted','quota.exceeded')),
+ entity_type text, entity_id uuid,
+ metadata jsonb not null default '{}', -- ids/counts/hashes/versions only
+ request_id text, -- correlates Worker logs
+ created_at timestamptz not null default now()
 );
 create index audit_user_created_idx on public.audit_events (user_id, created_at desc);
 
 -- Row-level security: users see only their own rows. (Pattern shown once;
 -- applied identically to requirements, generations, test_cases, approvals,
 -- exports. eval_runs/audit_events: no user policies = service-role only.)
-alter table public.users         enable row level security;
-alter table public.requirements  enable row level security;
-alter table public.generations   enable row level security;
-alter table public.test_cases    enable row level security;
-alter table public.approvals     enable row level security;
-alter table public.exports       enable row level security;
-alter table public.eval_runs     enable row level security;
-alter table public.audit_events  enable row level security;
+alter table public.users enable row level security;
+alter table public.requirements enable row level security;
+alter table public.generations enable row level security;
+alter table public.test_cases enable row level security;
+alter table public.approvals enable row level security;
+alter table public.exports enable row level security;
+alter table public.eval_runs enable row level security;
+alter table public.audit_events enable row level security;
 
 create policy users_self on public.users
-  for all using (auth.uid() = id) with check (auth.uid() = id);
+ for all using (auth.uid() = id) with check (auth.uid() = id);
 create policy requirements_own on public.requirements
-  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+ for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 create policy generations_own on public.generations
-  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+ for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 create policy test_cases_own on public.test_cases
-  for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
+ for all using (auth.uid() = user_id) with check (auth.uid() = user_id);
 create policy approvals_own_select_insert on public.approvals
-  for select using (auth.uid() = user_id);
+ for select using (auth.uid() = user_id);
 create policy approvals_own_insert on public.approvals
-  for insert with check (auth.uid() = user_id);
+ for insert with check (auth.uid() = user_id);
 -- no UPDATE/DELETE policies on approvals/exports/audit_events: insert-only.
 create policy exports_own_select on public.exports
-  for select using (auth.uid() = user_id);
+ for select using (auth.uid() = user_id);
 create policy exports_own_insert on public.exports
-  for insert with check (auth.uid() = user_id);
+ for insert with check (auth.uid() = user_id);
 ```
 
 Notes and deliberate omissions:
 
 - **No `coverage_reports` table**: coverage/quality are deterministic
-  functions of (lines, cases), stored as `jsonb` on the generation for
-  display, recomputable any time. One less table to keep consistent.
+ functions of (lines, cases), stored as `jsonb` on the generation for
+ display, recomputable any time. One less table to keep consistent.
 - **No RAG tables yet.** Phase 3 adds a synthetic-corpus chunks table with
-  a pgvector embedding column; designing it now would be guessing at
-  chunking/embedding choices that golden evals should decide.
+ a pgvector embedding column; designing it now would be guessing at
+ chunking/embedding choices that golden evals should decide.
 - **Quota counters** are queries, not a table: generations today per user
-  (`count(*) where created_at >= date_trunc('day', now())`) and globally.
-  At beta scale that is exact and free; a counters table is a scaling
-  trigger (§11), not a day-one need.
+ (`count(*) where created_at >= date_trunc('day', now())`) and globally.
+ At beta scale that is exact and free; a counters table is a scaling
+ trigger (§11), not a day-one need.
 - **Migrations** live in the repo as numbered SQL files applied in order;
-  never edit an applied migration, always add a new one (§8).
+ never edit an applied migration, always add a new one (§8).
 
 ## 5. API contracts [RECOMMENDATION]
 
@@ -536,12 +536,12 @@ Each is a [DECISION PENDING DIVYA] if ever proposed.
 
 ```json
 {
-  "id": "REQ-001",
-  "title": "Fictional clinic reschedule cutoff",
-  "text": "A patient can reschedule a fictional clinic appointment up to 2 hours before its start. After that cutoff, the app shows a message to call the clinic.",
-  "domain": "healthcare-synthetic",
-  "max_cases": 12,
-  "synthetic_confirmed": true
+ "id": "REQ-001",
+ "title": "Fictional clinic reschedule cutoff",
+ "text": "A patient can reschedule a fictional clinic appointment up to 2 hours before its start. After that cutoff, the app shows a message to call the clinic.",
+ "domain": "healthcare-synthetic",
+ "max_cases": 12,
+ "synthetic_confirmed": true
 }
 ```
 
@@ -550,39 +550,39 @@ run metadata (trimmed; cases are full `aiqa/v1/test-case` objects):
 
 ```json
 {
-  "id": "9b1d…uuid",
-  "schema": "aiqa/v1/generation",
-  "requirement_id": "REQ-001",
-  "status": "succeeded",
-  "summary": "Reschedule cutoff behaviour, 2 requirement lines.",
-  "assumptions": ["Requirement text is synthetic and complete enough to test."],
-  "open_questions": ["Confirm the exact error copy after the cutoff."],
-  "lines": [
-    {"id": "REQ-001-L1", "text": "A patient can reschedule a fictional clinic appointment up to 2 hours before its start"},
-    {"id": "REQ-001-L2", "text": "After that cutoff, the app shows a message to call the clinic"}
-  ],
-  "input_flags": {"pii_flags": [], "injection_flags": [], "synthetic_only_reminder": true},
-  "cases": [
-    {"id": "TC-001", "title": "Happy path: reschedule before cutoff",
-     "type": "positive", "priority": "P0",
-     "preconditions": ["Synthetic test account and synthetic data only"],
-     "steps": ["Open the fictional appointment", "Reschedule to a later slot"],
-     "expected": "The new time is saved and shown to the user.",
-     "test_data": {"note": "synthetic placeholder"},
-     "coverage_tags": ["REQ-001-L1"], "source_refs": [],
-     "risk": "Human review required before any real use.", "status": "draft"}
-  ],
-  "coverage": {"schema": "aiqa/v1/coverage-report", "mapped_lines": 2,
-               "total_lines": 2, "gaps": [], "gap_texts": []},
-  "quality": {"score": 82, "breakdown": {"coverage_30": 30, "type_balance_20": 20,
-              "traceability_15": 7.5, "duplicates_inverse_15": 15,
-              "format_validity_10": 10, "specificity_10": 10},
-              "note": "Deterministic review aid. Score is not a coverage guarantee."},
-  "run": {"provider": "groq", "model": "<pinned-model-id>",
-          "prompt_version": "generate-v1", "repair_attempts": 0,
-          "input_tokens": 0, "output_tokens": 0, "cost_usd": 0,
-          "latency_ms": 0, "cache_hit": false, "mock": false},
-  "created_at": "2026-12-28T15:00:00Z"
+ "id": "9b1d…uuid",
+ "schema": "aiqa/v1/generation",
+ "requirement_id": "REQ-001",
+ "status": "succeeded",
+ "summary": "Reschedule cutoff behaviour, 2 requirement lines.",
+ "assumptions": ["Requirement text is synthetic and complete enough to test."],
+ "open_questions": ["Confirm the exact error copy after the cutoff."],
+ "lines": [
+ {"id": "REQ-001-L1", "text": "A patient can reschedule a fictional clinic appointment up to 2 hours before its start"},
+ {"id": "REQ-001-L2", "text": "After that cutoff, the app shows a message to call the clinic"}
+ ],
+ "input_flags": {"pii_flags": [], "injection_flags": [], "synthetic_only_reminder": true},
+ "cases": [
+ {"id": "TC-001", "title": "Happy path: reschedule before cutoff",
+ "type": "positive", "priority": "P0",
+ "preconditions": ["Synthetic test account and synthetic data only"],
+ "steps": ["Open the fictional appointment", "Reschedule to a later slot"],
+ "expected": "The new time is saved and shown to the user.",
+ "test_data": {"note": "synthetic placeholder"},
+ "coverage_tags": ["REQ-001-L1"], "source_refs": [],
+ "risk": "Human review required before any real use.", "status": "draft"}
+ ],
+ "coverage": {"schema": "aiqa/v1/coverage-report", "mapped_lines": 2,
+ "total_lines": 2, "gaps": [], "gap_texts": []},
+ "quality": {"score": 82, "breakdown": {"coverage_30": 30, "type_balance_20": 20,
+ "traceability_15": 7.5, "duplicates_inverse_15": 15,
+ "format_validity_10": 10, "specificity_10": 10},
+ "note": "Deterministic review aid. Score is not a coverage guarantee."},
+ "run": {"provider": "groq", "model": "<pinned-model-id>",
+ "prompt_version": "generate-v1", "repair_attempts": 0,
+ "input_tokens": 0, "output_tokens": 0, "cost_usd": 0,
+ "latency_ms": 0, "cache_hit": false, "mock": false},
+ "created_at": "2026-12-28T15:00:00Z"
 }
 ```
 
@@ -618,8 +618,8 @@ is human copy, `request_id` correlates with logs/audit:
 
 ```json
 {"error": {"code": "approval_required",
-           "message": "Export refused: no human approval covers these cases.",
-           "request_id": "req_…", "details": {}}}
+ "message": "Export refused: no human approval covers these cases.",
+ "request_id": "req_…", "details": {}}}
 ```
 
 | HTTP | `code` | When |
@@ -642,20 +642,20 @@ export without approval.
 ### 5.4 Auth and rate limits
 
 - **Auth [RECOMMENDATION]:** Supabase Auth, email magic link first
-  (social login later only if users ask). UI holds the session; every API
-  call sends `Authorization: Bearer <JWT>`; the Worker verifies the JWT
-  on **every** endpoint except `GET /v1/health`, then queries Postgres
-  under RLS as that user. Service-role key exists only as a Worker secret.
+ (social login later only if users ask). UI holds the session; every API
+ call sends `Authorization: Bearer <JWT>`; the Worker verifies the JWT
+ on **every** endpoint except `GET /v1/health`, then queries Postgres
+ under RLS as that user. Service-role key exists only as a Worker secret.
 - **Rate limits [RECOMMENDATION], stricter than the provider's** so one
-  abuser cannot burn the day's free quota: per-user **5 generations/day**
-  in beta ([FACT] free-stack estimate: ~100 generations/day on a
-  constrained Groq model ≈ 100 users × 1; 5/day/user is the beta cap it
-  recommends), per-IP burst limit on auth + generation endpoints, and a
-  **global daily generation budget** counter that flips the router to
-  labelled mock instead of failing. Limits return `429` + `Retry-After`
-  and are visible via `GET /v1/me` so the UI can show remaining quota.
+ abuser cannot burn the day's free quota: per-user **5 generations/day**
+ in beta ([FACT] free-stack estimate: ~100 generations/day on a
+ constrained Groq model ≈ 100 users × 1; 5/day/user is the beta cap it
+ recommends), per-IP burst limit on auth + generation endpoints, and a
+ **global daily generation budget** counter that flips the router to
+ labelled mock instead of failing. Limits return `429` + `Retry-After`
+ and are visible via `GET /v1/me` so the UI can show remaining quota.
 - No anonymous LLM calls, ever. Anonymous visitors get the in-browser
-  mock demo only.
+ mock demo only.
 
 ### 5.5 Idempotency
 
@@ -680,24 +680,24 @@ and the free-stack plan (Groq → mock): two real lanes for resilience, and
 the mock guarantees the product never hard-fails at $0.
 
 - Temperature 0–0.2; model ID pinned in config, never "latest" ([FACT]
-  Groq free limits are per-model — e.g. some models ~10 requests/minute,
-  ~100 requests/day — and change; exact limits for the chosen model are
-  verified and recorded at signup).
+ Groq free limits are per-model — e.g. some models ~10 requests/minute,
+ ~100 requests/day — and change; exact limits for the chosen model are
+ verified and recorded at signup).
 - Workers AI free limits are **not** in the free-stack plan, so no number
-  is claimed here: verify at Cloudflare signup; if its free terms don't
-  fit, the chain degrades to Groq → mock with zero redesign (provider
-  abstraction, §3.2).
+ is claimed here: verify at Cloudflare signup; if its free terms don't
+ fit, the chain degrades to Groq → mock with zero redesign (provider
+ abstraction, §3.2).
 - One repair retry (`prompts/repair-v1.md`) on schema-invalid output,
-  then quarantine: status `quarantined`, `502 generation_invalid`, raw
-  output kept out of the UI and out of exports, audit event written.
+ then quarantine: status `quarantined`, `502 generation_invalid`, raw
+ output kept out of the UI and out of exports, audit event written.
 - Fallback triggers: provider 429, timeout, 5xx, or global budget
-  exhausted. Fallback is recorded in `generations.provider` and shown in
-  the UI whenever the mock lane served ("demo generator — AI quota
-  reached, try again later").
+ exhausted. Fallback is recorded in `generations.provider` and shown in
+ the UI whenever the mock lane served ("demo generator — AI quota
+ reached, try again later").
 - Prompt = versioned file (`prompts/generate-v1.md`): stable prefix
-  first (cacheable), requirement as delimited data, JSON-only output
-  matching `aiqa/v1/generation`, assumptions/open questions instead of
-  invented behaviour. No tools, no browsing, no code execution.
+ first (cacheable), requirement as delimited data, JSON-only output
+ matching `aiqa/v1/generation`, assumptions/open questions instead of
+ invented behaviour. No tools, no browsing, no code execution.
 
 ## 7. ADR table — one decision per tool/service
 
@@ -708,68 +708,68 @@ free-stack plan flags it for re-check at signup because terms move.
 ### 7.1 Language: TypeScript product + Python evals [RECOMMENDATION]
 
 - **Decision:** TypeScript for UI + Worker + Playwright-facing code;
-  Python stays for evals/CLI (the existing `src/aiqa` lane).
+ Python stays for evals/CLI (the existing `src/aiqa` lane).
 - **Alternatives:** Python/FastAPI product (documented fallback in
-  README; free hosting cold-starts ~1 min and doesn't run on Workers);
-  TypeScript everywhere including evals (throws away the working,
-  tested Python core for no gain).
+ README; free hosting cold-starts ~1 min and doesn't run on Workers);
+ TypeScript everywhere including evals (throws away the working,
+ tested Python core for no gain).
 - **Why:** Workers are TypeScript-native; one language across UI/API/
-  Playwright YAML consumers; schemas are language-neutral so the ~400-line
-  core ports against the same contracts, tests, and golden set.
+ Playwright YAML consumers; schemas are language-neutral so the ~400-line
+ core ports against the same contracts, tests, and golden set.
 - **Cost/limits:** $0; no vendor. **Reversibility:** high until the
-  Worker/UI are built (Week 2); after that, medium — but schemas, prompts,
-  golden set, and DB all survive a language reversal.
+ Worker/UI are built (Week 2); after that, medium — but schemas, prompts,
+ golden set, and DB all survive a language reversal.
 - **[DECISION PENDING DIVYA]:** final language confirmation is hers
-  . TypeScript build follows approval.
+ . TypeScript build follows approval.
 
 ### 7.2 Hosting/compute: Cloudflare Pages + Workers [RECOMMENDATION]
 
 - **Decision:** Pages for landing/demo/app UI, Workers for the API.
 - **Alternatives rejected:** **Vercel Hobby** — [FACT] free but
-  **non-commercial use only** (100 GB bandwidth, 1M CDN requests); a real
-  outside product outgrows the licence on day one. **GitHub Pages** —
-  [FACT] free for public repos but **not for commercial SaaS / online
-  business use** (1 GB site, 100 GB/month soft bandwidth); fine for docs,
-  wrong for the product. **Netlify Free** — [FACT] 300 credits/month hard
-  cap (pauses rather than bills; production deploy 15 credits, bandwidth
-  20 credits/GB ≈ 20 deploys *or* 15 GB if spent on one thing alone);
-  kept as the named fallback host, not the primary, because it is tighter
-  than Cloudflare. **Hugging Face Spaces** — [FACT] static free, compute
-  Spaces paid; no advantage over Pages.
+ **non-commercial use only** (100 GB bandwidth, 1M CDN requests); a real
+ outside product outgrows the licence on day one. **GitHub Pages** —
+ [FACT] free for public repos but **not for commercial SaaS / online
+ business use** (1 GB site, 100 GB/month soft bandwidth); fine for docs,
+ wrong for the product. **Netlify Free** — [FACT] 300 credits/month hard
+ cap (pauses rather than bills; production deploy 15 credits, bandwidth
+ 20 credits/GB ≈ 20 deploys *or* 15 GB if spent on one thing alone);
+ kept as the named fallback host, not the primary, because it is tighter
+ than Cloudflare. **Hugging Face Spaces** — [FACT] static free, compute
+ Spaces paid; no advantage over Pages.
 - **Why Cloudflare:** [FACT] Pages Free: 500 builds/month, 20,000 files,
-  25 MiB max file, unlimited static requests, Pages Functions 100,000
-  requests/day. Workers Free: 100,000 requests/day, 10 ms CPU/request
-  (the real constraint — hence the thin-Worker design, §3.4). No
-  non-commercial trap on the free tier [verify terms at signup and
-  screenshot the pricing page into the repo, per free-stack plan].
+ 25 MiB max file, unlimited static requests, Pages Functions 100,000
+ requests/day. Workers Free: 100,000 requests/day, 10 ms CPU/request
+ (the real constraint — hence the thin-Worker design, §3.4). No
+ non-commercial trap on the free tier [verify terms at signup and
+ screenshot the pricing page into the repo, per free-stack plan].
 - **Cost:** $0. **Reversibility:** high — static UI + standard
-  fetch-handler Worker + Postgres elsewhere; Netlify is the exit ramp.
+ fetch-handler Worker + Postgres elsewhere; Netlify is the exit ramp.
 - **[DECISION PENDING DIVYA]:** Cloudflare account creation (hers, 2FA,
-  no card) at Phase 1.
+ no card) at Phase 1.
 
 ### 7.3 Database/auth: Supabase Postgres over Cloudflare D1 [RECOMMENDATION]
 
 - **Decision:** Supabase Postgres + Auth + RLS (+ pgvector in Phase 3).
 - **Alternative:** Cloudflare D1 — [FACT] 10 databases, 500 MB per
-  database, 5 GB total storage; one-vendor simplicity with Pages/Workers,
-  but no bundled auth and no RLS-equivalent per-user policy engine, so
-  auth + row scoping would be hand-built in the Worker (more code, more
-  ways to leak user B's data to user A).
+ database, 5 GB total storage; one-vendor simplicity with Pages/Workers,
+ but no bundled auth and no RLS-equivalent per-user policy engine, so
+ auth + row scoping would be hand-built in the Worker (more code, more
+ ways to leak user B's data to user A).
 - **Why Supabase:** [FACT] free tier bundles 500 MB database, 1 GB file
-  storage, 5 GB egress, 50,000 monthly active auth users, 2 projects.
-  Auth + RLS + Postgres in one project is the least custom security code
-  we can ship, and plain Postgres is maximally portable.
+ storage, 5 GB egress, 50,000 monthly active auth users, 2 projects.
+ Auth + RLS + Postgres in one project is the least custom security code
+ we can ship, and plain Postgres is maximally portable.
 - **Known cost:** [FACT] free projects **pause after inactivity**
-  (wake-up delay / manual restore; exact policy verify at signup).
-  Mitigations are designed in, not hoped for: keep-alive ping (§7.8),
-  weekly export + tested restore, and the mock demo keeps working even
-  if the DB is asleep.
+ (wake-up delay / manual restore; exact policy verify at signup).
+ Mitigations are designed in, not hoped for: keep-alive ping (§7.8),
+ weekly export + tested restore, and the mock demo keeps working even
+ if the DB is asleep.
 - **Cost:** $0. **Reversibility:** medium-high — schema is vanilla
-  Postgres; moving to any Postgres host is dump/restore. Moving to D1
-  later would mean rewriting RLS as Worker checks, which is exactly why
-  we don't start there.
+ Postgres; moving to any Postgres host is dump/restore. Moving to D1
+ later would mean rewriting RLS as Worker checks, which is exactly why
+ we don't start there.
 - **[DECISION PENDING DIVYA]:** Supabase account (hers, 2FA, no card) at
-  Phase 2.
+ Phase 2.
 
 ### 7.4 LLM: Groq primary, Workers AI + mock fallback [RECOMMENDATION]
 
@@ -786,147 +786,147 @@ Week 1.
 
 - **Decision:** adopt at Phase 1 for landing/demo funnel events only.
 - [FACT] 1M events/month, 1 project, no card required. Hard rule:
-  **no requirement text, case text, or emails in event properties, ever**
-  — event names + counts only (`demo_started`, `generation_completed`,
-  `export_downloaded`).
+ **no requirement text, case text, or emails in event properties, ever**
+ — event names + counts only (`demo_started`, `generation_completed`,
+ `export_downloaded`).
 - **Alternative:** no analytics (rejected: beta decisions need funnel
-  data) / self-hosted (rejected: ops burden at $0). **Reversibility:**
-  high; events are fire-and-forget. **[DECISION PENDING DIVYA]:** account
-  at Phase 1.
+ data) / self-hosted (rejected: ops burden at $0). **Reversibility:**
+ high; events are fire-and-forget. **[DECISION PENDING DIVYA]:** account
+ at Phase 1.
 
 ### 7.6 Errors: Sentry [RECOMMENDATION]
 
 - **Decision:** adopt at Phase 4 (when real users exist), Worker + UI.
 - [FACT] free: 5,000 errors/month, 1 user. Payloads scrubbed of
-  requirement text/PII before send (§9); a Sentry event must never become
-  a data leak with a stack trace attached.
+ requirement text/PII before send (§9); a Sentry event must never become
+ a data leak with a stack trace attached.
 - **Alternative:** logs only (rejected for beta: no alerting/dedup).
-  **Reversibility:** high. **[DECISION PENDING DIVYA]:** account at
-  Phase 4.
+ **Reversibility:** high. **[DECISION PENDING DIVYA]:** account at
+ Phase 4.
 
 ### 7.7 Email: Resend [RECOMMENDATION]
 
 - **Decision:** adopt at Phase 4 for transactional mail (invites,
-  auth-adjacent mail if Supabase's built-in mail proves insufficient).
+ auth-adjacent mail if Supabase's built-in mail proves insufficient).
 - [FACT] free: 3,000 emails/month, 100/day — enough for beta; hitting
-  100/day is an upgrade trigger, not a surprise (§11). No marketing mail
-  in v1, so no list/consent machinery yet.
+ 100/day is an upgrade trigger, not a surprise (§11). No marketing mail
+ in v1, so no list/consent machinery yet.
 - **Reversibility:** high (one API call site). **[DECISION PENDING
-  DIVYA]:** account at Phase 4; sending domain only if she already owns
-  one (buying a domain is spend = approval).
+ DIVYA]:** account at Phase 4; sending domain only if she already owns
+ one (buying a domain is spend = approval).
 
 ### 7.8 LLM traces + uptime: Langfuse, UptimeRobot [RECOMMENDATION]
 
 - **Decision:** Langfuse for generation traces (prompt version, model,
-  tokens, latency, validation outcome) from Phase 3; UptimeRobot for
-  `GET /v1/health` checks + the Supabase keep-alive ping from Phase 4
-  (earlier if the pause bites in beta).
+ tokens, latency, validation outcome) from Phase 3; UptimeRobot for
+ `GET /v1/health` checks + the Supabase keep-alive ping from Phase 4
+ (earlier if the pause bites in beta).
 - **Honesty note:** neither service's free limits are verified in the
-  free-stack plan, so **no limits are claimed here**. Both are
-  verify-at-signup: if terms/limits don't fit $0/no-card, we fall back to
-  what we already own — `generations` + `audit_events` rows are a
-  complete trace record, and a GitHub Actions cron can ping health.
-  Langfuse core is MIT (doc 07 license list; cloud terms separate).
+ free-stack plan, so **no limits are claimed here**. Both are
+ verify-at-signup: if terms/limits don't fit $0/no-card, we fall back to
+ what we already own — `generations` + `audit_events` rows are a
+ complete trace record, and a GitHub Actions cron can ping health.
+ Langfuse core is MIT (doc 07 license list; cloud terms separate).
 - **Trace content rule:** metadata only by default (IDs, versions,
-  tokens, latency, scores). Prompt/completion text stays out unless
-  Divya explicitly enables it for synthetic debugging.
+ tokens, latency, scores). Prompt/completion text stays out unless
+ Divya explicitly enables it for synthetic debugging.
 - **Reversibility:** high; both are observers, not dependencies.
-  **[DECISION PENDING DIVYA]:** accounts at their phases.
+ **[DECISION PENDING DIVYA]:** accounts at their phases.
 
 ### 7.9 CI/source: GitHub + GitHub Actions [RECOMMENDATION]
 
 - **Decision:** keep the existing private repo; Actions runs tests +
-  schema checks + eval gate on every PR, deploys Pages on merge to main
-  behind the owner's merge gate (§8). [FACT/VERIFY] private-repo free
-  minutes/terms must be verified at setup (free-stack plan); workflows
-  stay small because the test suite is stdlib-fast.
+ schema checks + eval gate on every PR, deploys Pages on merge to main
+ behind the owner's merge gate (§8). [FACT/VERIFY] private-repo free
+ minutes/terms must be verified at setup (free-stack plan); workflows
+ stay small because the test suite is stdlib-fast.
 - **Reversibility:** high. No new account needed.
 
 ## 8. Development framework standards [RECOMMENDATION]
 
 - **Schema-first.** Any contract change starts in `schemas/` (new `$id`
-  version for breaking changes: `aiqa/v2/…`), then code in both lanes,
-  then DB check constraints, then tests. TypeScript types are generated
-  from the JSON Schemas (one codegen step in CI; generated files are
-  never hand-edited) so UI/Worker/Python cannot drift apart.
+ version for breaking changes: `aiqa/v2/…`), then code in both lanes,
+ then DB check constraints, then tests. TypeScript types are generated
+ from the JSON Schemas (one codegen step in CI; generated files are
+ never hand-edited) so UI/Worker/Python cannot drift apart.
 - **Prompt versioning.** Prompts are immutable versioned files
-  (`generate-v1.md` → `generate-v2.md`, never edit in place). Every
-  generation row records `prompt_version` + pinned `model`. A prompt or
-  model change ships only with a before/after golden-eval report
-  (doc 08) showing no regression; rollback = pin the previous version.
+ (`generate-v1.md` → `generate-v2.md`, never edit in place). Every
+ generation row records `prompt_version` + pinned `model`. A prompt or
+ model change ships only with a before/after golden-eval report
+ (doc 08) showing no regression; rollback = pin the previous version.
 - **Testing pyramid.** (1) Unit: Python `unittest` today (13 tests),
-  TypeScript unit tests for Worker validation/scoring/gate mirroring the
-  same cases. (2) Contract: every schema has valid + invalid fixtures;
-  API responses validated against `aiqa/v1/*` in tests. (3) Golden evals:
-  8 items today → 24 by Week 4; CI gate blocks merge on format validity
-  < 100%, coverage-recall drop > 5 points, or injection-case failure
-  (doc 08). (4) Security tests: approval-gate refusals, RLS proof
-  (user A cannot read user B), rate-limit and idempotency behaviour,
-  CSV formula neutralisation — each as an automated test, not a manual
-  promise. (5) One end-to-end smoke (demo loop) before any deploy.
+ TypeScript unit tests for Worker validation/scoring/gate mirroring the
+ same cases. (2) Contract: every schema has valid + invalid fixtures;
+ API responses validated against `aiqa/v1/*` in tests. (3) Golden evals:
+ 8 items today → 24 by Week 4; CI gate blocks merge on format validity
+ < 100%, coverage-recall drop > 5 points, or injection-case failure
+ (doc 08). (4) Security tests: approval-gate refusals, RLS proof
+ (user A cannot read user B), rate-limit and idempotency behaviour,
+ CSV formula neutralisation — each as an automated test, not a manual
+ promise. (5) One end-to-end smoke (demo loop) before any deploy.
 - **CI gates (every PR):** unit + contract tests, golden eval subset
-  (full set on prompt/schema/model change), secret scan, dependency
-  license check for anything new. **Human merge gate always** — CI green
-  is necessary, never sufficient; no auto-merge.
+ (full set on prompt/schema/model change), secret scan, dependency
+ license check for anything new. **Human merge gate always** — CI green
+ is necessary, never sufficient; no auto-merge.
 - **Branching:** trunk-based. Short-lived feature branches off `main`,
-  small reviewable PRs (per `AGENTS.md`: one phase at a time, least new
-  code, reuse helpers first, no new dependency without asking +
-  license-check recorded in doc 07). `main` is always deployable;
-  deploys happen from `main` only, API changes need the owner's approval.
+ small reviewable PRs (per `AGENTS.md`: one phase at a time, least new
+ code, reuse helpers first, no new dependency without asking +
+ license-check recorded in doc 07). `main` is always deployable;
+ deploys happen from `main` only, API changes need the owner's approval.
 - **Migrations:** numbered SQL files in repo, forward-only, reviewed
-  like code; test restore from the weekly export before Phase 6.
+ like code; test restore from the weekly export before Phase 6.
 - **Definition of done:** tests + proof attached (command output,
-  screenshot/trace), docs updated in the same change, decisions logged
-  in doc 10. No proof = not done (`AGENTS.md`).
+ screenshot/trace), docs updated in the same change, decisions logged
+ in doc 10. No proof = not done (`AGENTS.md`).
 
 ## 9. Logging, observability, security
 
 ### 9.1 Logging & observability [RECOMMENDATION]
 
 - **Structured logs** from the Worker: one JSON line per request with
-  `request_id`, route, status, latency, user ID (UUID only), provider,
-  model, prompt version, token counts, cache/fallback flags. **Never**
-  requirement text, case text, prompts, emails, or keys — IDs, counts,
-  and hashes only (`SECURITY.md` rule, carried into hosted code).
+ `request_id`, route, status, latency, user ID (UUID only), provider,
+ model, prompt version, token counts, cache/fallback flags. **Never**
+ requirement text, case text, prompts, emails, or keys — IDs, counts,
+ and hashes only (`SECURITY.md` rule, carried into hosted code).
 - **Audit trail** in `audit_events` (§4) for every generation, approval,
-  export, export refusal, quota hit, sign-in, and account deletion.
+ export, export refusal, quota hit, sign-in, and account deletion.
 - **Metrics that matter at beta scale:** generations/day vs global
-  budget, fallback rate by lane, validation-failure/quarantine rate,
-  p50/p95 latency, approval rate, export rate, quality-score
-  distribution, quota headroom per vendor (monthly 15-minute review,
-  free-stack guardrail 5). Sources: DB counters + PostHog funnel +
-  Sentry errors + Langfuse traces (§7.5–7.8).
+ budget, fallback rate by lane, validation-failure/quarantine rate,
+ p50/p95 latency, approval rate, export rate, quality-score
+ distribution, quota headroom per vendor (monthly 15-minute review,
+ free-stack guardrail 5). Sources: DB counters + PostHog funnel +
+ Sentry errors + Langfuse traces (§7.5–7.8).
 - **Alerts go to Divya only** in beta: health check down, Sentry spike,
-  quota at 50%/80% of any free cap, Supabase pause detected. One real
-  test alert received is a Week 5 gate item (doc 06).
+ quota at 50%/80% of any free cap, Supabase pause detected. One real
+ test alert received is a Week 5 gate item (doc 06).
 
 ### 9.2 Security design (hosted) [RECOMMENDATION]
 
 - Auth on every endpoint except `GET /v1/health`; JWT verified in the
-  Worker; RLS as the second, independent line of defence (a Worker bug
-  must not become a cross-user leak).
+ Worker; RLS as the second, independent line of defence (a Worker bug
+ must not become a cross-user leak).
 - Secrets only as Worker secrets / vault entries; service-role key and
-  provider keys never reach the browser, repo, logs, or chat. Rotate on
-  any suspicion; if a secret is ever committed: rotate first, purge
-  history second, tell Divya (`SECURITY.md`).
+ provider keys never reach the browser, repo, logs, or chat. Rotate on
+ any suspicion; if a secret is ever committed: rotate first, purge
+ history second, tell Divya (`SECURITY.md`).
 - Input: 8,000-char cap, schema validation, PII/injection flags surfaced
-  to the human, requirement treated as data (delimited, no tools),
-  `synthetic_confirmed` required. Output: schema re-validation, unknown
-  coverage tags invalid, CSV formula neutralisation, YAML values quoted
-  with TODO selectors, exports approved-only.
+ to the human, requirement treated as data (delimited, no tools),
+ `synthetic_confirmed` required. Output: schema re-validation, unknown
+ coverage tags invalid, CSV formula neutralisation, YAML values quoted
+ with TODO selectors, exports approved-only.
 - Transport/browser: HTTPS everywhere (platform-provided), CORS
-  allowlist = Pages origin only, no third-party scripts/trackers in the
-  app UI beyond the chosen analytics, security headers on Pages.
+ allowlist = Pages origin only, no third-party scripts/trackers in the
+ app UI beyond the chosen analytics, security headers on Pages.
 - Abuse/cost: per-user + per-IP + global caps (§5.4), no card on file,
-  spend alerts at the lowest vendor threshold, mock fallback instead of
-  paid overflow. There is no "just upgrade" path in code.
+ spend alerts at the lowest vendor threshold, mock fallback instead of
+ paid overflow. There is no "just upgrade" path in code.
 - Privacy: synthetic-only terms + banner, privacy/terms pages and
-  account/data deletion before public beta (doc 06 Week 5 gate),
-  data export for the user on request, retention = until user deletes
-  (beta; revisit before charging anyone).
+ account/data deletion before public beta (doc 06 Week 5 gate),
+ data export for the user on request, retention = until user deletes
+ (beta; revisit before charging anyone).
 - Supply chain: license-check every dependency before install (doc 07
-  appendix), minimal dependency count, weekly dependency audit once
-  hosted, lockfiles committed.
+ appendix), minimal dependency count, weekly dependency audit once
+ hosted, lockfiles committed.
 
 ### 9.3 Zero-loose-ends security checklist
 
@@ -1051,12 +1051,12 @@ publishing still happen phase by phase with her explicit go-ahead.
 | D9 | Beta shape | Invite-only, synthetic-only, 5 generations/user/day cap | **Yes — public-vs-invite is hers** |
 | D10 | Spend | $0, no card anywhere, triggers in §11 | **Yes — any spend is hers** |
 
-See also: [05 Architecture](05-architecture.md) (summary) ·
-[free-stack & deployment plan](free-stack-and-deployment-plan.md) (verified
-free tiers) · [06 Production readiness](06-production-readiness.md) ·
-[07 Security & compliance](07-security-and-compliance.md) ·
-[08 Evaluation plan](08-evaluation-plan.md) ·
-[10 Decisions](10-decisions.md)
+See also: 05 Architecture (summary) ·
+free-stack & deployment plan (verified
+free tiers) · 06 Production readiness ·
+07 Security & compliance ·
+08 Evaluation plan ·
+10 Decisions
 
 
 ## Current flow

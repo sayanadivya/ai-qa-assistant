@@ -7,20 +7,20 @@ license, GitHub visibility. No secret values reproduced here.
 ## Verified good
 - GitHub `sayanadivya/ai-qa-assistant`: **private=true**.
 - Secrets scan clean; `.env.example` names only. SSN/email pattern hits are
-  synthetic test fixtures for the PII flagger, not real identifiers.
+ synthetic test fixtures for the PII flagger, not real identifiers.
 - Approval gate: export refuses without named reviewer + timestamp +
-  approved-status case ids. PII + prompt-injection flags in validation.
+ approved-status case ids. PII + prompt-injection flags in validation.
 - CSV formula-prefix neutralisation present; YAML values quoted/escaped.
 - `docs/overview.html`: user text escaped via `esc()` before innerHTML;
-  no external assets/fetch/storage. Dependencies: none (stdlib only).
+ no external assets/fetch/storage. Dependencies: none (stdlib only).
 - Logging: demo prints counts/scores only, no payloads. License private.
 
 ## Findings
 - LOW (fixed): CSV `type/priority/status/approved_at` bypassed `_csv_safe`
-  (enum/timestamp today, defense-in-depth). All fields now wrapped.
+ (enum/timestamp today, defense-in-depth). All fields now wrapped.
 - MEDIUM (accepted, pre-prod): approval is caller-asserted (reviewer string),
-  no auth. Before any hosted beta: real auth, per-user authorization,
-  rate limits, audit log, input size caps (see docs/06, docs/07).
+ no auth. Before any hosted beta: real auth, per-user authorization,
+ rate limits, audit log, input size caps (see docs/06, docs/07).
 - LOW: free-tier LLM prompts must stay synthetic; mock fallback default.
 
 ## Loose ends

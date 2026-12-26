@@ -8,14 +8,14 @@ on leak, never in repo/frontend/chat/logs.
 
 ## Starter controls (built + tested)
 - Requirement cap 8,000 chars; cases cap 20. PII-pattern flags
-  (SSN-like/email/phone-like) and injection-marker flags warn the human;
-  requirement text is treated as data, never instructions.
+ (SSN-like/email/phone-like) and injection-marker flags warn the human;
+ requirement text is treated as data, never instructions.
 - Schema re-validation of all generated output; unknown coverage tags
-  are invalid; untraceable cases are invalid.
+ are invalid; untraceable cases are invalid.
 - Approval gate: export requires named reviewer + timestamp + case ids
-  in approved status. Code never invents an approver.
+ in approved status. Code never invents an approver.
 - CSV formula-prefix neutralisation (=,+,-,@,tab,CR). YAML values are
-  quoted; selectors are TODO placeholders, never invented.
+ quoted; selectors are TODO placeholders, never invented.
 
 ## Planned (Weeks 2-5, not built)
 JWT auth on every endpoint from Week 2; Supabase RLS; service-role key

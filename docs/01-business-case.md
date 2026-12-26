@@ -6,7 +6,7 @@
 
 
 ## Executive summary
-QA teams already use AI to draft test cases [Fact, S-QA1/S-QA2], but generic chat output is hard to trust: no schema, no traceability to requirement lines, no coverage-gap view, no approval record. This product makes AI test design **auditable**: typed cases (positive/negative/edge/boundary) mapped to numbered requirement lines, deterministic quality score, coverage gaps, human approve gate, CSV + Playwright YAML export of approved cases only. Problems/solutions: [02](02-user-problems-and-solutions.md). Users/interviews: [03](03-user-personas-and-interview-guide.md). Requirements: [04](04-product-requirements.md).
+QA teams already use AI to draft test cases [Fact, S-QA1/S-QA2], but generic chat output is hard to trust: no schema, no traceability to requirement lines, no coverage-gap view, no approval record. This product makes AI test design **auditable**: typed cases (positive/negative/edge/boundary) mapped to numbered requirement lines, deterministic quality score, coverage gaps, human approve gate, CSV + Playwright YAML export of approved cases only. Problems/solutions: 02. Users/interviews: 03. Requirements: 04.
 
 ## Business model (later — portfolio first)
 **Now :** portfolio/resume/LinkedIn artifact, $0 spend, synthetic data, not selling.

@@ -6,7 +6,7 @@ Status: starter core built; production shape is a research recommendation,
 not built. Labels: [FACT] from saved research files dated 2026-12-23/24,
 [RECOMMENDATION] judgement, [PLACEHOLDER] unknown for Divya.
 
-**Full design: [technical-architecture.md](technical-architecture.md)**
+**Full design: technical-architecture.md**
 — component/data-flow/sequence diagrams, proposed Postgres
 schema (Supabase over D1), REST API contracts on the `aiqa/v1/*` schema
 IDs, ADR table per tool/service with alternatives/cost/reversibility,
@@ -23,29 +23,29 @@ coverage/score -> approval gate -> CSV/YAML export. Contracts in
 
 ## Planned MVP [RECOMMENDATION]
 - UI: Cloudflare Pages (React+TS+Vite). API: Cloudflare Worker (TS):
-  JWT auth check, rate limit, validation, LLM routing, scoring.
+ JWT auth check, rate limit, validation, LLM routing, scoring.
 - Data/auth: Supabase Postgres + pgvector + Auth, RLS per user,
-  service-role key server-only. Free tier pauses after ~1 week idle
-  [FACT, research] -> keep-alive + weekly export/restore test.
+ service-role key server-only. Free tier pauses after ~1 week idle
+ [FACT, research] -> keep-alive + weekly export/restore test.
 - Router: Groq primary -> Workers AI fallback -> deterministic mock
-  final fallback, always labelled (narrowed from 4 lanes; add lanes only
-  on evidence). Cache by input hash + prompt version.
-  Temperature 0-0.2. One repair retry, then graceful failure.
+ final fallback, always labelled (narrowed from 4 lanes; add lanes only
+ on evidence). Cache by input hash + prompt version.
+ Temperature 0-0.2. One repair retry, then graceful failure.
 - RAG (Week 3): synthetic sample corpus only, top-k<=5, citations
-  validated server-side; weak retrieval says so, never invents policy.
+ validated server-side; weak retrieval says so, never invents policy.
 - Observability: Langfuse traces (prompt version/model/tokens/latency),
-  Sentry errors, UptimeRobot health + keep-alive, structured logs that
-  never contain requirement text by default.
+ Sentry errors, UptimeRobot health + keep-alive, structured logs that
+ never contain requirement text by default.
 - CI: unit+schema every PR; eval subset on prompt/schema change;
-  human merge gate always.
+ human merge gate always.
 
 ## ADRs (from blueprint; ADR-1 pending Divya confirmation)
 1. TypeScript product + Python evals [RECOMMENDATION, reversible: schemas
-   are language-neutral]. 2. Schema-first output, always re-validate.
+ are language-neutral]. 2. Schema-first output, always re-validate.
 3. Provider abstraction day one. 4. Human approval before export.
 5. Synthetic data only. 6. Deterministic scoring before LLM-judge.
 7. Repo visibility: [PLACEHOLDER] public vs private start is the owner's call
-   (blueprint assumed public; week-1 pack recommends deciding explicitly).
+ (blueprint assumed public; week-1 pack recommends deciding explicitly).
 8. No agents/tool-calling in v1. 9. Cache by hash+prompt version.
 10. Own YAML schema `aiqa.playwright-plan/v1`.
 

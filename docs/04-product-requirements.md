@@ -13,7 +13,7 @@ Synthetic requirement in → schema-valid typed test cases mapped to requirement
 - **Evals:** golden set (8 starter → 24 Week 4), format validity, coverage recall, duplicates, injection case; CI gate planned.
 
 ## Non-functional / safety
-Auth + rate limits before public link; RLS proof; secrets vault-only; logs without requirement text by default; spend caps $0; rollback + restore drills Week 5. Detail: [06](06-production-readiness.md), [07](07-security-and-compliance.md).
+Auth + rate limits before public link; RLS proof; secrets vault-only; logs without requirement text by default; spend caps $0; rollback + restore drills Week 5. Detail: 06, 07.
 
 ## Out of scope (v1)
 Autonomous execution, self-healing, agents/tool-calling, branded Jira/TestRail exports, uploads, user RAG corpus, billing, real data of any kind.
