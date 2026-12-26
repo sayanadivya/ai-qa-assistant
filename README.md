@@ -193,3 +193,4 @@ Human language: [docs/human-language-policy.md](docs/human-language-policy.md) â
 After a reviewer approves test cases, the next step generates automated tests for the approved cases only. The user selects Selenium .NET (C#) or Playwright YAML, downloads an individual script per approved case, or downloads a full repo zip with setup README. Starter repos for both frameworks are in `starters/` and linked from the UI as prerequisites.
 
 Runnable scripts use the app URL and synthetic test data entered in the UI. Demo run results and Jira/Azure DevOps CSV export are available after approval.
+Coverage score shows types covered, duplicates, approved count.
