@@ -198,3 +198,5 @@ Coverage score shows types covered, duplicates, approved count.
 
 ## Current flow
 Requirement -> test cases -> coverage/duplicate score -> approval -> Selenium .NET/Playwright YAML automated scripts -> script/repo zip download -> demo run results -> Jira/Azure export. Architecture: Cloudflare Pages/Functions, Groq, Supabase, PostHog, logs/evals/alerts/monitoring.
+
+RAG: answers from product docs with sources; AI QA retrieves similar requirements/cases/defects for coverage, Clinic retrieves policy/evidence for packets.
