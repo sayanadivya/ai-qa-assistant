@@ -207,7 +207,7 @@ main{max-width:1060px;margin:0 auto;padding:28px 22px} footer{max-width:1060px;m
         </div>
       </div>
     </div>
-  </main>
+  <section class="card" style="margin:22px 0"><h2>Ask the docs (RAG)</h2><p class="sub">Answers from product docs, with sources.</p><input id="ragQ" type="text" placeholder="How does approval work?" style="width:70%;padding:10px;border:1px solid #dde5ee;border-radius:10px"> <button class="btn" onclick="askRag()">Ask</button><p id="ragA" class="small"></p></section><script>async function askRag(){let q=document.getElementById('ragQ').value;let r=await fetch('/api/rag',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q})});let j=await r.json();document.getElementById('ragA').textContent=j.answer+' Sources: '+j.sources.join(', ')}</script></main>
 <footer>Human approval required before export. Do not paste or upload real customer, patient, or employer data.</footer>
 <script>
 (function(){
